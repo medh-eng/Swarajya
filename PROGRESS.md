@@ -113,7 +113,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 7 | Fifty-six Days at Chakan | [x] | [x] | [x] | [x] 56.7% | built (session 13) |
 | 8 | Umberkhind | [x] | [x] | [x] | [x] 56.7% | built (session 14) |
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
-| 10 | Surat | [ ] | [ ] | [ ] prompts written (batch 9) | [ ] | planned |
+| 10 | Surat | [ ] | [ ] | [x] six paintings ready for review | [ ] | planned |
 | 11 | Purandar | [ ] | [ ] | [ ] | [ ] | planned |
 | 12 | Agra | [ ] | [ ] | [ ] | n/a | planned |
 | 13 | Kondhana | [ ] | [ ] | [ ] | [ ] | planned |

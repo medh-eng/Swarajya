@@ -147,12 +147,12 @@ ground) for the cards. No figures in the foreground, no flags with emblems.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/mg_inayat_khan` | [ ] |
-| 2 | `cards/ei_factory_guard` | [ ] |
-| 3 | `cards/mg_gad_surat_castle` (square) | [ ] |
-| 4 | `cards/sw_lut` | [ ] |
-| 5 | `cards/mg_surat_sipahi` (optional) | [ ] |
-| B9 | `battlefields/surat` | [ ] |
+| 1 | `cards/mg_inayat_khan` | [x] |
+| 2 | `cards/ei_factory_guard` | [x] |
+| 3 | `cards/mg_gad_surat_castle` (square) | [x] |
+| 4 | `cards/sw_lut` | [x] |
+| 5 | `cards/mg_surat_sipahi` (optional) | [x] |
+| B9 | `battlefields/surat` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `mg_inayat_khan`,
 `ei_factory_guard`, `mg_gad_surat_castle`, `sw_lut`, `mg_surat_sipahi`, `surat`.*
