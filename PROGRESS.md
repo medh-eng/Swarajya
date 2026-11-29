@@ -67,12 +67,13 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
       front-holding value respect it; glossary entry, briefing line, lane label "KHIND · ONLY 2";
       `tests/khind.test.ts` (6). First used in ch06 Pavan Khind.
 - [~] Step 3 (Ratra/night, `raid` objective, enemy Gads on the board) — siege session 13; **Ratra built 29 Nov 2026
-      session 15** (named raider, D-27), first used in ch09. Still open: `raid` objective (ch10), `shipsAtk`.
+      session 15** (named raider, D-27), first used in ch09. **`raid` objective and neutral structures built 29 Nov 2026
+      session 16** (D-28), first used in ch10. Still open: `shipsAtk`.
 - [~] Step 4 (chapters 3, 5-11, each with its own chronology check) — **ch03 Jaoli built 26 Nov 2026
       session 10** (new `jaoli` faction, 3 Jaoli cards ported, first chapter to deck Shivaji + the Ganim
       units; 50.0% player wins in the balance harness; real playtest clean). **ch05 Kolhapur** (54.0%) and
       **ch06 Panhala and the Pass / Pavan Khind** (57.3%, Khind + survive 8) built 26 Nov 2026 session 11.
-      ch07 Chakan (session 13), ch08 Umberkhind (session 14), **ch09 The Lal Mahal (55.0%, session 15)**. Ch10-11 to go.
+      ch07 Chakan (session 13), ch08 Umberkhind (session 14), **ch09 The Lal Mahal (55.0%, session 15)**, **ch10 Surat (57.7%, session 16)**. Ch11 to go.
 - [ ] Step 5 (Mughal faction cards)
 - [~] Step 6 (art batches 2-4) — batch 2 (Jaoli, ch3) fully painted and registered. Batch 3 (Kolhapur,
       ch5) 3 of 4 painted 26 Nov 2026 session 9 (`sw_siddi_hilal` still outstanding); plus a bonus
@@ -92,8 +93,8 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | Ganim keyword | [x] | [x] | [x] | [x] | built (Phase 2 step 1, session 8) — first used in ch03 Jaoli (session 10) |
 | Khind Ambush (`onEnemyAdvance` Yantra) | [x] | [x] | [x] | [x] | built (session 14), first used in ch08 Umberkhind |
 | Ratra (night) | [x] | [x] | [x] | [x] | built (session 15, D-27: only the named raider's units get Dhuan), first used in ch09 The Lal Mahal |
-| New objective `raid` | [ ] | [ ] | [ ] | [ ] | planned (Phase 2) |
-| Neutral structures | [ ] | [ ] | [ ] | [ ] | planned (Phase 2) |
+| New objective `raid` | [x] | [x] | [x] | [x] | built (session 16, D-28: win at once on reaching the plunder; lose when the turns run out), first used in ch10 Surat |
+| Neutral structures | [x] | [x] | [x] | [x] | built (session 16): `neutralStructure` — never acts, never guards, strikes back at any attacker; ch10's English factory |
 | Treaty scene (23 forts go dark) | n/a | n/a | [ ] | [ ] | planned (Phase 2) |
 | Escape puzzle mode | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
 | Scripted reinforcements | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
@@ -113,7 +114,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 7 | Fifty-six Days at Chakan | [x] | [x] | [x] | [x] 56.7% | built (session 13) |
 | 8 | Umberkhind | [x] | [x] | [x] | [x] 56.7% | built (session 14) |
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
-| 10 | Surat | [ ] | [ ] | [x] six paintings ready for review | [ ] | planned |
+| 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
 | 11 | Purandar | [ ] | [ ] | [ ] | [ ] | planned |
 | 12 | Agra | [ ] | [ ] | [ ] | n/a | planned |
 | 13 | Kondhana | [ ] | [ ] | [ ] | [ ] | planned |

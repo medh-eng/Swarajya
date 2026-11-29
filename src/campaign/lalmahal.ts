@@ -39,6 +39,7 @@ export const LALMAHAL: Scenario = {
   winText: turn => `By turn ${turn} the band is inside the Lal Mahal. Shaista Khan escapes through a window, wounded in the hand, and before the camp can rally the Raje's men are gone into the night.`,
   loseText: 'The camp is awake and the lanes fill with soldiers. The chance is gone: the band slips away empty-handed.',
   goLabel: 'Into the night',
+  nextId: 'ch10_surat',
   playerDeck, enemyDeck,
   // unreviewed Marathi, same status as the vertical slice's (Q-05) — see src/i18n.ts
   mr: {

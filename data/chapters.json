@@ -309,7 +309,7 @@
       "act": "act2",
       "order": 10,
       "phase": 2,
-      "status": "planned",
+      "status": "built",
       "title": "Surat",
       "titleMr": "सुरत",
       "date": "January 1664",
@@ -317,9 +317,8 @@
       "kind": "raid",
       "objective": {
         "type": "raid",
-        "plunder": 12,
-        "turns": 10,
-        "_engine": "NEW"
+        "plunder": 14,
+        "turns": 10
       },
       "conditions": {
         "neutralStructures": [
@@ -330,10 +329,9 @@
       "heroCard": "sw_shivaji",
       "enemyHero": "mg_inayat_khan",
       "refs": [
-        "C-1664-SURAT",
-        "C-1664-SINDHUDURG"
+        "C-1664-SURAT"
       ],
-      "invented": "Plunder as a counter; the factories as neutral strongpoints. No value of plunder is stated (sources differ)."
+      "invented": "Plunder as a counter (every blow on the Durg and every Lut order); the English factory as a neutral strongpoint. No value of plunder is stated (sources differ)."
     },
     {
       "id": "ch11_purandar",

@@ -44,7 +44,9 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
     if (unit?.surge !== undefined && unit.surge === turn) out.push({ icon: 'charge', title: 'GARUDA VYUHA', body: 'The eagle formation: this turn it may advance and attack.' });
     if (c.id === 'm_raja_dhwaja') out.push({ icon: 'rank', title: 'MORALE', body: 'While he stands, your other units on the Yudhbhumi deal +1 damage, and none of your units will break.' });
     if (c.vsElephant) out.push({ icon: 'ranged', title: 'ELEPHANT-SHOOTERS', body: `Trained against the great beasts: deals ${c.vsElephant} extra damage to a War Elephant.` });
-    if (c.static || c.vsGad) out.push({ icon: 'ranged', title: 'SIEGE GUNS', body: `Too heavy to leave the Rajya line. From there they bombard an enemy Gad, over the heads of any Raksha, for ${c.vsGad ?? 0} extra damage.` });
+    if (c.neutralStructure) out.push({ icon: 'raksha', title: 'NEUTRAL', body: 'Belongs to no side. It never attacks and never guards the Durg, but it strikes back at whoever attacks it, even archers and musketeers. Leave it be.' });
+    else if (c.static && !c.vsGad) out.push({ icon: 'raksha', title: 'STAYS BEHIND THE WALLS', body: 'Cannot move to the Yudhbhumi; it fights from the Rajya line.' });
+    if (c.vsGad) out.push({ icon: 'ranged', title: 'SIEGE GUNS', body: `Too heavy to leave the Rajya line. From there they bombard an enemy Gad, over the heads of any Raksha, for ${c.vsGad ?? 0} extra damage.` });
     if (c.gadWard) out.push({ icon: 'gad', title: 'KILLEDAR', body: `While he stands on your Rajya line, every blow on your Gads is ${c.gadWard} weaker. Send him to the Yudhbhumi and the walls lose him.` });
     if (c.reprisal) out.push({ icon: 'raksha', title: 'PIKES', body: `A melee unit that advanced this turn and strikes it takes ${c.reprisal} damage.` });
     if (c.id === 'm_shalya_vaidya') out.push({ icon: 'wound', title: 'SURGEON', body: 'At the start of your turn he heals 2 health on your most wounded unit.' });
@@ -74,6 +76,7 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
   if (c.empire !== 'neutral') out.push({ icon: 'empire', title: EMPIRES[c.empire].name.toUpperCase(), body: EMPIRES[c.empire].passive });
   if (c.type === 'unit' && state && isKhind(state)) out.push({ icon: 'foot', title: 'KHIND', body: khindText(frontCap(state)) });
   if (state && isNight(state)) out.push({ icon: 'dhuan', title: 'RATRA · NIGHT', body: ratraText(state.nightRaider) });
+  if (c.plunder) out.push({ icon: 'kosha', title: 'PLUNDER', body: raidText() });
   if (c.dhuanFront) out.push({ icon: 'dhuan', title: 'DHUAN', body: 'Hidden: an enemy cannot strike or target it until it strikes first.' });
   if (c.deploy === 'disarmDraw') out.push({ icon: 'yantra', title: 'SCOUT', body: 'When he is deployed, every hidden enemy Yantra is found out and spent without effect. Then you draw a card.' });
   return out;
@@ -82,6 +85,10 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
 /** DESIGN 3.2: the plain-language rule for a Khind (mountain pass) battle, for the glossary and the briefing */
 export const khindText = (n: number): string =>
   `A mountain pass: only ${n} unit${n === 1 ? '' : 's'} can stand on the Yudhbhumi at once. A few defenders can hold back many.`;
+
+/** DESIGN 3.6 (D-28): the plain-language rule for a raid, for the glossary and the briefing */
+export const raidText = (): string =>
+  'A raid: gather the plunder before the turns run out. Every point of damage on the enemy Durg is plunder, and Lut orders add more. The Durg need not fall.';
 
 /** DESIGN 3.4 (D-27): the plain-language rule for a night battle, for the glossary and the briefing */
 export const ratraText = (raider?: 0 | 1): string =>

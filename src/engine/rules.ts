@@ -293,7 +293,22 @@ function damageHQ(st: GameState, owner: PlayerIndex, amount: number): void {
   const p = st.players[owner];
   p.hq.hp -= amount;
   log(st, `${EMPIRES[p.empire].name}'s Durg takes ${amount} damage.`, owner);
+  // DESIGN 3.6 `raid`: every blow on the enemy Durg carries off plunder
+  if (owner === 1 && amount > 0) addPlunder(st, amount);
   checkDeath(st);
+}
+
+/** DESIGN 3.6 (D-28), Swarajya rules only: the `raid` objective's plunder counter (player 0's).
+    Reaching the target wins at once, unless the game is already decided. */
+export function addPlunder(st: GameState, amount: number): void {
+  const o = st.objective;
+  if (o.type !== 'raid' || !isSwarajyaRules(st.rules) || amount <= 0) return;
+  st.plunder = (st.plunder ?? 0) + amount;
+  log(st, `Plunder: ${Math.min(st.plunder, o.plunder)} of ${o.plunder}.`, 0);
+  if (!st.over && st.plunder >= o.plunder && st.players[0].hq.hp > 0) {
+    st.over = true; st.winner = 0; st.winReason = 'raid';
+    log(st, 'The pack-saddles are full. The raiders ride away.', 0);
+  }
 }
 
 export function koshaCost(st: GameState, owner: PlayerIndex, card: CardDef): number {
@@ -466,6 +481,9 @@ function startTurn(st: GameState, idx: PlayerIndex, first?: boolean): void {
     } else if (o.type === 'capture') {
       st.over = true; st.winner = 1; st.winReason = 'capture';
       log(st, 'The defenders hold; the moment has passed.', 1);
+    } else if (o.type === 'raid') {
+      st.over = true; st.winner = 1; st.winReason = 'raid';
+      log(st, 'The imperial relief is near. The raiders must go with what they have.', 1);
     }
   }
   if (idx === 0) checkCapture(st);
@@ -489,7 +507,7 @@ function fireYantra(st: GameState, owner: PlayerIndex, trigger: YantraTrigger): 
 }
 
 /* ---------------- legality ---------------- */
-const hasGuard = (list: Unit[]) => list.some(u => u.kw.includes('raksha'));
+const hasGuard = (list: Unit[]) => list.some(u => u.kw.includes('raksha') && !CARDS[u.cardId]?.neutralStructure);
 
 /** promotion: ranks a unit can earn by destroying enemies (Yuddh rules) */
 export const MAX_RANK = RULES.ranks.length - 1;
@@ -530,6 +548,7 @@ export function canAttack(st: GameState, pIdx: PlayerIndex, attackerUid: number,
   if (!found) return { ok: false, reason: 'No such unit' };
   const a = found.unit;
   if (isGadCard(a.cardId)) return { ok: false, reason: 'A Gad has no attack of its own' };
+  if (CARDS[a.cardId]?.neutralStructure) return { ok: false, reason: 'It belongs to no side and only defends itself' };
   if (!a.canAct || a.attacked) return { ok: false, reason: 'Already acted' };
   const yuddh = isYuddhRules(st.rules);
   if (yuddh && a.moved && !canCharge(a) && a.surge !== st.turn) return { ok: false, reason: 'It advanced this turn; only cavalry and chariots can charge straight in' };
@@ -725,6 +744,7 @@ function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: T
       if (c.heal) p.hq.hp = Math.min(p.hq.maxHp, p.hq.hp + c.heal);
       if (c.draw) draw(st, pIdx, c.draw);
       if (c.dharma) shiftDharma(st, pIdx, c.dharma, 'an honest account');
+      if (c.plunder && pIdx === 0) addPlunder(st, c.plunder);
     }
   }
   p.counters.ordersPlayed += 1;
@@ -867,6 +887,8 @@ export function applyActionCore(st: GameState, action: Action): Check {
     let dmgBack = (a.range === 'melee' && d.range === 'melee' && !(isYuddhRules(st.rules) && d.routed)) ? d.atk : 0;
     // Yuddh rules: pikes punish a melee unit that advanced this turn and struck them
     if (isYuddhRules(st.rules) && a.range === 'melee' && a.moved) dmgBack += CARDS[d.cardId]?.reprisal ?? 0;
+    // a neutral strongpoint (Surat's factories) fires back at anything that attacks it, ranged or not
+    if (isSwarajyaRules(st.rules) && CARDS[d.cardId]?.neutralStructure) dmgBack = Math.max(dmgBack, d.atk);
     if (dmgBack > 0) a.hp -= dmgBack;
     const dWasGad = isGadCard(d.cardId);
     if (hpAfterHit <= 0) {
@@ -917,8 +939,12 @@ export function applyActionCore(st: GameState, action: Action): Check {
 export function objectiveStatus(st: GameState):
   | { type: 'destroy' }
   | { type: 'survive' | 'deadline'; remaining: number; total: number }
-  | { type: 'capture'; forts: string[]; remaining?: number; total?: number } {
+  | { type: 'capture'; forts: string[]; remaining?: number; total?: number }
+  | { type: 'raid'; plunder: number; goal: number; remaining: number; total: number } {
   const o = st.objective || { type: 'destroy' };
+  if (o.type === 'raid') {
+    return { type: 'raid', plunder: Math.min(st.plunder ?? 0, o.plunder), goal: o.plunder, remaining: Math.max(0, o.turns - st.turn + 1), total: o.turns };
+  }
   if (o.type === 'survive' || o.type === 'deadline') {
     return { type: o.type, remaining: Math.max(0, o.turns - st.turn + 1), total: o.turns };
   }

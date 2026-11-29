@@ -66,8 +66,11 @@ export function evaluate(st: GameState, me: PlayerIndex): number {
   // a Durg near death is worth far more than its health: protect ours, finish theirs
   v -= Math.max(0, 9 - P.hq.hp) * 1.6;
   v += Math.max(0, 9 - O.hq.hp) * 1.6;
-  allUnits(st, me).forEach(x => { v += unitScore(x.unit); });
-  allUnits(st, op).forEach(x => { v -= unitScore(x.unit); });
+  // a neutral strongpoint (Surat's factories) is no one's material
+  allUnits(st, me).forEach(x => { if (!CARDS[x.unit.cardId]?.neutralStructure) v += unitScore(x.unit); });
+  allUnits(st, op).forEach(x => { if (!CARDS[x.unit.cardId]?.neutralStructure) v -= unitScore(x.unit); });
+  // DESIGN 3.6 `raid`: each point of plunder is progress toward the win, for the raider and against the defender
+  if (st.objective.type === 'raid') v += (st.plunder ?? 0) * 2 * (me === 0 ? 1 : -1);
   v += (P.hand.length - O.hand.length) * 0.9;
   v += (P.yantras.length - O.yantras.length) * 0.8;
   if (st.front.units.length) {

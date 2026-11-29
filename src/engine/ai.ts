@@ -49,11 +49,16 @@ function attackScore(st: GameState, pIdx: PlayerIndex, a: Unit, target: Target, 
   const k = aggr || 1;
   if (target.kind === 'hq') {
     const hp = st.players[enemy].hq.hp;
-    return a.atk >= hp ? 5000 : a.atk * 1.6 * k;
+    // DESIGN 3.6 `raid`: a blow on the Durg is plunder; the one that fills the saddles wins
+    const o = st.objective;
+    if (o.type === 'raid' && pIdx === 0 && (st.plunder ?? 0) + a.atk >= o.plunder) return 5000;
+    return a.atk >= hp ? 5000 : a.atk * (o.type === 'raid' && pIdx === 0 ? 2.2 : 1.6) * k;
   }
   const f = findUnit(st, enemy, target.uid);
   if (!f) return -1;
   const d = f.unit;
+  // a neutral strongpoint (Surat's factories) is no one's soldier: striking it only invites its fire
+  if (CARDS[d.cardId]?.neutralStructure) return -5;
   const isGad = isGadCard(d.cardId);
   const hitDmg = isGad ? strikeDamage(st, a, d) : a.atk;
   const kills = hitDmg >= d.hp;
@@ -151,6 +156,8 @@ function orderValue(st: GameState, pIdx: PlayerIndex, entry: PlayOption): number
   // a Khind Ambush is worth setting while the enemy still has units to send into the pass
   if (id === 'sw_khind_ambush') return p.yantras.length >= 2 || p.yantras.some(y => y.cardId === id) ? 0 : (st.players[enemy].support.some(u => !isGadCard(u.cardId)) || st.players[enemy].hand.length > 0 ? 4 : 1.5);
   // Ratri Halla (Ratra): 3 straight onto the Durg, and cover for the men already on the Yudhbhumi
+  // Lut (raid): plunder straight into the saddles, and a card; decisive when it fills them
+  if (entry.c.plunder && pIdx === 0 && st.objective.type === 'raid') return 6 + ((st.plunder ?? 0) + entry.c.plunder >= st.objective.plunder ? 20 : 0);
   if (id === 'sw_ratri_halla') return 5 + (st.players[enemy].hq.hp <= 3 ? 10 : 0) + (st.front.owner === pIdx && st.front.units.length ? 2 : 0);
   if (id === 'm_garuda_vyuha') return allUnits(st, pIdx).filter(x => x.unit.canAct && !x.unit.attacked).length >= 2 ? 7 : 0;
   if (id === 'm_makara_vyuha') return st.front.owner === pIdx && st.front.units.length >= 2 ? 6 : 0;

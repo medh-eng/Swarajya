@@ -96,8 +96,10 @@ in the tent; it is a game about the fear of treachery that both men had.
 ### 3.6 New objectives — M
 Added to the engine's `Objective` type:
 - `capture`: take the listed enemy Gad(s) (Torna, Kondhana, Panhala 1673).
-- `raid`: gain N "plunder" (a counter fed by special cards and by striking the enemy Durg), then
-  survive until turn T (Surat, Vani). The Durg need not fall.
+- `raid`: gain N "plunder" (a counter fed by special cards and by every point of damage on the enemy
+  Durg) before turn T ends (Surat, Vani). Reaching N wins at once; the Durg need not fall (D-28). A
+  neutral structure (`neutralStructure`, Surat's factories) sits on a side's Rajya line, belongs to no
+  side, never acts or guards the Durg, and strikes back at any attacker, ranged or not.
 - `escape`: a puzzle objective: move the Shivaji token off the far edge (through the enemy Rajya
   line) before turn T, with a fixed hand (Agra). Puzzle chapters run with a scripted AI.
 - `survive` (exists): Chakan (hold the turns that stand for the 56 days), Pavan Khind (hold until
@@ -247,3 +249,4 @@ Same method as YUDDH: AI "normal" vs "normal", 200 seeded games per chapter.
 - 29 Nov 2026: Ratra built (DESIGN 3.4) with a named raider (D-27); order effect `dhuanFront` and untargeted
   `hqDamage` (Ratri Halla); deploy `disarmDraw` (Bahirji Naik: the enemy's Yantras are spent without effect,
   then draw). Chapter 9, the Lal Mahal: a 10-turn deadline (the draft's 7 was 6% at Standard).
+- 29 Nov 2026: `raid` objective built (DESIGN 3.6) with neutral structures and Lut's `plunder` (D-28); chapter 10 Surat built (57.7%).

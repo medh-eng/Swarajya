@@ -788,5 +788,25 @@
 "mg_mansabdar_sawar*6",
 "y_kavach*2"
 ]
+},
+"ch10_surat": {
+"player": [
+"sw_shivaji*1",
+"sw_lut*3",
+"sw_bahirji*1",
+"sw_mavla*4",
+"sw_havaldar*2",
+"sw_shiledar*4",
+"sw_bargir*3",
+"sw_hetkari*2"
+],
+"enemy": [
+"mg_inayat_khan*1",
+"mg_surat_sipahi*6",
+"mg_ahadi*4",
+"mg_mansabdar_sawar*4",
+"mg_rajput_officer*2",
+"y_kavach*1"
+]
 }
 }

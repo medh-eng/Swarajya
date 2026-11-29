@@ -74,6 +74,11 @@ export interface CardDef {
   rarity?: Rarity;
   /** Swarajya: siege guns. Cannot leave the Rajya line (no move to the Yudhbhumi) */
   static?: boolean;
+  /** Swarajya: an order that adds this much plunder for a `raid` objective (Lut) */
+  plunder?: number;
+  /** Swarajya: belongs to no side (Surat's factories): never acts, never guards, and strikes
+      back at anything that attacks it, ranged or not. Placed on a side's Rajya line by preset. */
+  neutralStructure?: boolean;
   /** Swarajya: extra damage when this unit strikes a Gad; such a unit may also bombard an enemy Gad
       from its own Rajya line, over the heads of any Raksha (the Imperial Topkhana) */
   vsGad?: number;
@@ -143,9 +148,12 @@ export type Objective =
   /** DESIGN 3.6: take the listed Gad(s) (by cardId) away from whoever starts holding them.
       Checked after every capture, and (if `turns` is set) as a deadline at the start of a round,
       the same way `survive`/`deadline` are. */
-  | { type: 'capture'; forts: string[]; turns?: number };
+  | { type: 'capture'; forts: string[]; turns?: number }
+  /** DESIGN 3.6 (D-28): gather `plunder` (a counter fed by orders such as Lut and by every blow
+      on the enemy Durg) before `turns` run out. Reaching it wins at once; the Durg need not fall. */
+  | { type: 'raid'; plunder: number; turns: number };
 
-export type WinReason = 'destroy' | 'both' | 'survive' | 'deadline' | 'capture' | null;
+export type WinReason = 'destroy' | 'both' | 'survive' | 'deadline' | 'capture' | 'raid' | null;
 
 export interface LogEntry { turn: number; msg: string; side: number }
 
@@ -194,6 +202,8 @@ export interface GameState {
   night?: boolean;
   /** Ratra: the side moving under cover of dark; only its deployed units get Dhuan (unset = both sides, D-27) */
   nightRaider?: PlayerIndex;
+  /** DESIGN 3.6 `raid` (Swarajya rules only): plunder gathered so far by player 0 */
+  plunder?: number;
   rng: () => number;
 }
 

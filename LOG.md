@@ -987,3 +987,36 @@ Added the Ratri Halla order, square Lal Mahal Gad, Bahirji Naik, Palace Guard an
 ## 29 Nov 2026 · Surat art review
 
 Added five Batch 9 card paintings and the Surat waterfront battlefield, including the optional Castle Musketeer. The five card IDs are registered. The twelve PNG and WebP files decoded at their expected dimensions. The reference check, type check and production build passed, with 169 tests passing and 10 skipped.
+
+## 29 Nov 2026 · session 16 · Claude · Surat (chapter 10): the raid; art batches 10 and 11
+- **PR #4 (art batch 9) reviewed and merged.** All six match the sheet and the dignity rules (no victims, Lut has no
+  figures, no green on the Swarajya side; sizes 1500×2100, 1536², 2560×1440). Notes for later batches: the distant
+  smoke is drawn as thin vertical columns (reads like chimneys; ask for drifting smoke); the castle has a domed
+  palace and six bastions (the sheet asked for four, an old plain fortress); the factory is a half-timbered
+  English building (the real one was an Indian merchant house). None needs a repaint.
+- **`raid` objective** (DESIGN 3.6, **D-28**): plunder counter (`GameState.plunder`, `addPlunder`), fed by every point
+  of damage on the enemy Durg (`damageHQ`) and by an order's `plunder` field (Lut). Reaching the target wins at once;
+  the turn clock loses the raid. **Neutral structures** (`neutralStructure`): never attack, never guard the Durg,
+  strike back at any attacker (ranged too). AI: `attackScore`, `orderValue`, `evaluate`. UI: plunder/turn tag above the
+  season chip (first put on the enemy lane's label, where the cards covered it), RAID line in the briefing, glossary
+  NEUTRAL / STAYS BEHIND THE WALLS / PLUNDER. `tests/raid.test.ts` (12).
+- **Chapter 10, Surat** (`src/campaign/surat.ts`, Hemanta): Mughal Durg 20 with Surat Castle (durgWard) and the
+  Factory Guard preset; Inayat Khan in the deck (static Raksha). Balance: plunder 12 → 68.3%, 13 → 63.3%,
+  **14 → 57.7%** (300 games); ladder beginner 1%, standard 58%, careful 87% (the easy AI plays a raid badly; the
+  Easy foe option is the remedy). Five cards ported from the draft.
+- **History:** Sarkar's contents pages and p. 107 read (W-SARKAR-SURAT): the assailant and Shivaji rolled on the ground
+  and the blood was the assailant's; prisoners punished afterwards; Shivaji left at 10 a.m. on Sunday the 10th on news
+  of a relief force. C-1664-SURAT rewritten with three refs; CONTESTED #34 (dates 5–13 vs 6–10 Jan; was he hurt).
+  History note `ch10_surat` with `otherSide`; the attempt and the punishment are told plainly, not shown (D-07).
+- **Art batch 10** (`art/PROMPTS-BATCH10.md`, Purandar): `mg_jai_singh`, `mg_diler_khan` (no bow: the arrow is
+  tradition), `sw_murarbaji` (alive, going out), `sw_gad_purandar` (square), optional `mg_siege_gunner`, battlefield
+  `purandar`. **Art batch 11** (`art/PROMPTS-BATCH11.md`, Agra): `sw_hiroji` and `sw_madari_mehtar` (TRADITION),
+  `sw_mithai_petara` (no figures), `mg_agra_pahara`, optional `sw_shivaji_darbar` (Aurangzeb not shown), battlefield
+  `agra`. Five new draft ids. Vajragad's guns (taken mid-April, then turned on Purandar) seen in W-PURANDAR and the
+  encyclopedia article on Diler Khan (not yet in SOURCES.md); used only as scenery in the prompt, no fact printed.
+- Checks: `npm test` 182 passed / 10 skipped (golden included), `npx tsc --noEmit`, `npm run build`. Real playtest
+  (headless Chrome 1600x900, playwright-core from /tmp with the system Chrome, save seeded through the Lal Mahal):
+  Campaign → `__yuddhCampaignReveal('ch10_surat')` → click the node at `__yuddhCampaign()`'s position → briefing shows
+  HEMANTA and RAID lines → "To Surat" → first-move bot won on turn 6 (plunder 15, Durg 20 → 8), VICTORY with the win
+  text, zero console errors. Second short run after moving the tag: "PLUNDER 0 / 14 · TURN 2 / 10" shows above the
+  season chip, zero errors. The whole run takes about 20 minutes under swiftshader.

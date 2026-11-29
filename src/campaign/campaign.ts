@@ -35,6 +35,7 @@ import { PAVANKHIND } from './pavankhind';
 import { CHAKAN } from './chakan';
 import { UMBERKHIND } from './umberkhind';
 import { LALMAHAL } from './lalmahal';
+import { SURAT } from './surat';
 
 export interface CampaignNode {
   scenario: Scenario;
@@ -114,7 +115,8 @@ export const SWARAJYA_CAMPAIGN: CampaignNode[] = [
   { scenario: PAVANKHIND, face: 'sw_bajiprabhu', blurb: 'Hold Ghod Khind until the Raje is safe.' },
   { scenario: CHAKAN, face: 'sw_firangoji', blurb: 'Hold Chakan against Shaista Khan\'s siege.' },
   { scenario: UMBERKHIND, face: 'sw_netaji', blurb: 'Trap Kartalab Khan in the forest pass.' },
-  { scenario: LALMAHAL, face: 'sw_bahirji', blurb: 'Strike Shaista Khan in the Lal Mahal, by night.' }
+  { scenario: LALMAHAL, face: 'sw_bahirji', blurb: 'Strike Shaista Khan in the Lal Mahal, by night.' },
+  { scenario: SURAT, face: 'sw_lut', blurb: 'Raid Surat, the richest port of the empire.' }
 ];
 export const SWARAJYA: Campaign = {
   id: 'swarajya', kicker: 'ACT I · THE REBEL', title: 'Hindavi Swarajya', ground: 'torna', nodes: SWARAJYA_CAMPAIGN,

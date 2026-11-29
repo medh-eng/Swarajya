@@ -311,11 +311,11 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Game:** `ch09_lalmahal` (Ratra / deadline objective); cards `sw_ratri_halla`, `mg_gad_lalmahal`
 
 ### C-1664-SURAT · The first sack of Surat
-- **Date:** 5–13 January 1664 (some give 6–10 January)
-- **Event:** Shivaji appeared before Surat, the Mughals' richest port, which had a castle on the river Tapti but no strong defences for the town as a whole. The governor Inayat Khan shut himself in the castle and, according to the accounts, sent a man to assassinate Shivaji (who was wounded or nearly so). The city was plundered for several days, and parts of it were burnt. The English factory under George Oxenden and the Dutch factory armed themselves and were not taken. Value of the plunder: estimates differ; do not show a figure.
-- **Basis:** HISTORY. TRADITION: Shivaji spared the house of the Capuchin Father Ambrose.
-- **Refs:** W-SURAT, W-TAKAKHAV-SURAT
-- **Game:** `ch10_surat` (raid objective); cards `mg_inayat_khan`, `ei_factory_guard`
+- **Date:** January 1664: 5–13 January (W-SURAT) or 6–10 January (Sarkar); CONTESTED #34. Print "January 1664".
+- **Event:** Shivaji appeared before Surat, the Mughals' richest port, which had a castle on the river Tapti but no strong defences for the town as a whole. The governor Inayat Khan shut himself in the castle. From the castle a man was sent who attacked Shivaji during a parley; whether Shivaji was hurt is told differently (CONTESTED #34). Afterwards some prisoners were executed and others maimed. The city was plundered for several days, and parts of it were burnt. The English factory under George Oxenden and the Dutch factory armed themselves and were not taken. On news that a Mughal force was coming to relieve the town, Shivaji left suddenly and withdrew to the Konkan (Sarkar). Value of the plunder: estimates differ; do not show a figure.
+- **Basis:** HISTORY · CONTESTED (dates; the wound). TRADITION: Shivaji spared the house of the Capuchin Father Ambrose.
+- **Refs:** W-SURAT, W-TAKAKHAV-SURAT, W-SARKAR-SURAT
+- **Game:** `ch10_surat` (raid objective); cards `mg_inayat_khan`, `ei_factory_guard`, `mg_gad_surat_castle`, `sw_lut`
 
 ### C-1664-SHAHAJI-DIES · Death of Shahaji
 - **Date:** c. 1664–1665

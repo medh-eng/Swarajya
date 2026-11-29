@@ -563,28 +563,6 @@
       "phase": 4
     },
     {
-      "id": "mg_inayat_khan",
-      "name": "Inayat Khan",
-      "sub": "Governor of Surat",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 4,
-      "op": 1,
-      "atk": 1,
-      "hp": 6,
-      "range": "ranged",
-      "kw": [
-        "raksha"
-      ],
-      "text": "Raksha. Stays inside the castle.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1664-SURAT"
-      ],
-      "phase": 2
-    },
-    {
       "id": "mg_jai_singh",
       "name": "Mirza Raja Jai Singh",
       "sub": "Of Amber",
@@ -715,30 +693,6 @@
       "phase": 3
     },
     {
-      "id": "ei_factory_guard",
-      "name": "Factory Guard",
-      "sub": "East India Company",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 2,
-      "hp": 6,
-      "range": "ranged",
-      "kw": [
-        "raksha"
-      ],
-      "neutralStructure": true,
-      "text": "Raksha. Ranged. Belongs to no side: it strikes whoever attacks it.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1664-SURAT"
-      ],
-      "phase": 2,
-      "_engine": "NEW neutral structure"
-    },
-    {
       "id": "ei_revenge",
       "name": "The Revenge",
       "sub": "Company Frigate",
@@ -839,58 +793,6 @@
         "C-1677-GOLCONDA"
       ],
       "phase": 4
-    },
-    {
-      "id": "mg_gad_surat_castle",
-      "name": "Surat Castle",
-      "sub": "The Governor's Refuge",
-      "empire": "mughal",
-      "type": "gad",
-      "cost": 3,
-      "hp": 10,
-      "gad": "durgWard",
-      "text": "Gad. While it stands, each attack on your Durg is 1 weaker.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1664-SURAT"
-      ],
-      "phase": 2,
-      "_engine": "durgWard (built); the castle on the Tapti where Inayat Khan shut himself in, January 1664. Art batch 9."
-    },
-    {
-      "id": "sw_lut",
-      "name": "Lut",
-      "sub": "The Wealth of Surat",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 2,
-      "text": "Gain 3 plunder. Draw a card.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1664-SURAT"
-      ],
-      "phase": 2,
-      "_engine": "NEW: plunder counter for the `raid` objective (DESIGN 3.6). Art batch 9."
-    },
-    {
-      "id": "mg_surat_sipahi",
-      "name": "Castle Musketeer",
-      "sub": "The Governor's Garrison",
-      "empire": "mughal",
-      "type": "unit",
-      "cost": 2,
-      "op": 1,
-      "atk": 2,
-      "hp": 2,
-      "range": "ranged",
-      "text": "Ranged.",
-      "rarity": "common",
-      "basis": "GENERIC",
-      "refs": [],
-      "phase": 2,
-      "_engine": "plain unit; optional painting in art batch 9"
     },
     {
       "id": "sw_gad_purandar",

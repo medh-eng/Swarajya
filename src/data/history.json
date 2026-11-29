@@ -583,6 +583,31 @@
       "otherSide": "In the Mughal camp it was a bitter humiliation. The official court history gives it a single sentence, and Shaista Khan suspected that Jaswant Singh had let the raiders through.",
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. IV §6 (W-SARKAR-LALMAHAL, from the English factory letters and the Persian histories, with the Jedhe date); Mountstuart Elphinstone, The History of India, bk. XI ch. 2 (W-ELPHINSTONE-LALMAHAL); James Grant Duff, History of the Mahrattas, ch. 6 (W-DUFF-LALMAHAL); for the transfer to Bengal, the encyclopedia accounts of Shaista Khan (W-SHAISTA, W-BANGLAPEDIA-SHAISTA).",
       "epilogue": "Nine months later, in January 1664, Shivaji appeared before Surat, the richest port of the Mughal empire."
+    },
+    "ch10_surat": {
+      "kicker": "SURAT · 1664",
+      "happened": "In January 1664, nine months after the Lal Mahal, Shivaji appeared before Surat, the richest port of the Mughal empire. The town had a castle on the river Tapti but no strong defences for the town as a whole, and many of its people fled. The governor, Inayat Khan, shut himself up in the castle. For several days the town was plundered and parts of it were burnt. The English Company's factory under its president George Oxenden, and the Dutch factory, armed themselves and were not taken. When news came that a Mughal force was on its way to relieve the town, Shivaji left suddenly and withdrew to the Konkan.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "A man sent from the castle attacked Shivaji during a parley. Afterwards some of the prisoners were executed and others maimed. The game shows none of this."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The dates are given as 5 to 13 January or 6 to 10 January, and the accounts differ on whether Shivaji was hurt in the attack: one standard history says the blood on his clothes was his assailant's."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Shivaji is said to have spared the house of the Capuchin friar, Father Ambrose."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "Plunder as a counter, the factory as a strongpoint that belongs to no side, and the cards' numbers are the game's own. How much was carried off is not known (estimates differ widely), so the game gives no figure."
+        }
+      ],
+      "otherSide": "For the Mughal court it was a deep humiliation: the empire's greatest port had been sacked while its governor sat in the castle. The English factors, who had held their warehouse, were praised and rewarded for it.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. IV §7-9 (W-SARKAR-SURAT, from the English factory records); N. S. Takakhav, The Life of Shivaji Maharaj, ch. 17 (W-TAKAKHAV-SURAT); the encyclopedia account of the sack, after Mehendale and Sardesai (W-SURAT).",
+      "epilogue": "Within the year Aurangzeb sent Mirza Raja Jai Singh of Amber, with Diler Khan, at the head of a great army to the Deccan."
     }
   }
 }

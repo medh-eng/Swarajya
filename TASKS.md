@@ -91,14 +91,17 @@ Read `docs/PLAN.md`'s Phase 2 section, `docs/DESIGN.md` §3 (new mechanics: Khin
        Skill ladder: beginner 18%, standard 55%, careful 100%.
        **Chapter 9 (The Lal Mahal, 55.0%) built 29 Nov 2026, session 15** (Ratra with a named raider, D-27;
        `dhuanFront`, untargeted `hqDamage`, `disarmDraw`). Skill ladder: beginner 13%, standard 55%, careful 77%.
-       Pon: review the five Surat card paintings and the waterfront battlefield from batch 9.
-       Next chapter: 10 (Surat): needs the `raid` objective (plunder counter fed by `sw_lut` and blows on the
-       Durg, then survive to turn T) and neutral structures (`ei_factory_guard`). Check C-1664-SURAT's
-       assassination attempt and dates in Sarkar ch. IV §7-9 (pp. 98-106) first.
+       **Chapter 10 (Surat, 57.7%) built 29 Nov 2026, session 16** (`raid` objective, D-28; `neutralStructure`;
+       Lut's `plunder`). Skill ladder: beginner 1%, standard 58%, careful 87%. The beginner figure is low (the
+       easy AI plays a raid badly); the Easy foe option (D-23) is the remedy; recheck at the Gate.
+       Next chapter: 11 (Purandar): `survive` 10 + Bhet `jai_singh_terms` + the treaty scene (23 forts go dark,
+       C-1665-TREATY). Needs `mg_jai_singh` (`gadDamageAll` deploy, NEW), `mg_diler_khan`, `sw_murarbaji`,
+       `sw_gad_purandar` (draft). Art batch 10 (`art/PROMPTS-BATCH10.md`) is written; batch 11 (Agra) too.
+       Read Sarkar ch. V on Purandar (Vajragad, Murarbaji's sortie, the treaty) before shipping; the tradition
+       of Diler Khan's arrow stays TRADITION.
        Cosmetic: a unit hidden by Dhuan looks the same as any other on the board (only the help panel says
        so); add a smoke veil or a dimmed frame.
-       Remaining: 10
-       (Surat), 11 (Purandar treaty scene) — each needs its own chronology check (two independent sources
+       Remaining: 11 (Purandar treaty scene) — each needs its own chronology check (two independent sources
        per fact, D-22) before it ships, not just the mechanic that powers it.
 5. [~] Mughal faction: empire `mughal` and 5 cards built session 13 (`mg_shaista_khan`, `mg_rajput_officer`,
        `mg_surang`, `mg_topkhana`, `mg_mansabdar_sawar`); session 14 added `mg_kartalab_khan`, `mg_rai_bagan`.
