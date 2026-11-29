@@ -891,6 +891,95 @@
       "refs": [],
       "phase": 2,
       "_engine": "plain unit; optional painting in art batch 9"
+    },
+    {
+      "id": "sw_gad_purandar",
+      "name": "Purandar",
+      "sub": "The Twin-Hill Fort",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 0,
+      "hp": 12,
+      "gad": "rakshaHp",
+      "text": "Gad — while it stands, your Raksha units have +1 health.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR",
+        "C-1665-TREATY"
+      ],
+      "phase": 2,
+      "_engine": "Gad (existing type). Art batch 10. Numbers unbalanced."
+    },
+    {
+      "id": "mg_siege_gunner",
+      "name": "Siege Gunner",
+      "sub": "Jai Singh's Battery",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 2,
+      "range": "ranged",
+      "text": "Ranged.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": [],
+      "phase": 2,
+      "_engine": "plain unit; optional painting in art batch 10"
+    },
+    {
+      "id": "sw_mithai_petara",
+      "name": "Baskets of Sweets",
+      "sub": "The Charity of a Sick Man",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "text": "Puzzle: a unit carried in a basket passes one guard unseen.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-ESCAPE"
+      ],
+      "phase": 3,
+      "_engine": "NEW: escape puzzle (ch12). Baskets per CONTESTED #20. Art batch 11."
+    },
+    {
+      "id": "mg_agra_pahara",
+      "name": "House Guard",
+      "sub": "The Watch on the Door",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 2,
+      "op": 1,
+      "atk": 1,
+      "hp": 3,
+      "range": "melee",
+      "text": "Guard: checks what passes its door.",
+      "rarity": "common",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA"
+      ],
+      "phase": 3,
+      "_engine": "NEW: escape puzzle guard (ch12). Art batch 11."
+    },
+    {
+      "id": "sw_shivaji_darbar",
+      "name": "Pride at the Darbar",
+      "sub": "12 May 1666",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 0,
+      "text": "Opening card of the Agra puzzle: the walk-out that began the confinement.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA"
+      ],
+      "phase": 3,
+      "_engine": "NEW: ch12 opening; optional painting in art batch 11."
     }
   ]
 }
