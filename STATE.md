@@ -17,8 +17,8 @@ within 10 turns (the draft's 7 was too short). Four cards ported: `sw_ratri_hall
 your front), `sw_bahirji` (deploy `disarmDraw`: the enemy's Yantras come to nothing, then draw),
 `mg_gad_lalmahal` (durgWard), `mg_ahadi`. Balance 55.0% (300 games; ladder 13 / 55 / 77). History:
 C-1663-LALMAHAL now rests on Sarkar ch. IV §6 and Elphinstone (plus Grant Duff); the wound and the wedding
-procession are CONTESTED #33. `art/PROMPTS-BATCH9.md` (chapter 10 Surat) is written. Needs Pon: play Chakan,
-Umberkhind and the Lal Mahal, paint batch 9, phone playtest, Gate 1.
+procession are CONTESTED #33. `art/PROMPTS-BATCH9.md` (chapter 10 Surat) has six paintings ready for review. Needs Pon: play Chakan,
+Umberkhind and the Lal Mahal, review the Surat paintings, phone playtest, Gate 1.
 
 Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal. All
 battles are in the 45–70% band at Standard (Torna 58.3, Jaoli 50.0, Pratapgad 58.7, Kolhapur 54.0, Pavan Khind 57.3,
@@ -65,7 +65,7 @@ Chakan 56.7, Umberkhind 56.7, Lal Mahal 55.0).
 | Main / wiring | `src/main.ts` | title → campaign (Swarajya-only pool) → [Bhet scene when `sc.bhet` is set] → battle → next chapter, fully wired (session 8; was a placeholder) |
 | Tests | `tests/` | golden, rules, morale, search, duel, net, standing, rewards, seleucid, duelBalance, `swarajya.test.ts`, `gad.test.ts`, `scenarios.test.ts`, `bhet.test.ts`, `ganim.test.ts`, `khind.test.ts`, `survive-attrition.test.ts`, `balance.harness.test.ts` (BALANCE=1); `tests/e2e/swarajyaPlaytest.cjs` for the mandatory real playtest |
 | Deploy | `.github/workflows/deploy.yml` | test + build + publish to `gh-pages` on every push to main; live at https://medh-eng.github.io/Swarajya/ (was 7 commits stale — pushed and confirmed live, session 8) |
-| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH9.md` | Batches 1–8 fully painted and registered (batch 8, the Lal Mahal, merged 29 Nov from PR #3). **Batch 9 (chapter 10 Surat) written 29 Nov, waiting for Pon.** 46 card paintings and 9 battlefields registered |
+| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH9.md` | Batches 1–8 fully painted and registered (batch 8, the Lal Mahal, merged 29 Nov from PR #3). **Batch 9 (chapter 10 Surat) painted and awaiting review.** 51 card paintings and 10 battlefields available |
 | Art (painted) | `art/source/cards/`, `art/source/battlefields/` | Batch 1 complete: 20 of 20 cards, 3 of 3 battlefields (`torna`, `pratapgad`, `maval` — Pon painted `maval` 25 Nov 2026, same session) |
 | Sound | — | none yet (icons and favicon drawn in code) |
 

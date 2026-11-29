@@ -983,3 +983,7 @@ Added the Ratri Halla order, square Lal Mahal Gad, Bahirji Naik, Palace Guard an
   (headless Chrome 1600x900, save seeded through Umberkhind): Campaign -> The Lal Mahal (NEXT, Bahirji face) ->
   briefing shows GRISHMA and RATRA lines -> "Into the night" -> first-move bot won on turn 10 (Durg 12 -> 0),
   VICTORY with the win text, zero console errors. Known cosmetic: hidden units look like any other on the board.
+
+## 29 Nov 2026 · Surat art review
+
+Added five Batch 9 card paintings and the Surat waterfront battlefield, including the optional Castle Musketeer. The five card IDs are registered. The twelve PNG and WebP files decoded at their expected dimensions. The reference check, type check and production build passed, with 169 tests passing and 10 skipped.

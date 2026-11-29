@@ -91,6 +91,7 @@ Read `docs/PLAN.md`'s Phase 2 section, `docs/DESIGN.md` §3 (new mechanics: Khin
        Skill ladder: beginner 18%, standard 55%, careful 100%.
        **Chapter 9 (The Lal Mahal, 55.0%) built 29 Nov 2026, session 15** (Ratra with a named raider, D-27;
        `dhuanFront`, untargeted `hqDamage`, `disarmDraw`). Skill ladder: beginner 13%, standard 55%, careful 77%.
+       Pon: review the five Surat card paintings and the waterfront battlefield from batch 9.
        Next chapter: 10 (Surat): needs the `raid` objective (plunder counter fed by `sw_lut` and blows on the
        Durg, then survive to turn T) and neutral structures (`ei_factory_guard`). Check C-1664-SURAT's
        assassination attempt and dates in Sarkar ch. IV §7-9 (pp. 98-106) first.
