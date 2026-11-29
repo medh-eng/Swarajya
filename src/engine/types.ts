@@ -19,7 +19,7 @@ export type GadEffect = 'kosha1' | 'drawEvery2' | 'rakshaHp' | 'durgWard' | 'shi
 export type Range = 'melee' | 'ranged';
 export type AiLevel = 'easy' | 'normal' | 'hard' | 'search';
 export type Line = 'support' | 'front';
-export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal';
+export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw';
 export type YantraTrigger = 'onEnemyDeploy' | 'onHQAttack' | 'onUnitAttack' | 'onEnemyAdvance';
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary';
 
@@ -80,6 +80,8 @@ export interface CardDef {
   /** Swarajya aura: while this unit stands on its owner's Rajya line, each blow on that owner's
       Gads is this much weaker (Firangoji Narsala) */
   gadWard?: number;
+  /** Swarajya (orders): your units on the Yudhbhumi gain Dhuan, hidden until they next strike (Ratri Halla) */
+  dhuanFront?: boolean;
   /** Swarajya rules, type 'gad' only: the standing benefit this fort gives while it stands */
   gad?: GadEffect;
 }
@@ -188,6 +190,10 @@ export interface GameState {
   season?: Season;
   /** DESIGN 3.2 Khind (Swarajya rules only): how many units the Yudhbhumi holds; unset = 4 */
   frontSize?: number;
+  /** DESIGN 3.4 Ratra (Swarajya rules only): the battle is fought at night */
+  night?: boolean;
+  /** Ratra: the side moving under cover of dark; only its deployed units get Dhuan (unset = both sides, D-27) */
+  nightRaider?: PlayerIndex;
   rng: () => number;
 }
 
@@ -246,6 +252,10 @@ export interface NewGameOptions {
   season?: Season;
   /** DESIGN 3.2 Khind: a mountain pass, where the Yudhbhumi holds only this many units (Swarajya rules only; default 4) */
   frontSize?: number;
+  /** DESIGN 3.4 Ratra: a night battle (Swarajya rules only) */
+  night?: boolean;
+  /** Ratra: the raider, whose deployed units alone get Dhuan (unset = both sides, D-27) */
+  nightRaider?: PlayerIndex;
 }
 export type Ruleset = 'classic' | 'yuddh' | 'swarajya';
 /** Ritu, the season a battle is fought in (Yuddh rules) */

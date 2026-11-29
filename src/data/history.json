@@ -558,6 +558,31 @@
       "otherSide": "For the Mughals it was an embarrassment rather than a disaster: the column came home, but without its baggage and without reaching the Konkan. Rai Bagan is remembered on that side for the clear head that saved the army.",
       "source": "Sources: C. V. Vaidya, Shivaji the Founder of Maratha Swaraj, ch. XVII (W-VAIDYA-UMBER, with the Jedhe date); History Files, The Marathas part 5 (W-HISTFILES-MARATHAS05); Sahasa, Conquest of South Konkan (W-SAHASA-SKONKAN); the encyclopedia accounts of the battle (W-UMBER, W-UMBER-IIAB).",
       "epilogue": "While Netaji Palkar watched the Mughals, Shivaji swept down the South Konkan coast. Two years later, in April 1663, he struck at Shaista Khan himself, at night, in the Lal Mahal."
+    },
+    "ch09_lalmahal": {
+      "kicker": "THE LAL MAHAL · 1663",
+      "happened": "For three years Shaista Khan, the emperor's uncle and viceroy of the Deccan, had held Pune. He lived with his household in the Lal Mahal, the house where Shivaji had grown up, with his guards, attendants and offices in the buildings round it; Maharaja Jaswant Singh's camp lay farther off, across the road south to Sinhagad. On the night of 5 April 1663 Shivaji led a small chosen band into Pune and broke into the house he knew so well. In the dark, Shaista Khan escaped through a window, wounded in the hand. His son Abul Fath, who ran to his father's defence, was killed, with guards and attendants, and some of the women of the household were killed or wounded in the confusion. The band withdrew, and no one pursued it.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Jaswant Singh, camped across the raiders' road, neither defended the viceroy nor blocked the retreat. Within the year Shaista Khan was moved to Bengal, as its subahdar from March 1664."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "The band is said to have come into Pune with a wedding procession, by leave of the camp. Elphinstone tells it so; the earliest record, an English factor's letter of 12 April 1663 with Shivaji's own account, is the source historians lean on for the rest."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The sources do not agree on the wound: a thumb, one finger or two. The game says only that he was wounded in the hand."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game you break the viceroy's quarters in a battle against the clock; in history it was a swift raid inside one house. The night rules, the cards' numbers and the Palace Guards are the game's own. No figures are given for either side."
+        }
+      ],
+      "otherSide": "In the Mughal camp it was a bitter humiliation. The official court history gives it a single sentence, and Shaista Khan suspected that Jaswant Singh had let the raiders through.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. IV §6 (W-SARKAR-LALMAHAL, from the English factory letters and the Persian histories, with the Jedhe date); Mountstuart Elphinstone, The History of India, bk. XI ch. 2 (W-ELPHINSTONE-LALMAHAL); James Grant Duff, History of the Mahrattas, ch. 6 (W-DUFF-LALMAHAL); for the transfer to Bengal, the encyclopedia accounts of Shaista Khan (W-SHAISTA, W-BANGLAPEDIA-SHAISTA).",
+      "epilogue": "Nine months later, in January 1664, Shivaji appeared before Surat, the richest port of the Mughal empire."
     }
   }
 }

@@ -150,6 +150,8 @@ function orderValue(st: GameState, pIdx: PlayerIndex, entry: PlayOption): number
   if (id === 'nd_kashtha_prakara') return p.yantras.length >= 2 ? 0 : 3.5;
   // a Khind Ambush is worth setting while the enemy still has units to send into the pass
   if (id === 'sw_khind_ambush') return p.yantras.length >= 2 || p.yantras.some(y => y.cardId === id) ? 0 : (st.players[enemy].support.some(u => !isGadCard(u.cardId)) || st.players[enemy].hand.length > 0 ? 4 : 1.5);
+  // Ratri Halla (Ratra): 3 straight onto the Durg, and cover for the men already on the Yudhbhumi
+  if (id === 'sw_ratri_halla') return 5 + (st.players[enemy].hq.hp <= 3 ? 10 : 0) + (st.front.owner === pIdx && st.front.units.length ? 2 : 0);
   if (id === 'm_garuda_vyuha') return allUnits(st, pIdx).filter(x => x.unit.canAct && !x.unit.attacked).length >= 2 ? 7 : 0;
   if (id === 'm_makara_vyuha') return st.front.owner === pIdx && st.front.units.length >= 2 ? 6 : 0;
   return 3;
@@ -163,6 +165,8 @@ function unitPlayScore(st: GameState, pIdx: PlayerIndex, entry: PlayOption): num
   if (c.kw && c.kw.includes('veg')) s += 2.2;
   if (c.kw && c.kw.includes('raksha')) s += 1.4;
   if (c.deploy) s += 1.2;
+  // Bahirji Naik: worth far more when the enemy has traps waiting
+  if (c.deploy === 'disarmDraw') s += 1.5 * st.players[other(pIdx)].yantras.length;
   if (st.players[other(pIdx)].support.length >= 3 && (c.hp ?? 0) <= 2) s -= 0.8;
   if (p.hand.length >= 8) s += 1;
   return s;

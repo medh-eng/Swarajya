@@ -40,6 +40,7 @@ export const UMBERKHIND: Scenario = {
   winText: turn => `By turn ${turn} the column is surrounded. On Rai Bagan's advice Kartalab Khan asks for terms; the Raje lets the army go back up the pass, leaving its baggage behind.`,
   loseText: 'The column fights its way down the pass and out into the Konkan.',
   goLabel: 'Spring the trap',
+  nextId: 'ch09_lalmahal',
   playerDeck, enemyDeck,
   // unreviewed Marathi, same status as the vertical slice's (Q-05) — see src/i18n.ts
   mr: {

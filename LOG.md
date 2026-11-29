@@ -953,3 +953,33 @@ the harness wins 57% of games.
 ## Lal Mahal art review
 
 Added the Ratri Halla order, square Lal Mahal Gad, Bahirji Naik, Palace Guard and Pune night battlefield from Batch 8. PNG masters and WebP exports are ready for review. The four card paintings bring the registry to 46.
+
+## 29 Nov 2026 · Session 15: art batch 8 merged; Chapter 9 The Lal Mahal built (Ratra); art batch 9 written
+
+- **Art batch 8 merged** (PR #3): `sw_ratri_halla` (no figures: a broken wall, a covered lamp, a rope), `mg_gad_lalmahal`
+  (square, a brick-and-timber wada with crimson awnings), `sw_bahirji` (a plain traveller watching two guards, no
+  community markers), optional `mg_ahadi`, and the `lalmahal` night battlefield (calm moonlit square in the middle
+  band). Checked against the sheet: nothing of the killings shown, no green on the Swarajya side. Note for a later
+  batch: the Gad shows a full moon, the other night paintings a crescent (harmless; the moon's phase that night is
+  not in the chronology).
+- **Ratra (night)**, DESIGN 3.4, Swarajya only: raider's deployed units get Dhuan; ranged −1 (not stacked on Grishma);
+  Yantras −1. **D-27:** with Dhuan for both sides the raid was unwinnable (6.5% at the draft's settings, defenders'
+  hidden units held the Yudhbhumi), so a night chapter names its raider (`nightRaider`). New order fields
+  `dhuanFront` and untargeted `hqDamage`; deploy `disarmDraw`. AI values, glossary (RATRA, DHUAN for keywords too,
+  SCOUT, a `dhuan` icon), briefing line, lane label "YUDHBHUMI · NIGHT". `tests/ratra.test.ts` (10).
+- **Chapter 9, The Lal Mahal** (`src/campaign/lalmahal.ts`): break the viceroy's quarters within 10 turns at night
+  (Grishma). Enemy Durg 12 with the Lal Mahal Gad and a Palace Guard preset; Mughal deck has two Kavach Yantras for
+  Bahirji to find. Balance: 7 turns / Durg 16 gave 6%; 10 turns / Durg 12 gives **55.0%** (300 games); ladder
+  beginner 13%, standard 55%, careful 77%. Win text: the Khan escapes wounded in the hand, the band is gone; the
+  killing is told only in the History note (D-07).
+- **History:** C-1663-LALMAHAL rewritten on Sarkar ch. IV §6 pp. 92, 94-96 (W-SARKAR-LALMAHAL) and Elphinstone
+  (W-ELPHINSTONE-LALMAHAL), with Grant Duff (W-DUFF-LALMAHAL). CONTESTED #33: the wound (thumb / one / two fingers)
+  and the wedding procession (TRADITION; Sarkar p. 93 not yet read). C-1664-SURAT: the castle on the Tapti and the
+  burning added (W-SURAT, W-TAKAKHAV-SURAT). History note `ch09_lalmahal` with `otherSide`.
+- **Art batch 9** (`art/PROMPTS-BATCH9.md`, chapter 10 Surat): `mg_inayat_khan`, `ei_factory_guard`,
+  `mg_gad_surat_castle` (square), `sw_lut` (order, no figures), optional `mg_surat_sipahi`, battlefield `surat`.
+  New draft cards `mg_gad_surat_castle`, `sw_lut`, `mg_surat_sipahi`.
+- Checks: `npm test` 169 passed / 10 skipped (golden included), `npx tsc --noEmit`, `npm run build`. Real playtest
+  (headless Chrome 1600x900, save seeded through Umberkhind): Campaign -> The Lal Mahal (NEXT, Bahirji face) ->
+  briefing shows GRISHMA and RATRA lines -> "Into the night" -> first-move bot won on turn 10 (Durg 12 -> 0),
+  VICTORY with the win text, zero console errors. Known cosmetic: hidden units look like any other on the board.

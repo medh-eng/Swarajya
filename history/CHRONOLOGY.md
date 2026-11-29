@@ -304,15 +304,15 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Game:** `ch08_umberkhind` (Khind of 2); cards `mg_kartalab_khan`, `mg_rai_bagan`, `sw_khind_ambush`, `sw_netaji`
 
 ### C-1663-LALMAHAL · The night raid on the Lal Mahal
-- **Date:** night of 5–6 April 1663
-- **Event:** Shivaji led a small chosen band into Pune at night and broke into the Lal Mahal, his boyhood home, where Shaista Khan was living. Shaista Khan escaped through a window but lost fingers; his son Abul Fath was killed, with guards and attendants. Maharaja Jaswant Singh, camped nearby, did not intervene. The news reached Aurangzeb weeks later. Shaista Khan was moved to Bengal, as its subahdar from March 1664, and is said to have left without the customary audience with the emperor.
-- **Basis:** HISTORY. TRADITION: entry disguised as a wedding procession (some accounts say as a Deccani relief party).
-- **Refs:** W-LALMAHAL, W-NIGHTRAID, W-SHAISTA, W-BANGLAPEDIA-SHAISTA
-- **Game:** `ch09_lalmahal` (Ratra / deadline objective)
+- **Date:** night of 5–6 April 1663 (Sarkar: 5 April 1663, the Jedhe chronology cited for the date; it fell in the month of Ramzan)
+- **Event:** Shaista Khan had held Pune since May 1660 and lived, with his household, in the house where Shivaji had grown up (the Lal Mahal); his guards, attendants and offices were in the buildings round it, and Maharaja Jaswant Singh's camp lay farther off, across the road south to Sinhagad. Shivaji led a small chosen band into Pune at night and broke into the house. Shaista Khan escaped through a window, wounded in the hand (the sources differ on the wound: a thumb in Sarkar, one finger in Grant Duff, two in Elphinstone; CONTESTED #33). His son Abul Fath was killed, with guards and attendants. The band withdrew unpursued; Jaswant Singh, camped across their road, did not intervene. Shaista Khan was moved to Bengal, as its subahdar from March 1664.
+- **Basis:** HISTORY. TRADITION: entry disguised as a wedding procession (Elphinstone states it; Sarkar's p. 93, where he tells how the band got in, is not yet read; some accounts say a Deccani relief party). The earliest record is an English factor's letter from Rajapur of 12 April 1663 giving Shivaji's own account (Gyffard to Surat, via Sarkar).
+- **Refs:** W-SARKAR-LALMAHAL, W-ELPHINSTONE-LALMAHAL, W-DUFF-LALMAHAL, W-LALMAHAL, W-NIGHTRAID, W-SHAISTA, W-BANGLAPEDIA-SHAISTA
+- **Game:** `ch09_lalmahal` (Ratra / deadline objective); cards `sw_ratri_halla`, `mg_gad_lalmahal`
 
 ### C-1664-SURAT · The first sack of Surat
 - **Date:** 5–13 January 1664 (some give 6–10 January)
-- **Event:** Shivaji appeared before Surat, the Mughals' richest port. The governor Inayat Khan shut himself in the castle and, according to the accounts, sent a man to assassinate Shivaji (who was wounded or nearly so). The city was plundered for several days. The English factory under George Oxenden and the Dutch factory armed themselves and were not taken. Value of the plunder: estimates differ; do not show a figure.
+- **Event:** Shivaji appeared before Surat, the Mughals' richest port, which had a castle on the river Tapti but no strong defences for the town as a whole. The governor Inayat Khan shut himself in the castle and, according to the accounts, sent a man to assassinate Shivaji (who was wounded or nearly so). The city was plundered for several days, and parts of it were burnt. The English factory under George Oxenden and the Dutch factory armed themselves and were not taken. Value of the plunder: estimates differ; do not show a figure.
 - **Basis:** HISTORY. TRADITION: Shivaji spared the house of the Capuchin Father Ambrose.
 - **Refs:** W-SURAT, W-TAKAKHAV-SURAT
 - **Game:** `ch10_surat` (raid objective); cards `mg_inayat_khan`, `ei_factory_guard`

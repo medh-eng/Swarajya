@@ -3,7 +3,7 @@
    Ported line-for-line from the prototype engine; the golden
    trace test proves the two produce identical games.
    ============================================================ */
-import { frontCap, isKhind, isSwarajyaRules, isYuddhRules } from './ruleset';
+import { frontCap, isKhind, isNight, isSwarajyaRules, isYuddhRules } from './ruleset';
 import { CARDS, CARD_LIST, EMPIRES } from './cards';
 import { RULES } from '../data';
 import type {
@@ -303,6 +303,8 @@ export function koshaCost(st: GameState, owner: PlayerIndex, card: CardDef): num
   if (card.type !== 'unit' && lvl) c = Math.max(1, c - lvl);
   if (card.type === 'unit' && card.cost >= 3 && pl.empire === 'maurya' && (pl.counters.unitsThisTurn || 0) === 0) c = c - 1;
   if (isYuddhRules(st.rules) && card.type !== 'unit' && dharmaOf(pl) <= -DHARMA_MAX) c = Math.max(0, c - 1);
+  // Ratra (DESIGN 3.4): traps are cheaper to lay in the dark
+  if (card.type === 'yantra' && isNight(st)) c = Math.max(0, c - 1);
   return c;
 }
 
@@ -340,6 +342,7 @@ export function newGame(opts: NewGameOptions): GameState {
     rules: opts.rules || 'classic',
     season: isYuddhRules(opts.rules) ? opts.season || 'sharad' : undefined,
     ...(isSwarajyaRules(opts.rules) && opts.frontSize ? { frontSize: opts.frontSize } : {}),
+    ...(isSwarajyaRules(opts.rules) && opts.night ? { night: true, ...(opts.nightRaider !== undefined ? { nightRaider: opts.nightRaider } : {}) } : {}),
     rng: () => 0
   } as GameState;
   st.rng = rngFactory(st.seed);
@@ -500,6 +503,8 @@ export function strikeDamage(st: GameState, a: Unit, target?: { cardId: string; 
   if (a.cardId !== 'm_raja_dhwaja' && st.front.units.includes(a)
     && allUnits(st, a.owner).some(x => x.unit.cardId === 'm_raja_dhwaja')) d += 1;
   if (st.season === 'grishma' && a.range === 'ranged') d = Math.max(Math.min(1, d), d - 1);
+  // Ratra (DESIGN 3.4): you cannot see the target (one penalty only, not stacked on Grishma's haze)
+  if (isNight(st) && st.season !== 'grishma' && a.range === 'ranged') d = Math.max(Math.min(1, d), d - 1);
   if (target && isElephant(target)) d += CARDS[a.cardId]?.vsElephant ?? 0;
   // Swarajya: siege guns hit forts harder; a killedar on the walls blunts every blow on them
   if (target && isSwarajyaRules(st.rules) && isGadCard(target.cardId)) {
@@ -645,6 +650,17 @@ function applyDeploy(st: GameState, pIdx: PlayerIndex, unit: Unit, line: Line): 
       if (st.front.owner === other(pIdx)) [...st.front.units].forEach(u => damageUnit(st, other(pIdx), u.uid, 1));
       break;
     case 'drawHeal': draw(st, pIdx, 1); p.hq.hp = Math.min(p.hq.maxHp, p.hq.hp + 2); break;
+    case 'disarmDraw': {
+      // Bahirji Naik (Swarajya): the enemy's hidden traps are found out and come to nothing
+      const foe = st.players[other(pIdx)];
+      if (foe.yantras.length) {
+        log(st, `${unit.name} finds out ${foe.yantras.length === 1 ? 'a hidden Yantra' : `${foe.yantras.length} hidden Yantras`}; they come to nothing.`, pIdx);
+        foe.yantras.forEach(y => { foe.discard.push(y.cardId); pushEvent(st, { t: 'yantra', owner: other(pIdx), cardId: y.cardId }); });
+        foe.yantras.length = 0;
+      }
+      draw(st, pIdx, 1);
+      break;
+    }
     case 'elephantBuff':
       allUnits(st, pIdx).forEach(x => { if (isElephant(x.unit)) { x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; } });
       break;
@@ -696,6 +712,12 @@ function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: T
         damageUnit(st, t.owner, t.uid, legendary && c.powerVsLegendary ? c.powerVsLegendary : c.power, pIdx);
       }
       if (c.hqDamage && t && t.kind === 'unit') damageHQ(st, t.owner, c.hqDamage);
+      // an untargeted order with hqDamage strikes the enemy Durg directly (Swarajya: Ratri Halla)
+      if (c.hqDamage && !c.target && isSwarajyaRules(st.rules)) damageHQ(st, other(pIdx), c.hqDamage);
+      if (c.dhuanFront && isSwarajyaRules(st.rules) && st.front.owner === pIdx) st.front.units.forEach(u => {
+        if (!u.kw.includes('dhuan')) u.kw.push('dhuan');
+        u.smokeBroken = false;
+      });
       if (c.damageAll) damageAll(st, other(pIdx), c.damageAll, pIdx);
       if (c.damageFront && st.front.owner === other(pIdx)) [...st.front.units].forEach(u => damageUnit(st, other(pIdx), u.uid, c.damageFront as number, pIdx));
       if (c.buffAtk) allUnits(st, pIdx).forEach(x => { x.unit.atk += c.buffAtk as number; });
@@ -741,6 +763,9 @@ export function applyActionCore(st: GameState, action: Action): Check {
       const u = makeUnit(st, cardId, pIdx);
       p.support.push(u);
       u.canAct = u.kw.includes('veg');
+      // Ratra (DESIGN 3.4): a raider's unit brought up in the dark is hidden until it first strikes.
+      // Only the raider's (D-27): defenders hidden on the Yudhbhumi would make a raid unwinnable.
+      if (isNight(st) && (st.nightRaider === undefined || st.nightRaider === pIdx) && !u.kw.includes('dhuan')) u.kw.push('dhuan');
       p.counters.unitsThisTurn = (p.counters.unitsThisTurn || 0) + 1;
       log(st, `${EMPIRES[p.empire].name} deploys ${u.name}.`, pIdx);
       pushEvent(st, { t: 'deploy', owner: pIdx, uid: u.uid, cardId });

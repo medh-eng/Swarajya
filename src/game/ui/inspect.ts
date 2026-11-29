@@ -43,6 +43,9 @@ function icon(kind: GlossIcon, r: number): Graphics {
       .poly([s * 0.6, -s * 0.6, s * 0.1, -s * 0.55, s * 0.55, -s * 0.1]).fill(INK.goldPale)
       .moveTo(s * 0.6, -s * 0.6).lineTo(-s * 0.8, s * 0.6).stroke({ width: 2, color: INK.goldPale, alpha: 0.5 })
       .poly([-s * 0.8, s * 0.6, -s * 0.25, s * 0.5, -s * 0.7, s * 0.05]).fill({ color: INK.goldPale, alpha: 0.5 }); break;
+    // Dhuan and Ratra: a crescent moon behind a drift of smoke
+    case 'dhuan': g.arc(0, 0, s * 0.7, Math.PI * 0.35, Math.PI * 1.65).arc(s * 0.28, 0, s * 0.52, Math.PI * 1.55, Math.PI * 0.45, true).fill(INK.goldPale)
+      .moveTo(-s * 0.9, s * 0.75).bezierCurveTo(-s * 0.4, s * 0.45, 0, s * 1.0, s * 0.9, s * 0.65).stroke(gold); break;
   }
   return g;
 }

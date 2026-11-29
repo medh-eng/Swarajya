@@ -440,8 +440,7 @@
 "n_senapati",
 "y_pratikar"
 ]
-}
-,
+},
 "chandawar": {
 "player": [
 "r_kashi_sena*4",
@@ -769,6 +768,25 @@
 "mg_rai_bagan*1",
 "mg_rajput_officer*4",
 "mg_mansabdar_sawar*12"
+]
+},
+"ch09_lalmahal": {
+"player": [
+"sw_shivaji*1",
+"sw_bahirji*1",
+"sw_ratri_halla*2",
+"sw_mavla*4",
+"sw_havaldar*3",
+"sw_shiledar*3",
+"sw_bargir*3",
+"sw_hetkari*2"
+],
+"enemy": [
+"mg_shaista_khan*1",
+"mg_ahadi*6",
+"mg_rajput_officer*3",
+"mg_mansabdar_sawar*6",
+"y_kavach*2"
 ]
 }
 }

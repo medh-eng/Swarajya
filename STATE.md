@@ -3,34 +3,36 @@
 *Read this first in every session. It is a snapshot, rewritten (not appended) at the end of each
 session. History of changes lives in `LOG.md`.*
 
-**Last updated:** 28 Nov 2026 (session 14) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 under way (steps 1–2 done, step 3 partly done, step 5 Mughal faction started; chapters 3, 5, 6, 7 and 8 built)** · **Next gate:** Gate 1 (vertical slice)
+**Last updated:** 29 Nov 2026 (session 15) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 under way (steps 1–2 done, step 3 mostly done, step 5 Mughal faction started; chapters 3, 5, 6, 7, 8 and 9 built)** · **Next gate:** Gate 1 (vertical slice)
 
 ## In one paragraph
 Swarajya is a KARDS-style card game of Chhatrapati Shivaji Maharaj's life and wars, built on the YUDDH engine
-(ruleset `'swarajya'`). **Session 14 (28 Nov 2026):** art batch 7 reviewed and merged (PR #2: 42 card
-paintings, 8 battlefields). **Chapter 8, Umberkhind, is built and playable**: Kartalab Khan's column is
-already in a Khind of 2 when the battle opens, and you break it as Shivaji. The new **Khind Ambush** Yantra
-(`onEnemyAdvance` trigger) strikes each enemy unit as it advances into the pass. Four cards ported:
-`mg_kartalab_khan`, `mg_rai_bagan`, `sw_khind_ambush`, `sw_netaji`. Balance 56.7% (300 games). The draft's
-Rai Bagan Bhet was dropped (D-26): her advice to ask for terms is the win text. History: Vaidya ch. XVII read;
-it gives the Jedhe date as 2 February 1661, so the game prints "February 1661" (CONTESTED #9 updated) and
-the disagreements over Rai Bagan's family and where the trap closed are CONTESTED #32. Session 13 built
-chapter 7 Chakan (siege mechanics, the Mughal faction). `art/PROMPTS-BATCH8.md` (chapter 9 Lal Mahal: Ratri
-Halla, the Lal Mahal Gad, Bahirji Naik, an optional Palace Guard, the `lalmahal` night battlefield) has five paintings ready for review. Needs Pon: play Chakan and Umberkhind, review batch 8, phone playtest, Gate 1.
+(ruleset `'swarajya'`). **Session 15 (29 Nov 2026):** art batch 8 reviewed and merged (PR #3: Ratri Halla, the
+Lal Mahal, Bahirji Naik, the Palace Guard, the `lalmahal` battlefield; 46 card paintings, 9 battlefields).
+**Chapter 9, The Lal Mahal, is built and playable**: the first night chapter. **Ratra** (DESIGN 3.4): the raider's
+deployed units are hidden by Dhuan until they first strike, ranged units strike 1 weaker (not stacked on
+Grishma), Yantras cost 1 less. **D-27:** only the named raider's units are hidden; with both sides hidden the
+defenders on the Yudhbhumi could not be struck and the raid was unwinnable (6%). Break the viceroy's quarters
+within 10 turns (the draft's 7 was too short). Four cards ported: `sw_ratri_halla` (3 to the Durg + Dhuan for
+your front), `sw_bahirji` (deploy `disarmDraw`: the enemy's Yantras come to nothing, then draw),
+`mg_gad_lalmahal` (durgWard), `mg_ahadi`. Balance 55.0% (300 games; ladder 13 / 55 / 77). History:
+C-1663-LALMAHAL now rests on Sarkar ch. IV §6 and Elphinstone (plus Grant Duff); the wound and the wedding
+procession are CONTESTED #33. `art/PROMPTS-BATCH9.md` (chapter 10 Surat) is written. Needs Pon: play Chakan,
+Umberkhind and the Lal Mahal, paint batch 9, phone playtest, Gate 1.
 
-Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind. All battles are in
-the 45–70% band at Standard (Torna 58.3, Jaoli 50.0, Pratapgad 58.7, Kolhapur 54.0, Pavan Khind 57.3, Chakan 56.7,
-Umberkhind 56.7).
+Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal. All
+battles are in the 45–70% band at Standard (Torna 58.3, Jaoli 50.0, Pratapgad 58.7, Kolhapur 54.0, Pavan Khind 57.3,
+Chakan 56.7, Umberkhind 56.7, Lal Mahal 55.0).
 
 ## Start here (next session)
 1. Read this file, `TASKS.md` ("Phase 1" and "Phase 2"), the last three `LOG.md` entries, then `CLAUDE.md`.
 2. `npm ci`, then `npm test`, `npx tsc --noEmit`, `npm run build`: all must pass before you change anything.
-3. Next Claude work: **chapter 9 The Lal Mahal** (`data/chapters.json` ch09: deadline 7 turns, Ratra). Needs
-   **Ratra** (night; DESIGN 3.x; Dhuan, hidden until it strikes, is the nearest engine pattern) and the
-   order `sw_ratri_halla` (Durg damage plus Dhuan for your front units). Draft cards ready: `sw_ratri_halla`,
-   `sw_bahirji` (needs a `revealYantrasDraw` deploy), `mg_gad_lalmahal` (durgWard, enemy-held), `mg_ahadi`.
-   Check C-1663-LALMAHAL's sources (only W-LALMAHAL is "good") before shipping; the wedding-procession
-   disguise is TRADITION. Then ch10 Surat. `shipsAtk` is still unwired.
+3. Next Claude work: **chapter 10 Surat** (`data/chapters.json` ch10: `raid`, plunder 12 by turn 10). Needs the
+   **`raid` objective** (DESIGN 3.6: a plunder counter fed by special cards such as `sw_lut` and by blows on the
+   enemy Durg, then survive to turn T) and **neutral structures** (`ei_factory_guard`: belongs to no side,
+   strikes whoever attacks it). Draft cards ready: `mg_inayat_khan`, `ei_factory_guard`, `mg_gad_surat_castle`,
+   `sw_lut`, `mg_surat_sipahi`. Read Sarkar ch. IV §7-9 (pp. 98-106) for C-1664-SURAT before shipping (the
+   attempt on Shivaji's life, the dates). Then ch11 Purandar. `shipsAtk` is still unwired.
 4. Before adding a scenario: `heroCard`, `defeatCard` and a campaign node's `face` must be ids in
    `src/data/cards.json` (not only the draft), or `cardFace()` throws when the screen opens. Preset cards'
    art is preloaded by `battleArt()` (fixed session 13).
@@ -48,7 +50,7 @@ Umberkhind 56.7).
 | Roadmap | `docs/PLAN.md` | v1 (Phase 0 done) |
 | Chronology (single source of truth) | `history/CHRONOLOGY.md` | 73 entries; Purandare pp. 154-169, 207-284 recorded (Torna to the Pratapgad meeting); VERIFY items below |
 | Sources | `history/SOURCES.md` | P/S/W lists; primary texts still to obtain |
-| Contested points | `history/CONTESTED.md` | 32 items (#31 Chakan dates; #32 Rai Bagan and where the Umberkhind trap closed); #27-#29 open (Baji More's fate; elder Sambhaji and Afzal; Siddi Hilal's side in 1659) |
+| Contested points | `history/CONTESTED.md` | 33 items (#31 Chakan dates; #32 Rai Bagan and where the Umberkhind trap closed; #33 Shaista Khan's wound and the wedding procession); #27-#29 open (Baji More's fate; elder Sambhaji and Afzal; Siddi Hilal's side in 1659) |
 | People and spellings | `history/PEOPLE.md` | v1 |
 | AI reports review | `history/AI-REPORTS-REVIEW.md` | ChatGPT and Gemini reports checked claim by claim |
 | Purandare check list | `history/PURANDARE-CHECK.md` | Rows checked from the pages Pon sent (not a gate, D-22); no more pages needed unless a point is disputed |
@@ -63,7 +65,7 @@ Umberkhind 56.7).
 | Main / wiring | `src/main.ts` | title → campaign (Swarajya-only pool) → [Bhet scene when `sc.bhet` is set] → battle → next chapter, fully wired (session 8; was a placeholder) |
 | Tests | `tests/` | golden, rules, morale, search, duel, net, standing, rewards, seleucid, duelBalance, `swarajya.test.ts`, `gad.test.ts`, `scenarios.test.ts`, `bhet.test.ts`, `ganim.test.ts`, `khind.test.ts`, `survive-attrition.test.ts`, `balance.harness.test.ts` (BALANCE=1); `tests/e2e/swarajyaPlaytest.cjs` for the mandatory real playtest |
 | Deploy | `.github/workflows/deploy.yml` | test + build + publish to `gh-pages` on every push to main; live at https://medh-eng.github.io/Swarajya/ (was 7 commits stale — pushed and confirmed live, session 8) |
-| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH8.md` | Batches 1–7 fully painted and registered (batch 7, Umberkhind, merged 28 Nov from PR #2). **Batch 8 (chapter 9 Lal Mahal) painted, awaiting review.** 46 card paintings and 9 battlefields registered |
+| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH9.md` | Batches 1–8 fully painted and registered (batch 8, the Lal Mahal, merged 29 Nov from PR #3). **Batch 9 (chapter 10 Surat) written 29 Nov, waiting for Pon.** 46 card paintings and 9 battlefields registered |
 | Art (painted) | `art/source/cards/`, `art/source/battlefields/` | Batch 1 complete: 20 of 20 cards, 3 of 3 battlefields (`torna`, `pratapgad`, `maval` — Pon painted `maval` 25 Nov 2026, same session) |
 | Sound | — | none yet (icons and favicon drawn in code) |
 
@@ -119,6 +121,13 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
   Rajya line, ignoring the Raksha guard (`canAttack`); order `target: 'enemyGad'` (`canPlay`, `playableCards`,
   `legalActions`). AI: `attackScore` uses `strikeDamage` against Gads; `gadPlayScore` values durgWard Gads.
   All Swarajya-only; `tests/siege.test.ts`.
+- **Ratra (session 15, DESIGN 3.4, D-27):** `night` and `nightRaider` on `NewGameOptions`/`GameState` (Swarajya
+  only; `isNight()` in `ruleset.ts`). A unit played by the raider (or by either side if no raider is set) gets
+  `dhuan` in the `play` action; `strikeDamage` takes 1 off ranged units unless Grishma already did; `koshaCost`
+  takes 1 off Yantras. Order fields `dhuanFront` (your front units regain Dhuan) and an untargeted `hqDamage`
+  (hits the enemy Durg directly, Swarajya only). Deploy `disarmDraw` (Bahirji). AI: `orderValue` for
+  `sw_ratri_halla`, `unitPlayScore` bonus for `disarmDraw` per enemy Yantra. Glossary: RATRA, DHUAN (now also
+  for unit keywords), SCOUT; a `dhuan` icon. `tests/ratra.test.ts`.
 - **Ambush (session 14):** Yantra trigger `onEnemyAdvance` (`types.ts`): in the `move` action, under Swarajya
   rules, an enemy Khind Ambush springs and deals its `power` to the unit that just advanced (`damageUnit`, then
   `checkDeath`). AI: `orderValue` sets it while the enemy has units to send. `tests/ambush.test.ts`.
@@ -164,6 +173,7 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 | D-23 | **Easy foe option.** The briefing's Foe button cycles Easy / Standard / Veteran (`src/campaign/difficulty.ts`). The balance band (45–70%) stays an AI-vs-AI measure at Standard; Easy exists because a beginner wins far less than the harness says. | 27 Nov 2026 |
 | D-24 | **Pratapgad fix:** a new Ganim deck plus Wagh Nakh (`powerVsLegendary`) and Gopinath Pant, rather than delaying Afzal or weakening his buff. Netaji Palkar and Moropant Pingle not added there (single-source). | 27 Nov 2026 |
 | D-25 | **Chakan as a defence:** you hold the fort for 10 turns as Firangoji; winning means holding the turns, and the History note and epilogue say the fort fell. The Mughal deck gets siege guns and the Surang mine; Rajput officers are shown but not named on cards (their names are single-source, VERIFY). | 28 Nov 2026 |
+| D-27 | **Ratra names its raider:** in a night chapter only the raider's deployed units get Dhuan (both sides if no raider is set). With both sides hidden, defenders on the Yudhbhumi could not be struck and the Lal Mahal was unwinnable (6%). The Lal Mahal gets 10 turns, not the draft's 7. | 29 Nov 2026 |
 | D-26 | **Umberkhind without the Bhet:** the draft's Rai Bagan Bhet is not built. Her advice to ask for terms comes at the end, so it is the win text and the History note. The column starts in a Khind of 2 and the player's Khind Ambush strikes each unit that advances. | 28 Nov 2026 |
 | D-17 | Phase 0 keeps YUDDH's content code (`src/campaign/*`, YUDDH cards and duel factions in `src/data/*.json`) as **scaffolding** so the battle screen, duel and tests keep compiling. It is not reachable from the game (the title is a placeholder). Phase 1 replaces it piece by piece with Swarajya content and deletes what is left. YUDDH's art is not copied (`src/assets/card-art.json` is empty, so cards draw their placeholder frame). | 24 Nov 2026 |
 

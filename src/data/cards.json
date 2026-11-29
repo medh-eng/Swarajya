@@ -3922,6 +3922,77 @@
         "C-1660-PANHALA-SIEGE",
         "C-1661-UMBERKHIND"
       ]
+    },
+    {
+      "id": "sw_ratri_halla",
+      "name": "Ratri Halla",
+      "sub": "Night Raid",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 3,
+      "hqDamage": 3,
+      "dhuanFront": true,
+      "text": "Deal 3 damage to the enemy Durg. Your units on the Yudhbhumi gain Dhuan.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1663-LALMAHAL"
+      ]
+    },
+    {
+      "id": "sw_bahirji",
+      "name": "Bahirji Naik",
+      "sub": "Chief of Intelligence",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 1,
+      "hp": 3,
+      "range": "ranged",
+      "deploy": "disarmDraw",
+      "text": "Deploy: every enemy Yantra is found out and comes to nothing. Draw a card.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-X-BAHIRJI"
+      ]
+    },
+    {
+      "id": "mg_gad_lalmahal",
+      "name": "The Lal Mahal",
+      "sub": "The Viceroy's Quarters",
+      "empire": "mughal",
+      "type": "gad",
+      "cost": 2,
+      "hp": 8,
+      "gad": "durgWard",
+      "text": "Gad. While it stands, each attack on your Durg is 1 weaker.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1640-PUNE",
+        "C-1663-LALMAHAL"
+      ]
+    },
+    {
+      "id": "mg_ahadi",
+      "name": "Palace Guard",
+      "sub": "The Viceroy's Watch",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 2,
+      "op": 1,
+      "atk": 2,
+      "hp": 3,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": []
     }
   ],
   "pendingArt": []

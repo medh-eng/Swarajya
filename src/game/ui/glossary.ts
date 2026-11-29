@@ -4,10 +4,10 @@
    Each entry is a bold heading, a short plain-language line, and
    an icon. Wording follows the Yuddh rules (src/engine/rules.ts).
    ============================================================ */
-import { CARDS, EMPIRES, RANK_NAMES, frontCap, isKhind, isSteadfast, isYuddhRules, routLine, type GameState, type Season, type Unit } from '../../engine';
+import { CARDS, EMPIRES, RANK_NAMES, frontCap, isKhind, isNight, isSteadfast, isYuddhRules, routLine, type GameState, type Season, type Unit } from '../../engine';
 
 export type GlossIcon = 'charge' | 'foot' | 'ranged' | 'melee' | 'raksha' | 'veg' | 'rank' | 'deploy' | 'yantra'
-  | 'shakti' | 'mantra' | 'kosha' | 'op' | 'empire' | 'wound' | 'gad' | 'ganim';
+  | 'shakti' | 'mantra' | 'kosha' | 'op' | 'empire' | 'wound' | 'gad' | 'ganim' | 'dhuan';
 
 /** DESIGN 3.1: plain words for a Gad's standing benefit, by `CardDef.gad` */
 const GAD_BENEFIT: Record<string, string> = {
@@ -49,6 +49,7 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
     if (c.reprisal) out.push({ icon: 'raksha', title: 'PIKES', body: `A melee unit that advanced this turn and strikes it takes ${c.reprisal} damage.` });
     if (c.id === 'm_shalya_vaidya') out.push({ icon: 'wound', title: 'SURGEON', body: 'At the start of your turn he heals 2 health on your most wounded unit.' });
     if (c.kw?.includes('raksha')) out.push({ icon: 'raksha', title: 'RAKSHA', body: 'Guard: must be struck first in its line, and on the Rajya line it shields the Durg.' });
+    if (c.kw?.includes('dhuan') || unit?.kw.includes('dhuan')) out.push({ icon: 'dhuan', title: 'DHUAN', body: unit?.smokeBroken ? 'It has struck, so it can now be seen and struck back.' : 'Hidden: an enemy cannot strike or target it until it strikes first.' });
     if (c.kw?.includes('veg')) out.push({ icon: 'veg', title: 'VEGA', body: 'Swift: can move or attack on the turn it is deployed.' });
     if (c.kw?.includes('ganim')) out.push({ icon: 'ganim', title: 'GANIM', body: 'Strike and fade: after it attacks, you may pull it back to your Rajya line at no cost, if there is room. It cannot be counter-charged there — it is no longer on the Yudhbhumi.' });
     if (/^Deploy/i.test(c.text) || /Deploy —/.test(c.text)) out.push({ icon: 'deploy', title: 'DEPLOY', body: 'The effect happens once, when the card is played.' });
@@ -72,9 +73,16 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
   if (cost !== undefined && cost < printed) out.push({ icon: 'kosha', title: `KOSHA ${cost}, NOT ${printed}`, body: "Cheaper this turn: your empire's gift." });
   if (c.empire !== 'neutral') out.push({ icon: 'empire', title: EMPIRES[c.empire].name.toUpperCase(), body: EMPIRES[c.empire].passive });
   if (c.type === 'unit' && state && isKhind(state)) out.push({ icon: 'foot', title: 'KHIND', body: khindText(frontCap(state)) });
+  if (state && isNight(state)) out.push({ icon: 'dhuan', title: 'RATRA · NIGHT', body: ratraText(state.nightRaider) });
+  if (c.dhuanFront) out.push({ icon: 'dhuan', title: 'DHUAN', body: 'Hidden: an enemy cannot strike or target it until it strikes first.' });
+  if (c.deploy === 'disarmDraw') out.push({ icon: 'yantra', title: 'SCOUT', body: 'When he is deployed, every hidden enemy Yantra is found out and spent without effect. Then you draw a card.' });
   return out;
 }
 
 /** DESIGN 3.2: the plain-language rule for a Khind (mountain pass) battle, for the glossary and the briefing */
 export const khindText = (n: number): string =>
   `A mountain pass: only ${n} unit${n === 1 ? '' : 's'} can stand on the Yudhbhumi at once. A few defenders can hold back many.`;
+
+/** DESIGN 3.4 (D-27): the plain-language rule for a night battle, for the glossary and the briefing */
+export const ratraText = (raider?: 0 | 1): string =>
+  `${raider === undefined ? 'Every unit' : raider === 0 ? 'Every unit you' : 'Every unit the enemy'} deploy${raider === 1 ? 's' : ''} is hidden by Dhuan until it first strikes. Ranged units deal 1 less (you cannot see the target). Yantras cost 1 less.`;

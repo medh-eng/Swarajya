@@ -13,12 +13,13 @@ import { KOLHAPUR } from '../src/campaign/kolhapur';
 import { PAVANKHIND } from '../src/campaign/pavankhind';
 import { CHAKAN } from '../src/campaign/chakan';
 import { UMBERKHIND } from '../src/campaign/umberkhind';
+import { LALMAHAL } from '../src/campaign/lalmahal';
 import { CARDS } from '../src/engine/cards';
 import { scenarioById, SWARAJYA_CAMPAIGN } from '../src/campaign/campaign';
 
 describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   it('every scenario builds a game from a non-empty deck on both sides', () => {
-    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND]) {
+    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND, LALMAHAL]) {
       expect(sc.playerDeck.length).toBeGreaterThan(0);
       expect(sc.enemyDeck.length).toBeGreaterThan(0);
       const st = sc.game(1);
@@ -27,7 +28,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     }
   });
 
-  it('chains ch00_maval → ch01_torna → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind by nextId', () => {
+  it('chains ch00_maval → ch01_torna → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind → ch09_lalmahal by nextId', () => {
     expect(MAVAL_TUTORIAL.nextId).toBe('ch01_torna');
     expect(TORNA.nextId).toBe('ch03_jaoli');
     expect(JAOLI.nextId).toBe('ch04_pratapgad');
@@ -36,7 +37,9 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     expect(KOLHAPUR.nextId).toBe('ch06_pavankhind');
     expect(PAVANKHIND.nextId).toBe('ch07_chakan');
     expect(CHAKAN.nextId).toBe('ch08_umberkhind');
-    expect(UMBERKHIND.nextId).toBeUndefined();
+    expect(UMBERKHIND.nextId).toBe('ch09_lalmahal');
+    expect(LALMAHAL.nextId).toBeUndefined();
+    expect(scenarioById('ch09_lalmahal')).toBe(LALMAHAL);
     expect(scenarioById('ch08_umberkhind')).toBe(UMBERKHIND);
     expect(scenarioById('ch07_chakan')).toBe(CHAKAN);
     expect(scenarioById('ch05_kolhapur')).toBe(KOLHAPUR);
@@ -46,7 +49,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   });
 
   it('is reachable as its own campaign, in chapter order', () => {
-    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind']);
+    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal']);
   });
 
   it('ch01_torna starts with Bijapur’s fort already on the board, waiting to be captured', () => {
@@ -122,5 +125,17 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     for (const id of [UMBERKHIND.heroCard, UMBERKHIND.defeatCard, node.face, ...UMBERKHIND.playerDeck, ...UMBERKHIND.enemyDeck]) expect(CARDS[id], id).toBeDefined();
     expect(UMBERKHIND.playerDeck).toContain('sw_khind_ambush');
     expect(UMBERKHIND.enemyDeck).toContain('mg_rai_bagan');
+  });
+
+  it('ch09_lalmahal: a night raid against the clock, the Lal Mahal held by the Mughals', () => {
+    const st = LALMAHAL.game(1);
+    expect(st.players[1].empire).toBe('mughal');
+    expect(st.objective).toEqual({ type: 'deadline', turns: 10 });
+    expect(st.night).toBe(true);
+    expect(st.nightRaider).toBe(0);
+    expect(st.players[1].support.map(u => u.cardId)).toEqual(['mg_gad_lalmahal', 'mg_ahadi']);
+    const node = SWARAJYA_CAMPAIGN.find(n => n.scenario.id === 'ch09_lalmahal')!;
+    for (const id of [LALMAHAL.heroCard, LALMAHAL.defeatCard, node.face, ...LALMAHAL.playerDeck, ...LALMAHAL.enemyDeck]) expect(CARDS[id], id).toBeDefined();
+    expect(LALMAHAL.playerDeck).toEqual(expect.arrayContaining(['sw_ratri_halla', 'sw_bahirji', 'sw_shivaji']));
   });
 });

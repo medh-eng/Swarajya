@@ -20,3 +20,7 @@ export const frontCap = (st: { rules?: Ruleset; frontSize?: number }): number =>
 
 /** a Khind battle: the Yudhbhumi is narrower than usual */
 export const isKhind = (st: { rules?: Ruleset; frontSize?: number }): boolean => frontCap(st) < 4;
+
+/** DESIGN 3.4 Ratra: a night battle. Units deployed get Dhuan until they first strike, ranged
+    units strike 1 weaker, Yantras cost 1 less. Swarajya rules only */
+export const isNight = (st: { rules?: Ruleset; night?: boolean }): boolean => isSwarajyaRules(st.rules) && !!st.night;

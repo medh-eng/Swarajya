@@ -288,11 +288,12 @@
       "kind": "night raid",
       "objective": {
         "type": "deadline",
-        "turns": 7
+        "turns": 10
       },
       "conditions": {
         "ratra": true,
-        "_engine": "ratra NEW"
+        "nightRaider": "player",
+        "_engine": "ratra built session 15 (D-27)"
       },
       "enemy": "mughal",
       "heroCard": "sw_shivaji",

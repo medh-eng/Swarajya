@@ -74,9 +74,13 @@ Mavla infantry and light horse have it; the Mughal and Adilshahi heavy units do 
 value withdrawing (search.ts already handles extra moves).
 
 ### 3.4 Ratra: night — M
-A battle condition like a season. At night: every unit **deployed** gets Dhuan until it first
-strikes; ranged units deal 1 less (you cannot see the target); Yantras cost 1 less. Used for the
-Lal Mahal, Kondhana (Sinhagad) and Panhala 1673.
+A battle condition like a season. At night: every unit **deployed by the raider** gets Dhuan until it
+first strikes; ranged units deal 1 less (you cannot see the target; not stacked on Grishma's haze);
+Yantras cost 1 less. Used for the Lal Mahal, Kondhana (Sinhagad) and Panhala 1673. *Built 29 Nov 2026
+(session 15): `night` + `nightRaider` on the scenario (`isNight()` in `ruleset.ts`). The raider is the
+side moving under cover of dark; if no raider is set, both sides' units are hidden. D-27: with both sides
+hidden, the defenders' units on the Yudhbhumi could not be struck and the raid was unwinnable (6% at
+Standard), so a night chapter names its raider.*
 
 ### 3.5 Bhet: the parley before the battle — L (new pre-battle scene)
 A short bluffing minigame before some battles. Each side secretly picks one of three stances:
@@ -159,7 +163,7 @@ Machine-readable list: `data/chapters.json` (each with `refs` to the chronology)
 | 6 | Panhala and Pavan Khind | Mar–Jul 1660 | `survive` in a **Khind** | narrow pass, rearguard |
 | 7 | Chakan | Jun–Aug 1660 | `survive` | siege, mines vs Gad |
 | 8 | Umberkhind | early 1661 | **Khind** ambush | Ganim, ambush Yantra, Rai Bagan's Bhet |
-| 9 | The Lal Mahal | 5–6 Apr 1663 | **Ratra**, `deadline` | night raid |
+| 9 | The Lal Mahal | 5–6 Apr 1663 | **Ratra**, `deadline` (10 turns) | night raid |
 | 10 | Surat | Jan 1664 | `raid` | plunder, neutral factories |
 | 11 | Purandar | Mar–Jun 1665 | `survive` + Bhet (terms) | the treaty: map loses 23 forts |
 | 12 | Agra | May–Aug 1666 | `escape` puzzle | fixed-hand puzzle |
@@ -240,3 +244,6 @@ Same method as YUDDH: AI "normal" vs "normal", 200 seeded games per chapter.
   enemy Gad. Chakan is played as a 10-turn defence; the fort's fall is told in the History note (D-25).
 - 28 Nov 2026: Yantra trigger `onEnemyAdvance` (Khind Ambush: 3 damage to the unit that advances). Umberkhind has no
   Bhet; Rai Bagan's advice is the win text (D-26).
+- 29 Nov 2026: Ratra built (DESIGN 3.4) with a named raider (D-27); order effect `dhuanFront` and untargeted
+  `hqDamage` (Ratri Halla); deploy `disarmDraw` (Bahirji Naik: the enemy's Yantras are spent without effect,
+  then draw). Chapter 9, the Lal Mahal: a 10-turn deadline (the draft's 7 was 6% at Standard).

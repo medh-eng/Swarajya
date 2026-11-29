@@ -1,5 +1,5 @@
 {
-  "_about": "(Playable cards live in src/data/cards.json: 7 ported 24 Nov 2026 + 4 Gads ported 25 Nov 2026 (session 8, Phase 1 step 2) + 4 Ganim units ported 25 Nov 2026 (Phase 2, Ganim mechanic: sw_shivaji, sw_mavla, sw_havaldar, sw_shiledar), removed here.) DRAFT card roster for SWARAJYA. Not balanced, not loaded by the game. Same schema as YUDDH's src/data/cards.json, plus: refs (chronology IDs, required when basis is HISTORY or TRADITION), basis (HISTORY | TRADITION | GENERIC = a type of soldier or a game term, no claim about a person), phase (when it is needed), and _engine (NEW = needs engine work). type 'gad' is new (fort card, see DESIGN 3.1; the engine now has it). Keyword 'ganim' is new (DESIGN 3.3; the engine now has it, Phase 2). Stats move to src/data/cards.json only after balancing. Wagh Nakh (new `powerVsLegendary` order effect) and Gopinath Pant (Bhet-peek text dropped; plain draw) ported 27 Nov 2026 (session 12, balance pass).",
+  "_about": "(Playable cards live in src/data/cards.json: 7 ported 24 Nov 2026 + 4 Gads ported 25 Nov 2026 (session 8, Phase 1 step 2) + 4 Ganim units ported 25 Nov 2026 (Phase 2, Ganim mechanic: sw_shivaji, sw_mavla, sw_havaldar, sw_shiledar), removed here.) DRAFT card roster for SWARAJYA. Not balanced, not loaded by the game. Same schema as YUDDH's src/data/cards.json, plus: refs (chronology IDs, required when basis is HISTORY or TRADITION), basis (HISTORY | TRADITION | GENERIC = a type of soldier or a game term, no claim about a person), phase (when it is needed), and _engine (NEW = needs engine work). type 'gad' is new (fort card, see DESIGN 3.1; the engine now has it). Keyword 'ganim' is new (DESIGN 3.3; the engine now has it, Phase 2). Stats move to src/data/cards.json only after balancing. Wagh Nakh (new `powerVsLegendary` order effect) and Gopinath Pant (Bhet-peek text dropped; plain draw) ported 27 Nov 2026 (session 12, balance pass). Ratri Halla, Bahirji Naik (deploy now disarmDraw: the enemy's Yantras come to nothing), the Lal Mahal Gad and the Palace Guard ported 29 Nov 2026 (session 15, chapter 9).",
   "empires": {
     "swarajya": {
       "id": "swarajya",
@@ -59,27 +59,6 @@
       "_engine": "NEW deploy revealHand (UI shows the hand for one turn)"
     },
     {
-      "id": "sw_bahirji",
-      "name": "Bahirji Naik",
-      "sub": "Chief of Intelligence",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 1,
-      "hp": 3,
-      "range": "ranged",
-      "deploy": "revealYantrasDraw",
-      "text": "Deploy — reveal every enemy Yantra and draw a card.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-X-BAHIRJI"
-      ],
-      "phase": 2,
-      "_engine": "NEW deploy"
-    },
-    {
       "id": "sw_dadoji",
       "name": "Dadoji's Lessons",
       "sub": "Dadoji Kondadeo",
@@ -113,23 +92,6 @@
       ],
       "phase": 2,
       "_engine": "NEW order effect"
-    },
-    {
-      "id": "sw_ratri_halla",
-      "name": "Ratri Halla",
-      "sub": "Night Raid",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 3,
-      "hqDamage": 3,
-      "text": "Deal 3 damage to the enemy Durg. Your units on the Yudhbhumi gain Dhuan.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1663-LALMAHAL"
-      ],
-      "phase": 2,
-      "_engine": "NEW: grant Dhuan"
     },
     {
       "id": "sw_gad_sindhudurg",
@@ -879,43 +841,56 @@
       "phase": 4
     },
     {
-      "id": "mg_gad_lalmahal",
-      "name": "The Lal Mahal",
-      "sub": "The Viceroy's Quarters",
+      "id": "mg_gad_surat_castle",
+      "name": "Surat Castle",
+      "sub": "The Governor's Refuge",
       "empire": "mughal",
       "type": "gad",
-      "cost": 2,
-      "hp": 8,
+      "cost": 3,
+      "hp": 10,
       "gad": "durgWard",
       "text": "Gad. While it stands, each attack on your Durg is 1 weaker.",
       "rarity": "rare",
       "basis": "HISTORY",
       "refs": [
-        "C-1640-PUNE",
-        "C-1663-LALMAHAL"
+        "C-1664-SURAT"
       ],
       "phase": 2,
-      "_engine": "durgWard (built session 13); Shivaji's boyhood home, held by Shaista Khan in 1663"
+      "_engine": "durgWard (built); the castle on the Tapti where Inayat Khan shut himself in, January 1664. Art batch 9."
     },
     {
-      "id": "mg_ahadi",
-      "name": "Palace Guard",
-      "sub": "The Viceroy's Watch",
+      "id": "sw_lut",
+      "name": "Lut",
+      "sub": "The Wealth of Surat",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "text": "Gain 3 plunder. Draw a card.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1664-SURAT"
+      ],
+      "phase": 2,
+      "_engine": "NEW: plunder counter for the `raid` objective (DESIGN 3.6). Art batch 9."
+    },
+    {
+      "id": "mg_surat_sipahi",
+      "name": "Castle Musketeer",
+      "sub": "The Governor's Garrison",
       "empire": "mughal",
       "type": "unit",
       "cost": 2,
       "op": 1,
       "atk": 2,
-      "hp": 3,
-      "range": "melee",
-      "kw": [
-        "raksha"
-      ],
-      "text": "Raksha.",
+      "hp": 2,
+      "range": "ranged",
+      "text": "Ranged.",
       "rarity": "common",
       "basis": "GENERIC",
       "refs": [],
-      "phase": 2
+      "phase": 2,
+      "_engine": "plain unit; optional painting in art batch 9"
     }
   ]
 }

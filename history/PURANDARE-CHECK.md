@@ -31,7 +31,7 @@ Status: `not yet checked` · `agrees` · `adds detail` (note it) · `differs` (b
 | C-1660-PANHALA-FALL | Panhala given up |  | not yet checked |  |
 | C-1660-CHAKAN | Fifty-six days at Chakan |  | not yet checked |  |
 | C-1661-UMBERKHIND | The trap at Umberkhind |  | not yet checked |  |
-| C-1663-LALMAHAL | The night raid on the Lal Mahal |  | not yet checked |  |
+| C-1663-LALMAHAL | The night raid on the Lal Mahal |  | not checked against the book (D-22); online: Sarkar ch. IV §6 + Elphinstone, two independent sources, 29 Nov 2026 | wound detail CONTESTED #33 |
 | C-1664-SURAT | The first sack of Surat |  | not yet checked |  |
 | C-1664-SHAHAJI-DIES | Death of Shahaji |  | not yet checked |  |
 | C-1664-SINDHUDURG | Sindhudurg |  | not yet checked |  |
