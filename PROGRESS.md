@@ -117,10 +117,10 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 8 | Umberkhind | [x] | [x] | [x] | [x] 56.7% | built (session 14) |
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
 | 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
-| 11 | Purandar | [x] | [x] | [x] (batch 10, PR #5: review done, merge pending Pon) | [x] 51.0% | built (session 17) |
-| 12 | Agra | [ ] | [ ] | [ ] (batch 11 sheet written; paintings not yet in the repo) | n/a | planned |
-| 13 | Kondhana | [ ] | [ ] | [ ] (batch 12 sheet written, session 17) | [ ] | planned |
-| 14 | Surat and Vani | [ ] | [ ] | [ ] (batch 13 sheet written, session 17) | [ ] | planned |
+| 11 | Purandar | [x] | [x] | [x] (batch 10, PR #5 merged) | [x] 51.0% | built (session 17) |
+| 12 | Agra | [ ] | [ ] | [x] (batch 11 painted, PR #6 open) | n/a | planned |
+| 13 | Kondhana | [x] | [x] | [x] (batch 12, reviewed session 18) | [x] 60.7% | built (session 18) |
+| 14 | Surat and Vani | [x] | [x] | [x] (batch 13, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 15 | Salher | [ ] | [ ] | [ ] | [ ] | planned |
 | 16 | Panhala by Night (bonus) | [ ] | [ ] | [ ] | [ ] | planned |
 | 17 | Umrani and Nesari | [ ] | [ ] | [ ] | [ ] | planned |

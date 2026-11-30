@@ -157,7 +157,15 @@ function orderValue(st: GameState, pIdx: PlayerIndex, entry: PlayOption): number
   if (id === 'sw_khind_ambush') return p.yantras.length >= 2 || p.yantras.some(y => y.cardId === id) ? 0 : (st.players[enemy].support.some(u => !isGadCard(u.cardId)) || st.players[enemy].hand.length > 0 ? 4 : 1.5);
   // Ratri Halla (Ratra): 3 straight onto the Durg, and cover for the men already on the Yudhbhumi
   // Lut (raid): plunder straight into the saddles, and a card; decisive when it fills them
-  if (entry.c.plunder && pIdx === 0 && st.objective.type === 'raid') return 6 + ((st.plunder ?? 0) + entry.c.plunder >= st.objective.plunder ? 20 : 0);
+  if (entry.c.plunder && pIdx === 0 && st.objective.type === 'raid') {
+    const gain = entry.c.plunder + (entry.c.plunderFront && st.front.owner === 0 ? entry.c.plunderFront : 0);
+    return 6 + gain - entry.c.plunder + ((st.plunder ?? 0) + gain >= st.objective.plunder ? 20 : 0);
+  }
+  // Rope Ladders (Ratra): worth it when two or more men are waiting on the Rajya line to go up and strike
+  if (entry.c.surgeAll) {
+    const ready = p.support.filter(u => !isGadCard(u.cardId) && u.canAct && !u.moved && !u.attacked && !CARDS[u.cardId]?.static).length;
+    return st.front.owner === enemy ? 0 : ready >= 2 ? 6 + ready : 1;
+  }
   if (id === 'sw_ratri_halla') return 5 + (st.players[enemy].hq.hp <= 3 ? 10 : 0) + (st.front.owner === pIdx && st.front.units.length ? 2 : 0);
   if (id === 'm_garuda_vyuha') return allUnits(st, pIdx).filter(x => x.unit.canAct && !x.unit.attacked).length >= 2 ? 7 : 0;
   if (id === 'm_makara_vyuha') return st.front.owner === pIdx && st.front.units.length >= 2 ? 6 : 0;
@@ -176,6 +184,8 @@ function unitPlayScore(st: GameState, pIdx: PlayerIndex, entry: PlayOption): num
   if (c.deploy === 'disarmDraw') s += 1.5 * st.players[other(pIdx)].yantras.length;
   // Jai Singh: his deploy batters every enemy Gad, more so when one is close to falling
   if (c.deploy === 'gadDamageAll') st.players[other(pIdx)].support.forEach(u => { if (CARDS[u.cardId]?.type === 'gad') s += u.hp <= 2 ? 3 : 1.2; });
+  // Suryaji Malusare: rallies every broken unit of his side at once
+  if (c.deploy === 'rallyAll') s += 1.5 * allUnits(st, pIdx).filter(x => x.unit.routed).length;
   if (st.players[other(pIdx)].support.length >= 3 && (c.hp ?? 0) <= 2) s -= 0.8;
   if (p.hand.length >= 8) s += 1;
   return s;

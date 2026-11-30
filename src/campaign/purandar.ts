@@ -39,6 +39,7 @@ export const PURANDAR: Scenario = {
   winText: () => 'Purandar still stands when the turns run out. But the siege is only one front: the country round it is burning, and the Raje goes down to Jai Singh\'s tent to talk.',
   loseText: 'The walls are breached before their time. Whatever happens on the slope, the Raje must now go down to Jai Singh\'s tent.',
   goLabel: 'To the walls',
+  nextId: 'ch13_kondhana',
   nextLabel: 'The treaty',
   afterword: 'treaty',
   playerDeck, enemyDeck,

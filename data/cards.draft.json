@@ -172,50 +172,6 @@
       "phase": 3
     },
     {
-      "id": "sw_tanaji",
-      "name": "Tanaji Malusare",
-      "sub": "Subhedar",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 5,
-      "op": 2,
-      "atk": 5,
-      "hp": 5,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega. At night (Ratra), he may advance and strike in the same turn.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD"
-      ],
-      "phase": 3,
-      "_engine": "NEW (Ratra hook)"
-    },
-    {
-      "id": "sw_suryaji",
-      "name": "Suryaji Malusare",
-      "sub": "Tanaji's Brother",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 3,
-      "hp": 3,
-      "range": "melee",
-      "deploy": "rallyAll",
-      "text": "Deploy — your broken units rally at once.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD"
-      ],
-      "phase": 3,
-      "_engine": "NEW deploy rallyAll"
-    },
-    {
       "id": "sw_kondaji",
       "name": "Kondaji Farzand",
       "sub": "Escalader",
@@ -541,89 +497,6 @@
       "phase": 4
     },
     {
-      "id": "mg_udaybhan",
-      "name": "Udaybhan Rathod",
-      "sub": "Killedar of Kondhana",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 5,
-      "op": 1,
-      "atk": 4,
-      "hp": 6,
-      "range": "melee",
-      "kw": [
-        "raksha"
-      ],
-      "text": "Raksha. Held Kondhana for the emperor.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD"
-      ],
-      "phase": 3
-    },
-    {
-      "id": "mg_gad_kondhana",
-      "name": "Kondhana (held for the emperor)",
-      "sub": "Hill Fort",
-      "empire": "neutral",
-      "type": "gad",
-      "cost": 0,
-      "hp": 11,
-      "gad": "rakshaHp",
-      "text": "Gad — while it stands, its owner's Raksha units have +1 health.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD",
-        "C-1665-TREATY"
-      ],
-      "phase": 3,
-      "_engine": "NEW type gad"
-    },
-    {
-      "id": "mg_daud_khan",
-      "name": "Daud Khan",
-      "sub": "General",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 6,
-      "op": 2,
-      "atk": 5,
-      "hp": 6,
-      "range": "melee",
-      "text": "He rode to cut the road home.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-VANI"
-      ],
-      "phase": 3
-    },
-    {
-      "id": "mg_ikhlas_khan",
-      "name": "Ikhlas Khan",
-      "sub": "Commander",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 4,
-      "op": 1,
-      "atk": 4,
-      "hp": 3,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega. Charges before the army is ready.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-VANI",
-        "C-1672-SALHER"
-      ],
-      "phase": 3
-    },
-    {
       "id": "ei_revenge",
       "name": "The Revenge",
       "sub": "Company Frigate",
@@ -776,56 +649,6 @@
       ],
       "phase": 3,
       "_engine": "NEW: ch12 opening; optional painting in art batch 11."
-    },
-    {
-      "id": "sw_dor_shidi",
-      "name": "Rope Ladders",
-      "sub": "Up the Cliff in the Dark",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 2,
-      "text": "Night only: move a unit from your Rajya line to the Yudhbhumi; it may strike at once.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD"
-      ],
-      "phase": 3,
-      "_engine": "NEW order (ch13, Ratra). Art batch 12. No lizard: that is TRADITION (CONTESTED #11)."
-    },
-    {
-      "id": "mg_toradar",
-      "name": "Matchlock Infantry",
-      "sub": "Toradar",
-      "empire": "mughal",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 2,
-      "hp": 3,
-      "range": "ranged",
-      "text": "Ranged.",
-      "rarity": "common",
-      "basis": "GENERIC",
-      "refs": [],
-      "phase": 3,
-      "_engine": "plain unit; optional painting in art batch 13"
-    },
-    {
-      "id": "sw_chauth",
-      "name": "The Chauth Letter",
-      "sub": "A Quarter, or Another Visit",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 1,
-      "text": "Gain plunder at the start of each of your next turns while you hold the Yudhbhumi.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SURAT2"
-      ],
-      "phase": 3,
-      "_engine": "NEW order (ch14, raid). Art batch 13. Numbers unbalanced."
     }
   ]
 }

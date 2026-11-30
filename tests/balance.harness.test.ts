@@ -36,6 +36,8 @@ import { UMBERKHIND } from '../src/campaign/umberkhind';
 import { LALMAHAL } from '../src/campaign/lalmahal';
 import { SURAT } from '../src/campaign/surat';
 import { PURANDAR } from '../src/campaign/purandar';
+import { KONDHANA } from '../src/campaign/kondhana';
+import { VANI } from '../src/campaign/vani';
 import { BHET_STANCES, resolveBhet } from '../src/engine/bhet';
 
 const BAND: [number, number] = [45, 70]; // Gate 1 band, CLAUDE.md
@@ -83,7 +85,9 @@ describe.skipIf(!process.env.BALANCE)('balance harness (run with BALANCE=1)', ()
       ['Torna', s => TORNA.game(s)], ['Jaoli', s => JAOLI.game(s)], ['Pratapgad', s => PRATAPGAD.game(s)],
       ['Kolhapur', s => KOLHAPUR.game(s)], ['Pavan Khind', s => PAVANKHIND.game(s)], ['Chakan', s => CHAKAN.game(s)],
       ['Umberkhind', s => UMBERKHIND.game(s)], ['Lal Mahal', s => LALMAHAL.game(s)], ['Surat', s => SURAT.game(s)],
-      ['Purandar', s => PURANDAR.game(s)]
+      ['Purandar', s => PURANDAR.game(s)],
+      ['Kondhana', s => KONDHANA.game(s)],
+      ['Surat and Vani', s => VANI.game(s)]
     ];
     for (const [name, mk] of chapters)
       console.log(`${name.padEnd(12)} beginner(easy) ${winPct(mk, 'easy')}% | standard ${winPct(mk, 'normal')}% | careful(search) ${winPct(mk, 'search', 30)}%`);
@@ -106,6 +110,8 @@ describe.skipIf(!process.env.BALANCE)('balance harness (run with BALANCE=1)', ()
   it('Lal Mahal', () => { report('Lal Mahal', s => LALMAHAL.game(s)); });
   it('Surat', () => { report('Surat', s => SURAT.game(s)); });
   it('Purandar', () => { report('Purandar', s => PURANDAR.game(s)); });
+  it('Kondhana', () => { report('Kondhana', s => KONDHANA.game(s)); });
+  it('Surat and Vani', () => { report('Surat and Vani', s => VANI.game(s)); });
   it('Purandar by Bhet outcome', () => {
     let sum = 0;
     for (const p of BHET_STANCES) {

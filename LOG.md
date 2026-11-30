@@ -1067,3 +1067,46 @@ Prepared five Batch 10 cards and the Purandar battlefield, including the optiona
   Second run (Sortie chosen): the reveal line reads in the chapter's words; the bot held to turn 11 → VICTORY with
   "The treaty" → epilogue → treaty scene (FORTS HELD falls 35 → 12, the nine named forts dim, Rajgad stays lit) →
   Continue → campaign map. Zero console errors in both runs. A full run takes about 15 minutes under swiftshader.
+
+## 30 Nov 2026 · Batch 12 Kondhana art
+
+Prepared the Tanaji, Suryaji, Udaybhan, Kondhana fort and Rope Ladders cards and the night battlefield for review. Ran the asset converter to produce the WebPs and register all five card IDs.
+
+## 30 Nov 2026 · Batch 13 Surat and Vani art
+
+Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth Letter and the Vani–Dindori battlefield for review. Registered the five card paintings and exported all six game images from the PNG masters.
+
+## 30 Nov 2026 · session 18 · Claude · Kondhana (ch13) and Surat and Vani (ch14); scripted reinforcements; campaign packs proposal
+- **Art batches 12 and 13 reviewed** (PR #8 and #9): all ten cards and both battlefields fit their sheets and the dignity
+  rules (Tanaji in cream and saffron at the rampart, Suryaji with the second wave, Udaybhan in red and gold by a gate, the
+  square fort under stars, the rope ladder with no lizard; Prataprao with a saffron pennant, Daud Khan pointing his guns,
+  Ikhlas Khan charging, the toradar line, the sealed Chauth letter; no green on the Swarajya side, no deaths). Sizes
+  1500×2100 / 1536² / 2560×1440 masters, 720×1008 / 720² webp. Both merged into branch `ch13-14-kondhana-vani` (conflicts
+  in STATE/LOG/PROGRESS/card-art.json resolved by keeping both). PR #6 (batch 11, Agra) found open; not merged here.
+- **Engine (Swarajya rules only):** deploy `rallyAll` (every broken unit rallies and may act); orders `surgeAll` (this
+  turn any unit may advance and strike, via `surge`) and `plunderFront` (extra plunder holding the Yudhbhumi); **scripted
+  reinforcements** `reinforce: { turn, side, cards }` (DESIGN 3.12): at the start of that side's turn the units join its
+  Rajya line as room allows, once, may act at once, and are animated as deploys. AI: `orderValue` for `surgeAll` and
+  `plunderFront`, `unitPlayScore` for `rallyAll`. Glossary RALLY, UP AND STRIKE, CHAUTH; the raid rule text now names
+  plunder orders generally. `battleArt()` preloads reinforcement cards (the Topkhana drew its placeholder in the first
+  playtest). `tests/kondhanaVani.test.ts` (9).
+- **Chapter 13, Kondhana** (`src/campaign/kondhana.ts`): night `capture`, raider Swarajya, Hemanta, 12 turns; Tanaji on
+  the Yudhbhumi at the start; Kondhana (Gad 10, rakshaHp) and Udaybhan (Raksha) on the Mughal line; Mughal deck Rajput
+  Mansabdars, toradars, Kavach. Tuning (200 games each): Tanaji in the deck, Udaybhan preset 1.5%; Udaybhan in the deck
+  9.5%; lower Udaybhan/Gad hp 25–35%; **Tanaji on the rampart, 12 turns 58% → 60.7% over 300**; ladder 1 / 54 / 100.
+- **Chapter 14, Surat and Vani** (`src/campaign/vani.ts`): `raid` 12 in 10 turns, Sharad, Ikhlas Khan on the Yudhbhumi,
+  Daud Khan + Topkhana arrive on turn 4. First try 1%: the plunder only came from Durg hits; Raksha in the enemy deck and
+  Kavach blocked them; the column could not keep tempo without Hemanta's Kosha. Fixes: no Raksha/Kavach in the Mughal
+  deck, the Chauth Letter 3 (4 holding the Yudhbhumi) + draw 1, start Kosha 5 (the column is rich): **60.7%** over 300;
+  ladder 12 / 58 / 97. Prataprao Gujar kept out: Sarkar p. 205 names only Shivaji; p. 206 still unread.
+- **History:** History notes `ch13_kondhana` (lizard, the line and the renaming as TRADITION/CONTESTED #11; both deaths told,
+  not shown) and `ch14_vani` (dates CONTESTED, Prataprao's command not asserted, Bhimsen as `otherSide`); facts only from
+  C-1670-SINHAGAD, C-1670-RECAPTURE, C-1670-SURAT2, C-1670-VANI, C-1672-SALHER. chapters.json ch13/ch14 marked built.
+- **Campaign order:** Purandar (after the treaty) → Kondhana → Surat and Vani; Agra goes between Purandar and Kondhana when
+  built (D-30). **Campaign packs** proposal written for Pon (DESIGN §9b, D-31, STATE Q-09).
+- Checks: `npm test` 198 passed / 15 skipped (golden included), `npx tsc --noEmit`, `npm run build`. Real playtests (headless
+  Chrome 1600×900, playwright-core + system Chrome, save seeded through Kondhana, script `/tmp/pt/ch.cjs`): Kondhana from the
+  map node → briefing → "Up the rock" → Tanaji on the Yudhbhumi, Udaybhan at 7 health beside the fort → first-move bot won
+  on turn 10 (Durg destroyed) → VICTORY with the win text and "Surat and Vani" offered; zero console errors. Vani →
+  "Hold the road" → won on turn 4 (plunder 12/12) before the reinforcement; second run with a passive player: on the enemy's
+  turn 4 Daud Khan and the Topkhana arrive (painted, after the preload fix), zero errors.

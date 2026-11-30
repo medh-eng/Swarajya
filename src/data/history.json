@@ -633,6 +633,52 @@
       "otherSide": "In the Mughal records Jai Singh had won by siege and by talks what years of pursuit had not; the emperor accepted his terms at Delhi on 23 June.",
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. V (W-SARKAR-PURANDAR, from Jai Singh's letters and the Alamgirnama); the encyclopedia accounts of the siege and the treaty (W-PURANDAR, W-TREATY).",
       "epilogue": "A year later, keeping the treaty's promise, Shivaji travelled north with Sambhaji to the emperor's court at Agra."
+    },
+    "ch13_kondhana": {
+      "kicker": "KONDHANA · 1670",
+      "happened": "Kondhana, the hill fort above Pune, had been given up to the Mughals by the Treaty of Purandar, and the Rajput killedar Udaybhan Rathod held it for the emperor. On the night of 4 February 1670, a dark night of Magh when the moon rose only after midnight, Tanaji Malusare, a subhedar of the Mavla infantry, led an assault on it. He divided his men: half climbed with him, the rest waited under his brother Suryaji. The climbers went up a rope ladder made fast on the rock and lay flat on the rampart as each one reached the top. In the fighting inside, Tanaji and Udaybhan were both killed. Suryaji brought up the rest of the men, took command, and the fort was taken.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "It began a run of recoveries: within a few months many of the forts given up at Purandar had been retaken."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Tradition says the climbers went up behind a monitor lizard (ghorpad) with a rope tied to it, that Shivaji said the fort was won but the lion was lost, and that the fort was renamed Sinhagad for Tanaji. A ballad (powada) by the poet Tulsidas made the story famous."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The renaming is doubted: a recent biography says letters from before Tanaji's death already use the name Sinhagad."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game you beat the walls down within a set number of turns. The night rules, the Rope Ladders card and the cards' numbers are the game's own. No figures are given for either side."
+        }
+      ],
+      "otherSide": "For the Mughals it was the loss of a strong fort near Pune, held by a Rajput officer who died defending it; it opened a year of Maratha recoveries.",
+      "source": "Sources: N. S. Takakhav, The Life of Shivaji Maharaj, ch. 21 (W-TAKAKHAV-SINHAGAD); the encyclopedia accounts of the battle, Tanaji and Suryaji (W-SINHAGAD, W-TANAJI, W-SURYAJI); for the renaming, W-SCROLL-BIO (CONTESTED #11).",
+      "epilogue": "In October of the same year Shivaji struck Surat a second time."
+    },
+    "ch14_vani": {
+      "kicker": "SURAT AND VANI · 1670",
+      "happened": "From 3 October 1670 Shivaji struck Surat a second time. The defenders withdrew under the castle's guns and the town was plundered for about three days; afterwards he demanded chauth, a quarter of the revenue, under threat of further raids. Prince Muazzam sent Daud Khan to intercept the army on its way home with the plunder. The two forces met between Vani and Dindori in the Nashik country late in October. Ikhlas Khan charged ahead without waiting for Daud Khan and was wounded; Daud Khan came up, drove the Marathas back with his artillery and rescued him. But the Marathas got away with the plunder, and Daud Khan's force fell back to Nashik for a month.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "With the chauth demand, the threat of another visit now hung over the empire's richest port."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The day is uncertain: some references give 17 October, another the night of the 16th, and Sarkar only late in the month. Popular accounts name Prataprao Gujar as the Maratha commander at Vani; the game does not, until a second good source confirms it."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the plunder counter is what gets through, and Daud Khan arrives on a set turn. The cards' numbers are the game's own. No plunder value and no figures are given."
+        }
+      ],
+      "otherSide": "The fullest account is by Bhimsen, a Mughal officer who was there; in it Daud Khan's guns drive the Marathas back and save the wounded Ikhlas Khan.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, pp. 205-207 (W-SARKAR-VANI, W-SARKAR-VANI-207, based on Bhimsen's Dilkasha); the encyclopedia accounts of the second Surat raid and the battle (W-SURAT2, W-SAHASA-SURAT2, W-VANI).",
+      "epilogue": "A year later the Mughals laid siege to Salher, and Shivaji sent Moropant Pingle and Prataprao Gujar to break it."
     }
   }
 }

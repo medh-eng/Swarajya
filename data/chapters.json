@@ -394,7 +394,7 @@
       "act": "act4",
       "order": 13,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Kondhana",
       "titleMr": "कोंढाणा",
       "date": "night of 4 February 1670",
@@ -405,8 +405,7 @@
         "gads": [
           "mg_gad_kondhana"
         ],
-        "turns": 10,
-        "_engine": "NEW"
+        "turns": 12
       },
       "conditions": {
         "ratra": true
@@ -425,7 +424,7 @@
       "act": "act4",
       "order": 14,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Surat and Vani",
       "titleMr": "सुरत आणि वणी-दिंडोरी",
       "date": "October 1670",
@@ -433,20 +432,20 @@
       "kind": "raid then pursuit",
       "objective": {
         "type": "raid",
-        "plunder": 10,
-        "turns": 9,
-        "_engine": "NEW"
+        "plunder": 12,
+        "turns": 10
       },
       "conditions": {
         "enemyReinforce": {
           "turn": 4,
           "cards": [
-            "mg_daud_khan"
+            "mg_daud_khan",
+            "mg_topkhana"
           ]
         }
       },
       "enemy": "mughal",
-      "heroCard": "sw_prataprao",
+      "heroCard": "sw_shivaji",
       "enemyHero": "mg_daud_khan",
       "refs": [
         "C-1670-SURAT2",
