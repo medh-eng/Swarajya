@@ -96,7 +96,7 @@ Read `docs/PLAN.md`'s Phase 2 section, `docs/DESIGN.md` §3 (new mechanics: Khin
        easy AI plays a raid badly); the Easy foe option (D-23) is the remedy; recheck at the Gate.
        Next chapter: 11 (Purandar): `survive` 10 + Bhet `jai_singh_terms` + the treaty scene (23 forts go dark,
        C-1665-TREATY). Needs `mg_jai_singh` (`gadDamageAll` deploy, NEW), `mg_diler_khan`, `sw_murarbaji`,
-       `sw_gad_purandar` (draft). Art batch 10 (`art/PROMPTS-BATCH10.md`) is written; batch 11 (Agra) too.
+       `sw_gad_purandar` (draft). Art batch 10 (`art/PROMPTS-BATCH10.md`) is written; the five Batch 11 Agra cards and the courtyard are ready for review.
        Read Sarkar ch. V on Purandar (Vajragad, Murarbaji's sortie, the treaty) before shipping; the tradition
        of Diler Khan's arrow stays TRADITION.
        Cosmetic: a unit hidden by Dhuan looks the same as any other on the board (only the help panel says

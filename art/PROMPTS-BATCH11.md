@@ -139,12 +139,12 @@ figures except one small guard at the gate, no flags with emblems.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_hiroji` | [ ] |
-| 2 | `cards/sw_madari_mehtar` | [ ] |
-| 3 | `cards/sw_mithai_petara` | [ ] |
-| 4 | `cards/mg_agra_pahara` | [ ] |
-| 5 | `cards/sw_shivaji_darbar` (optional) | [ ] |
-| B11 | `battlefields/agra` | [ ] |
+| 1 | `cards/sw_hiroji` | [x] |
+| 2 | `cards/sw_madari_mehtar` | [x] |
+| 3 | `cards/sw_mithai_petara` | [x] |
+| 4 | `cards/mg_agra_pahara` | [x] |
+| 5 | `cards/sw_shivaji_darbar` (optional) | [x] |
+| B11 | `battlefields/agra` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_hiroji`,
 `sw_madari_mehtar`, `sw_mithai_petara`, `mg_agra_pahara`, `sw_shivaji_darbar`, `agra`.*

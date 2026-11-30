@@ -1020,3 +1020,7 @@ Added five Batch 9 card paintings and the Surat waterfront battlefield, includin
   HEMANTA and RAID lines → "To Surat" → first-move bot won on turn 6 (plunder 15, Durg 20 → 8), VICTORY with the win
   text, zero console errors. Second short run after moving the tag: "PLUNDER 0 / 14 · TURN 2 / 10" shows above the
   season chip, zero errors. The whole run takes about 20 minutes under swiftshader.
+
+## 30 Nov 2026 · Agra art review
+
+Added the five Batch 11 cards and the monsoon courtyard. The Darbar card follows the established Shivaji Maharaj portrait. The Hiroji and Madari scenes retain their tradition labels in the prompt sheet. The Agra scenario remains planned.
