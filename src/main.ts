@@ -25,6 +25,7 @@ import { swarajyaTitleScene } from './game/scenes/swarajyaTitle';
 import { campaignScene } from './game/scenes/campaign';
 import { battleScene, preloadBattle } from './game/scenes/battle';
 import { bhetScene } from './game/scenes/bhet';
+import { treatyScene } from './game/scenes/treaty';
 import { SWARAJYA, localizeCampaign, scenarioById } from './campaign/campaign';
 import { MAVAL_TUTORIAL } from './campaign/mavalTutorial';
 import { localizeScenario, type Scenario } from './campaign/scenario';
@@ -70,7 +71,9 @@ async function boot(): Promise<void> {
       const n = sc.nextId && scenarioById(sc.nextId);
       if (n) void enterBattle(n); else showCampaign();
     };
-    stage.show(battleScene(stage, showCampaign, sc, sc.nextId ? goNext : undefined, undefined, bhetOutcome));
+    // DESIGN 3.7: a chapter with an afterword (the treaty of Purandar) shows it on the way on, won or lost
+    const onward = sc.afterword === 'treaty' ? (): void => stage.show(treatyScene(stage, goNext)) : goNext;
+    stage.show(battleScene(stage, showCampaign, sc, sc.nextId || sc.afterword ? onward : undefined, undefined, bhetOutcome));
   }
 
   showTitle();

@@ -43,11 +43,22 @@ export interface BhetOutcome {
   resultLine: string;
 }
 
+/** A chapter may tell the same three stances in its own words (Purandar: envoy, walls, sortie;
+    see Scenario['bhet'].words). The table below does not change; only the sentences do. */
+export interface BhetWords {
+  /** what the player's side did, after "You " */
+  player: Record<BhetStance, string>;
+  /** what the other side did, after "the other side " */
+  enemy: Record<BhetStance, string>;
+  /** the line when neither side's choice set anything off */
+  quiet?: string;
+}
+
 const STANCE_WORD: Record<BhetStance, string> = { trust: 'came as agreed', guard: 'came armoured, ready for treachery', strike: 'came with a hidden blade' };
 
 /** The full 3x3 table. Only a Strike actually does anything: Trust and Guard are not
     themselves provocations, so two sides that never drew a blade part as they met. */
-export function resolveBhet(player: BhetStance, enemy: BhetStance): BhetOutcome {
+export function resolveBhet(player: BhetStance, enemy: BhetStance, words?: BhetWords): BhetOutcome {
   let playerWounded = false, enemyWounded = false, playerExtra = false, enemyExtra = false;
   if (player === 'strike' && enemy === 'strike') {
     // both struck at once: the ambush cancels itself out, no one keeps the edge
@@ -62,8 +73,11 @@ export function resolveBhet(player: BhetStance, enemy: BhetStance): BhetOutcome 
     enemyWounded = true; playerExtra = true;
   }
   // trust/trust and guard/guard: no blade was ever drawn, nothing happens.
-  const resultLine = player === enemy && player !== 'strike'
-    ? `Both sides ${STANCE_WORD[player]}. The meeting passes without incident.`
-    : `You ${STANCE_WORD[player]}; the other side ${STANCE_WORD[enemy]}.`;
+  const quiet = !playerWounded && !enemyWounded && !playerExtra && !enemyExtra;
+  const resultLine = words
+    ? `You ${words.player[player]}; the other side ${words.enemy[enemy]}.${quiet && words.quiet ? ` ${words.quiet}` : ''}`
+    : player === enemy && player !== 'strike'
+      ? `Both sides ${STANCE_WORD[player]}. The meeting passes without incident.`
+      : `You ${STANCE_WORD[player]}; the other side ${STANCE_WORD[enemy]}.`;
   return { player, enemy, playerWounded, enemyWounded, playerExtra, enemyExtra, resultLine };
 }

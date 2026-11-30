@@ -95,17 +95,20 @@ Read `docs/PLAN.md`'s Phase 2 section, `docs/DESIGN.md` §3 (new mechanics: Khin
        **Chapter 10 (Surat, 57.7%) built 29 Nov 2026, session 16** (`raid` objective, D-28; `neutralStructure`;
        Lut's `plunder`). Skill ladder: beginner 1%, standard 58%, careful 87%. The beginner figure is low (the
        easy AI plays a raid badly); the Easy foe option (D-23) is the remedy; recheck at the Gate.
-       Next chapter: 11 (Purandar): `survive` 10 + Bhet `jai_singh_terms` + the treaty scene (23 forts go dark,
-       C-1665-TREATY). Needs `mg_jai_singh` (`gadDamageAll` deploy, NEW), `mg_diler_khan`, `sw_murarbaji`,
-       `sw_gad_purandar` (draft). Art batch 10 (`art/PROMPTS-BATCH10.md`) is written; batch 11 (Agra) too.
-       Read Sarkar ch. V on Purandar (Vajragad, Murarbaji's sortie, the treaty) before shipping; the tradition
-       of Diler Khan's arrow stays TRADITION.
+       **Chapter 11 (Purandar, 51.0%) built 30 Nov 2026, session 17**: `survive` 10 (Grishma), Purandar Gad preset,
+       Vajragad's Topkhana on the Mughal line; Jai Singh's terms as a Bhet in its own words (D-29; 50% over the nine
+       outcomes, sortie vs batteries 18%: recheck at the Gate); deploy `gadDamageAll` (`tests/batteries.test.ts`);
+       the treaty scene after the battle, won or lost (`src/game/scenes/treaty.ts`). Ladder 7 / 52 / 90. History on
+       Sarkar ch. V (W-SARKAR-PURANDAR). **Pon: please play it** (Campaign → Purandar, after Surat).
+       Treaty-scene follow-ups: when the painted Swarajya map exists (DESIGN 3.7), dim the same 23 forts there too;
+       the treaty scene's text is English and unreviewed Marathi like the rest (Q-05).
        Cosmetic: a unit hidden by Dhuan looks the same as any other on the board (only the help panel says
        so); add a smoke veil or a dimmed frame.
-       Remaining: 11 (Purandar treaty scene) — each needs its own chronology check (two independent sources
-       per fact, D-22) before it ships, not just the mechanic that powers it.
+       Act II chapters are all built.
 5. [~] Mughal faction: empire `mughal` and 5 cards built session 13 (`mg_shaista_khan`, `mg_rajput_officer`,
-       `mg_surang`, `mg_topkhana`, `mg_mansabdar_sawar`); session 14 added `mg_kartalab_khan`, `mg_rai_bagan`.
+       `mg_surang`, `mg_topkhana`, `mg_mansabdar_sawar`); session 14 added `mg_kartalab_khan`, `mg_rai_bagan`;
+       session 16 the Surat cards; session 17 `mg_jai_singh`, `mg_diler_khan`, `mg_siege_gunner` (+ `sw_murarbaji`,
+       `sw_gad_purandar`).
 6. [x] Art batches 2-6 (prompt sheets after batch 1's pattern in `art/PROMPTS-BATCH1.md`). Batches 2-5 fully
        painted and registered. Batch 6 painted and merged; batch 7 (Umberkhind) painted and awaiting review;
        the later chapters (Umberkhind, Lal Mahal, Surat, Purandar) follow the same way.
@@ -115,7 +118,19 @@ Engine copied at YUDDH 6f1c852; ruleset `'swarajya'`; check-refs in `npm test`; 
 workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content kept as scaffolding (D-17).
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
+## Art batches 12 and 13 (prompt sheets written 30 Nov 2026, session 17)
+- `art/PROMPTS-BATCH12.md` (ch13 Kondhana): `sw_tanaji`, `sw_suryaji`, `mg_udaybhan`, `mg_gad_kondhana` (square),
+  optional `sw_dor_shidi` (new draft id), battlefield `kondhana`. No lizard (TRADITION, CONTESTED #11); no deaths shown.
+- `art/PROMPTS-BATCH13.md` (ch14 Surat and Vani): `sw_prataprao`, `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar`
+  (new draft id, generic), optional `sw_chauth` (new draft id), battlefield `vani`.
+- Batch 11 (Agra): Pon reports the images uploaded, but none were found on any branch or PR on 30 Nov; ask again.
+
 ## For Claude: research (before the chapters that need it)
+- [ ] **Prataprao Gujar's command at Vani (1670)**: only weak sources so far (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI,
+      the mdwiki infobox). Check Sarkar pp. 205-207 in full and Takakhav ch. 21 before `sw_prataprao` refs C-1670-VANI
+      in the game or ch14 names him as hero.
+- [ ] Suryaji and the Kalyan gate at Kondhana (popular accounts only): VERIFY in C-1670-SINHAGAD.
+- [ ] Ikhlas Khan's men charging before putting on their armour (one weak source).
 - [ ] Run `history/PURANDARE-CHECK.md` chapter by chapter as Pon's page photos arrive (first batch done: Vol. I pp. 154-169); add S-PURANDARE
       (with chapter) to each entry's Refs; send every disagreement to CONTESTED.md for Pon.
 - [ ] Obtain S. N. Sen, *Siva Chhatrapati* (1920, translation of Sabhasad; public domain) and check:

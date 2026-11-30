@@ -79,6 +79,7 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
   if (c.plunder) out.push({ icon: 'kosha', title: 'PLUNDER', body: raidText() });
   if (c.dhuanFront) out.push({ icon: 'dhuan', title: 'DHUAN', body: 'Hidden: an enemy cannot strike or target it until it strikes first.' });
   if (c.deploy === 'disarmDraw') out.push({ icon: 'yantra', title: 'SCOUT', body: 'When he is deployed, every hidden enemy Yantra is found out and spent without effect. Then you draw a card.' });
+  if (c.deploy === 'gadDamageAll') out.push({ icon: 'gad', title: 'BATTERIES', body: 'When he is deployed, every enemy Gad takes 2 damage. A fort beaten to 0 this way is captured by his side.' });
   return out;
 }
 

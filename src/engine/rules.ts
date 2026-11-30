@@ -680,6 +680,15 @@ function applyDeploy(st: GameState, pIdx: PlayerIndex, unit: Unit, line: Line): 
       draw(st, pIdx, 1);
       break;
     }
+    case 'gadDamageAll': {
+      // Mirza Raja Jai Singh (Swarajya): the siege batteries open on every enemy fort at once.
+      // Struck by pIdx, so a fort beaten to 0 is captured, not destroyed (DESIGN 3.1).
+      const foe = other(pIdx);
+      const gads = st.players[foe].support.filter(u => isGadCard(u.cardId)).map(u => u.uid);
+      if (gads.length) log(st, `${unit.name}'s batteries open on ${gads.length === 1 ? 'the enemy fort' : `${gads.length} enemy forts`}.`, pIdx);
+      gads.forEach(uid => damageUnit(st, foe, uid, 2, pIdx));
+      break;
+    }
     case 'elephantBuff':
       allUnits(st, pIdx).forEach(x => { if (isElephant(x.unit)) { x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; } });
       break;

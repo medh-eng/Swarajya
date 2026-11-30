@@ -1024,3 +1024,46 @@ Added five Batch 9 card paintings and the Surat waterfront battlefield, includin
 ## 29 Nov 2026 · Purandar art review
 
 Prepared five Batch 10 cards and the Purandar battlefield, including the optional Siege Gunner. The five card filenames match their draft IDs and appear in the asset manifest. All twelve PNG and WebP files decode at their specified sizes. The production build and type check passed. The test suite reported 182 passed and 11 skipped.
+
+## 30 Nov 2026 · session 17 · Claude · Purandar (chapter 11): Jai Singh's terms and the treaty; art batches 12 and 13
+- **PR #5 (art batch 10, Purandar) reviewed:** all six fit the sheet and the dignity rules (Jai Singh in white and gold
+  with a letter, Diler Khan pointing to the guns without a bow, Murarbaji alive going out through a gate, cream and
+  orange, no green; the square fort; the gunner; the battlefield with the camp below and guns on the spur). Sizes 720×1008,
+  720², 2560×1440 (webp). The merge through the GitHub API was refused to Claude in this session; **Pon merges PR #5**.
+  The chapter work is on branch `ch11-purandar`, built on the PR's head.
+- Pon said batch 11 (Agra) paintings were uploaded too; none were found on any branch or PR (checked all branches).
+- **Engine:** deploy `gadDamageAll` (`rules.ts` `applyDeploy`): 2 damage to every enemy Gad, struck by the deploying
+  side, so a fort beaten to 0 is captured (DESIGN 3.1). AI: `unitPlayScore` +1.2 per enemy Gad, +3 for one at 2 hp or
+  less. Glossary BATTERIES. `tests/batteries.test.ts` (4). **Bhet in a chapter's own words** (D-29): `resolveBhet` takes
+  optional `BhetWords`; `BhetConfig` gains `title`, `stances`, `words`, `sideText` (+ Marathi); `bhet.ts` scene reads them.
+  Pratapgad unchanged. **`Scenario.afterword = 'treaty'`**: `main.ts` shows `treatyScene` on the way on; `battle.ts`'s
+  end screen offers the afterword after a defeat too.
+- **Treaty scene** (`src/game/scenes/treaty.ts`): heading, date, a paragraph from C-1665-TREATY, 35 drawn hill-forts
+  (23 above, 12 below), the 23 dim one by one while "FORTS HELD" falls from 35 to 12; the nine named forts given up and
+  Rajgad kept are named, the rest unnamed; a note that the sources count 35 or 36. Marathi text (unreviewed).
+- **Chapter 11, Purandar** (`src/campaign/purandar.ts`, Grishma): Swarajya Durg 18 with `sw_gad_purandar`; Mughal Durg
+  30, start Kosha 3, Topkhana (Vajragad's guns) on the line and a Rajput Mansabdar on the Yudhbhumi; Jai Singh and Diler
+  Khan in the deck. Bhet extra units: a Mavla / a Mansabdar Sawar. Balance **51.0%** (300 games; lost-chapter band
+  40–60); by Bhet outcome: envoy 52/52/37, walls 52/52/72, sortie 68/18/50 (vs wait/batteries/storm), mean 50%; ladder
+  beginner 7%, standard 52%, careful 90%. Five cards ported from the draft (and removed from it). Surat now leads on
+  to Purandar (`nextId`).
+- **History:** Sarkar ch. V read (W-SARKAR-PURANDAR): dates of Jai Singh's march, Vajragad stormed 13 April and given up
+  14 April, Murarbaji's sortie early in the siege (the offer and the arrow stay TRADITION), Daud Khan burning villages
+  round Rajgad, Kondhana, Rohida from 25 April and round Lohagad and Tikona, the envoy (late May to 9 June), the assault
+  during the meeting of 11 June, the terms (23 forts / 12 with Rajgad; Sambhaji 5,000; Shivaji no mansab), garrison out
+  12 June, accepted 23 June. C-1665-PURANDAR and C-1665-TREATY rewritten; CONTESTED #19 gains Sarkar's reading of the
+  money. History note `ch11_purandar` with `otherSide`.
+- **Art batch 12** (`art/PROMPTS-BATCH12.md`, Kondhana, night): `sw_tanaji`, `sw_suryaji`, `mg_udaybhan`,
+  `mg_gad_kondhana`, optional `sw_dor_shidi`, battlefield `kondhana`. **Art batch 13** (`art/PROMPTS-BATCH13.md`, Surat
+  and Vani): `sw_prataprao` (his Vani command VERIFY), `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar`, optional
+  `sw_chauth`, battlefield `vani`. New draft ids `sw_dor_shidi`, `mg_toradar`, `sw_chauth`. C-1670-SINHAGAD now cites
+  Takakhav ch. 21 (W-TAKAKHAV-SINHAGAD: the dark night of Magh, the divided force, the rope ladder, men lying flat on the
+  rampart); C-1670-VANI cites Sarkar p. 207 (Daud Khan's artillery rescued Ikhlas Khan). New VERIFY items listed in TASKS.
+- Checks: `npm test` 187 passed / 13 skipped (golden included), `npx tsc --noEmit`, `npm run build`. Real playtest
+  (headless Chrome 1600×900, save seeded through Surat): Campaign → Purandar node → JAI SINGH'S TERMS scene with the three
+  new choices → reveal line in the chapter's words → briefing → "To the walls" → first-move bot played to turn 9 (Jai
+  Singh's batteries and the Topkhana took Purandar, which flipped to the Mughal line) → DEFEAT with "The treaty" offered →
+  epilogue → treaty scene (see the second run below).
+  Second run (Sortie chosen): the reveal line reads in the chapter's words; the bot held to turn 11 → VICTORY with
+  "The treaty" → epilogue → treaty scene (FORTS HELD falls 35 → 12, the nine named forts dim, Rajgad stays lit) →
+  Continue → campaign map. Zero console errors in both runs. A full run takes about 15 minutes under swiftshader.
