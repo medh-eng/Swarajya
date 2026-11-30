@@ -1127,3 +1127,42 @@ Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth
 ## 1 Dec 2026 · Salher, Panhala and Umrani artwork for review
 
 Added ten card paintings and four battlefield paintings to PR #11, including Two Armies Meet, Cut Off the Water and the empty Nesari memorial. Exported the game WebPs and registered the ten card IDs. The two Gad paintings use the square fort format.
+
+## 1 Dec 2026 · session 20 · Claude · batches 14–15 reviewed; chapters 15 Salher, 16 Panhala by Night, 17 Umrani (+ Nesari); reinforcement waves; art batches 16–17
+- **Art review (PR #11, Pon's upload):** batch 14 (`sw_moropant`, `sw_suryarao_kakade`, `sw_gad_salher`, `mg_salher_morcha`,
+  `sw_do_fauja`, battlefield `salher`) and batch 15 (`sw_kondaji`, `sw_annaji`, `as_gad_panhala`, `as_bahlol_khan`,
+  `sw_pani_band`, battlefields `panhala_night`, `umrani`, `nesari`) all fit their sheets: no green or teal on the Swarajya
+  side, Bijapur in green, Mughals in crimson, no deaths, Nesari an empty pass at sunset. Sizes 1500×2100 / 1536² /
+  2560×1440 masters. (Pon called them batches "15 and 16"; the repo numbers them 14 and 15.)
+- **Engine (Swarajya rules only):** `reinforce` takes one wave or a list (state is always a list now); a wave marked
+  `wait` keeps the units that found no room and brings them at the start of the side's next turn. Found by the real
+  playtest: Salher's Prataprao was turned away by a full Rajya line. `battle.ts` preloads every wave's cards. Tests:
+  several waves for both sides; a waiting wave (`tests/kondhanaVani.test.ts`).
+- **Cards ported** from the draft (mapped onto existing effects, no new keyword): `sw_moropant` (drawKosha),
+  `sw_suryarao_kakade`, `sw_gad_salher` (durgWard), `mg_salher_morcha` (`vsGad` 1), `sw_do_fauja` (draw + buffAtk),
+  `sw_prataprao` (`buffLine`, was a planned `buffCavalry`), `sw_kondaji` (Ganim + Vega; the night-only hook dropped),
+  `sw_annaji` (drawKosha), `as_gad_panhala` and `as_bahlol_khan` (now empire `adilshahi`), `sw_pani_band` (`damageFront`).
+- **Chapter 15, Salher** (`src/campaign/salher.ts`): `destroy`; `sw_gad_salher` on the player's line, Ikhlas Khan on the
+  Yudhbhumi, a Siege Lines battery; waves Moropant + Suryarao (turn 3) and Prataprao (turn 5), both `wait`. Tuning
+  (200–300 games): first 83.7%; Ikhlas Khan preset + Prataprao alone 59–61%; after `wait` 71–72%; enemy Durg 26: **66.3%**
+  over 300 (deck tweaks swung it 66–81%, so left at that). Ladder 9 / 69 / 97. The Mughal Bahlol Khan is not a card.
+- **Chapter 16, Panhala by Night** (`src/campaign/panhala.ts`): night `capture` of `as_gad_panhala` from Bijapur,
+  Kondaji preset on the Yudhbhumi. 9 turns 0.3%; 10: 6.5%; 11: 69.5%; 11 turns with enemy Durg 19: **50.0%** over 300.
+  Ladder 30 / 54 / 100.
+- **Chapter 17, Umrani** (`src/campaign/umrani.ts`, id `ch17_umrani_nesari`): `deadline` 13 (12: 45–46%), Prataprao preset,
+  Bahlol Khan in the deck: **57.3%** over 300; ladder 38 / 68 / 100. A `destroy` objective with `turns` has no clock in
+  the engine: use `deadline`. **Nesari** (`src/game/scenes/nesari.ts`, `afterword: 'nesari'`): seven saffron pennants
+  lit one by one over the empty pass, the date, what C-1674-NESARI says, a note that the six names and the reason are
+  tradition; shown after Umrani won or lost.
+- **History:** notes `ch15_salher`, `ch16_panhala`, `ch17_umrani_nesari` from C-1672-SALHER, C-1673-PANHALA,
+  C-1660-PANHALA-FALL, C-1673-UMRANI, C-1674-NESARI only (the party "a few dozen", no years counted since 1660 because
+  that date is CONTESTED #8). chapters.json ch15–17 built. Campaign: Vani → Salher → Panhala → Umrani (→ Nesari).
+- **Art batch 16** (`art/PROMPTS-BATCH16.md`: ch18 Rajyabhishek, ch19 Tiruvadi) and **batch 17** (`art/PROMPTS-BATCH17.md`:
+  ch20 Khanderi, ch20b Sangamner, ch21 Raigad). New draft ids `sw_ashta_pradhan`, `sw_sidhoji`, `mg_ranmast_khan`
+  (PEOPLE.md updated). `ei_revenge` renamed "Company Frigate": the chronology does not name the ship (TASKS research item).
+- Checks: `npm test` (golden included), `npx tsc --noEmit`, `npm run build`. Real playtests (headless Chrome 1600×900,
+  playwright-core + system Chrome, save seeded through Surat and Vani, `/tmp/pt/ch.cjs`): Salher from the map → briefing →
+  "Into the open" → Moropant on turn 3, Suryarao waiting and joining on turn 4, Prataprao on turn 5 → the first-move bot
+  lost on turn 12 → DEFEAT with "Fight again"; Panhala → "Over the wall" → won on turn 10 → "Umrani" offered; Umrani →
+  "Close the ring" → won on turn 6 → epilogue → Nesari memorial. Zero console errors in all runs. The epilogue line of
+  Umrani first jumped to the coronation; now "In February 1674 Bahlol Khan came back."

@@ -55,9 +55,9 @@ export interface Scenario {
   game: (seed: number, bhet?: BhetOutcome) => GameState;
   /** DESIGN 3.5: play a Bhet scene before the battle. Absent on most chapters. */
   bhet?: BhetConfig;
-  /** a short scene after the battle, whatever its result (DESIGN 3.7: the treaty of Purandar).
-      The battle's end screen then offers it as the way on, won or lost. */
-  afterword?: 'treaty';
+  /** a short scene after the battle, whatever its result (DESIGN 3.7: the treaty of Purandar;
+      chapter 17: the Nesari memorial). The battle's end screen then offers it as the way on, won or lost. */
+  afterword?: 'treaty' | 'nesari';
   /** the battle that follows in the campaign, and the label of the victory button that leads to it */
   nextId?: string;
   nextLabel?: string;

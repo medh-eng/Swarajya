@@ -208,9 +208,9 @@ export interface GameState {
   nightRaider?: PlayerIndex;
   /** DESIGN 3.6 `raid` (Swarajya rules only): plunder gathered so far by player 0 */
   plunder?: number;
-  /** Swarajya rules: scripted reinforcements (DESIGN 3.12) — units that join `side`'s Rajya line at the start
-      of its turn `turn`, as far as there is room; `done` once they have come */
-  reinforce?: Reinforcement;
+  /** Swarajya rules: scripted reinforcements (DESIGN 3.12) — waves of units, each joining its `side`'s Rajya
+      line at the start of that side's turn `turn`, as far as there is room; `done` once it has come */
+  reinforce?: Reinforcement[];
   rng: () => number;
 }
 
@@ -273,10 +273,12 @@ export interface NewGameOptions {
   night?: boolean;
   /** Ratra: the raider, whose deployed units alone get Dhuan (unset = both sides, D-27) */
   nightRaider?: PlayerIndex;
-  /** Scripted reinforcements (Swarajya rules only; DESIGN 3.12) */
-  reinforce?: Reinforcement;
+  /** Scripted reinforcements (Swarajya rules only; DESIGN 3.12): one wave or a list of waves */
+  reinforce?: Reinforcement | Reinforcement[];
 }
-export interface Reinforcement { turn: number; side: PlayerIndex; cards: string[]; done?: boolean }
+/** `wait`: units with no room on the Rajya line come at the start of the side's next turn instead of being
+    turned away (Salher's relief armies); without it a full line turns them away (Vani). */
+export interface Reinforcement { turn: number; side: PlayerIndex; cards: string[]; wait?: boolean; done?: boolean }
 export type Ruleset = 'classic' | 'yuddh' | 'swarajya';
 /** Ritu, the season a battle is fought in (Yuddh rules) */
 export type Season = 'sharad' | 'varsha' | 'grishma' | 'hemanta';

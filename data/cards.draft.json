@@ -35,7 +35,8 @@
         "C-1674-CORONATION"
       ],
       "phase": 3,
-      "_engine": "NEW deploy buffAllBoth"
+      "_engine": "NEW deploy buffAllBoth",
+      "_art": "PROMPTS-BATCH16 #1"
     },
     {
       "id": "sw_herkari",
@@ -127,7 +128,8 @@
         "C-1679-KHANDERI"
       ],
       "phase": 4,
-      "_engine": "NEW type gad"
+      "_engine": "NEW type gad",
+      "_art": "PROMPTS-BATCH17 #2"
     },
     {
       "id": "sw_madari_mehtar",
@@ -172,99 +174,6 @@
       "phase": 3
     },
     {
-      "id": "sw_kondaji",
-      "name": "Kondaji Farzand",
-      "sub": "Escalader",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 3,
-      "hp": 2,
-      "range": "melee",
-      "kw": [
-        "ganim"
-      ],
-      "text": "Ganim. At night (Ratra) he has Vega.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1673-PANHALA"
-      ],
-      "phase": 3,
-      "_engine": "NEW (Ratra hook)"
-    },
-    {
-      "id": "sw_prataprao",
-      "name": "Prataprao Gujar",
-      "sub": "Sarnaubat",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 6,
-      "op": 2,
-      "atk": 5,
-      "hp": 5,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "deploy": "buffCavalry",
-      "text": "Vega. Deploy — your cavalry get +1 attack.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-VANI",
-        "C-1672-SALHER",
-        "C-1673-UMRANI",
-        "C-1674-NESARI"
-      ],
-      "phase": 3,
-      "_engine": "NEW deploy buffCavalry"
-    },
-    {
-      "id": "sw_moropant",
-      "name": "Moropant Pingle",
-      "sub": "Peshwa",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 4,
-      "op": 1,
-      "atk": 2,
-      "hp": 4,
-      "range": "melee",
-      "deploy": "drawKosha",
-      "text": "Deploy — draw a card and gain 1 Kosha.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1672-SALHER",
-        "C-X-ASHTAPRADHAN"
-      ],
-      "phase": 3
-    },
-    {
-      "id": "sw_suryarao_kakade",
-      "name": "Suryarao Kakade",
-      "sub": "Commander",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 3,
-      "hp": 3,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega. He fell at Salher.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1672-SALHER"
-      ],
-      "phase": 3
-    },
-    {
       "id": "sw_hambirrao",
       "name": "Hambirrao Mohite",
       "sub": "Senapati",
@@ -286,7 +195,8 @@
         "C-1674-NESARI",
         "C-X-ASHTAPRADHAN"
       ],
-      "phase": 4
+      "phase": 4,
+      "_art": "PROMPTS-BATCH16 #3"
     },
     {
       "id": "sw_galbat",
@@ -309,7 +219,8 @@
       "refs": [
         "C-1654-NAVY"
       ],
-      "phase": 4
+      "phase": 4,
+      "_art": "PROMPTS-BATCH17 #6 (optional)"
     },
     {
       "id": "sw_gurab",
@@ -373,25 +284,8 @@
       "refs": [
         "C-1679-KHANDERI"
       ],
-      "phase": 4
-    },
-    {
-      "id": "as_gad_panhala",
-      "name": "Panhala (held for Bijapur)",
-      "sub": "Hill Fort",
-      "empire": "neutral",
-      "type": "gad",
-      "cost": 0,
-      "hp": 10,
-      "gad": "durgWard",
-      "text": "Gad — while it stands, its owner's Durg takes 1 less damage from each attack.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1673-PANHALA"
-      ],
-      "phase": 3,
-      "_engine": "NEW type gad"
+      "phase": 4,
+      "_art": "PROMPTS-BATCH17 #1"
     },
     {
       "id": "as_siddi_jauhar",
@@ -452,29 +346,6 @@
       "_engine": "NEW flag static"
     },
     {
-      "id": "as_bahlol_khan",
-      "name": "Bahlol Khan",
-      "sub": "General of Bijapur",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 6,
-      "op": 2,
-      "atk": 5,
-      "hp": 5,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega. He came back.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1673-UMRANI",
-        "C-1674-NESARI"
-      ],
-      "phase": 3
-    },
-    {
       "id": "as_sher_khan_lodi",
       "name": "Sher Khan Lodi",
       "sub": "Bijapur's Man in the South",
@@ -494,12 +365,13 @@
       "refs": [
         "C-1677-TIRUVADI"
       ],
-      "phase": 4
+      "phase": 4,
+      "_art": "PROMPTS-BATCH16 #5"
     },
     {
       "id": "ei_revenge",
-      "name": "The Revenge",
-      "sub": "Company Frigate",
+      "name": "Company Frigate",
+      "sub": "English East India Company",
       "empire": "neutral",
       "type": "unit",
       "cost": 6,
@@ -508,13 +380,15 @@
       "hp": 7,
       "range": "ranged",
       "ship": true,
-      "text": "Ranged. A ship. One of the frigates off Khanderi in 1679.",
+      "text": "Ranged. A ship. One of the Company frigates off Khanderi in 1679.",
       "rarity": "legendary",
       "basis": "HISTORY",
       "refs": [
         "C-1679-KHANDERI"
       ],
-      "phase": 4
+      "phase": 4,
+      "_verify": "A ship name (e.g. \"Revenge\") needs two sources before it goes on the card.",
+      "_art": "PROMPTS-BATCH17 #3"
     },
     {
       "id": "sd_siddi_admiral",
@@ -538,7 +412,8 @@
         "C-1654-NAVY",
         "C-1679-KHANDERI"
       ],
-      "phase": 4
+      "phase": 4,
+      "_art": "PROMPTS-BATCH17 #4"
     },
     {
       "id": "sd_galiot",
@@ -576,7 +451,8 @@
       "refs": [
         "C-1677-GOLCONDA"
       ],
-      "phase": 4
+      "phase": 4,
+      "_art": "PROMPTS-BATCH16 #4"
     },
     {
       "id": "gk_topkhana",
@@ -596,7 +472,8 @@
       "refs": [
         "C-1677-GOLCONDA"
       ],
-      "phase": 4
+      "phase": 4,
+      "_art": "PROMPTS-BATCH16 #6 (optional)"
     },
     {
       "id": "sw_mithai_petara",
@@ -651,99 +528,69 @@
       "_engine": "NEW: ch12 opening; optional painting in art batch 11."
     },
     {
-      "id": "sw_gad_salher",
-      "name": "Salher",
-      "sub": "Under Siege",
+      "id": "sw_ashta_pradhan",
+      "name": "The Council of Eight",
+      "sub": "Ashta Pradhan",
       "empire": "swarajya",
-      "type": "gad",
-      "cost": 0,
-      "hp": 12,
-      "gad": "durgWard",
-      "text": "Gad: while it stands, its owner's Durg takes 1 less damage from each attack.",
+      "type": "order",
+      "cost": 3,
+      "draw": 2,
+      "kosha": 1,
+      "text": "Draw 2 cards and gain 1 Kosha.",
       "rarity": "epic",
       "basis": "HISTORY",
       "refs": [
-        "C-1672-SALHER"
+        "C-X-ASHTAPRADHAN",
+        "C-1674-CORONATION"
       ],
       "phase": 3,
-      "_art": "PROMPTS-BATCH14 #3"
+      "_art": "PROMPTS-BATCH16 #2"
     },
     {
-      "id": "mg_salher_morcha",
-      "name": "The Siege Lines",
-      "sub": "Morcha",
+      "id": "sw_sidhoji",
+      "name": "Sidhoji Nimbalkar",
+      "sub": "The Rearguard",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 3,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. He held the road at Sangamner.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1679-JALNA"
+      ],
+      "phase": 4,
+      "_art": "PROMPTS-BATCH17 #5"
+    },
+    {
+      "id": "mg_ranmast_khan",
+      "name": "Ranmast Khan",
+      "sub": "Mughal Commander",
       "empire": "mughal",
       "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 2,
-      "hp": 3,
-      "range": "ranged",
-      "text": "Siege battery: deals 1 extra damage to Gads.",
-      "rarity": "common",
-      "basis": "GENERIC",
-      "refs": [
-        "C-1672-SALHER"
-      ],
-      "phase": 3,
-      "_art": "PROMPTS-BATCH14 #4",
-      "_engine": "bonus vs gad: check existing effects"
-    },
-    {
-      "id": "sw_do_fauja",
-      "name": "Two Armies Meet",
-      "sub": "From the Konkan and from Khandesh",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 3,
-      "draw": 1,
-      "text": "Draw a card. Your units on the front gain +1 attack this turn.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1672-SALHER"
-      ],
-      "phase": 3,
-      "_art": "PROMPTS-BATCH14 #5 (optional)"
-    },
-    {
-      "id": "sw_annaji",
-      "name": "Annaji Datto",
-      "sub": "The Planner",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 1,
-      "hp": 3,
+      "cost": 5,
+      "op": 2,
+      "atk": 4,
+      "hp": 5,
       "range": "melee",
-      "deploy": "drawKosha",
-      "text": "Deploy: draw a card and gain 1 Kosha.",
-      "rarity": "rare",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega.",
+      "rarity": "epic",
       "basis": "HISTORY",
       "refs": [
-        "C-1673-PANHALA",
-        "C-X-ASHTAPRADHAN"
+        "C-1679-JALNA"
       ],
-      "phase": 3,
-      "_art": "PROMPTS-BATCH15 #2"
-    },
-    {
-      "id": "sw_pani_band",
-      "name": "Cut Off the Water",
-      "sub": "Umrani",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 2,
-      "text": "Enemy units on the front lose 1 attack until your next turn.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1673-UMRANI"
-      ],
-      "phase": 3,
-      "_art": "PROMPTS-BATCH15 #5 (optional)",
-      "_engine": "NEW: front-wide attack debuff"
+      "phase": 4,
+      "_art": "PROMPTS-BATCH17 #7 (optional)"
     }
   ]
 }

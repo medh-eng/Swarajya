@@ -99,7 +99,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | Batteries (deploy `gadDamageAll`) | [x] | [x] | [x] | [x] | built (session 17): Jai Singh, 2 damage to every enemy Gad; capture applies |
 | Bhet in a chapter's own words | [x] | n/a | [x] | [x] | built (session 17): `BhetConfig.title/stances/words/sideText`; Purandar's envoy / walls / sortie |
 | Escape puzzle mode | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
-| Scripted reinforcements | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
+| Scripted reinforcements | [x] | [x] | [x] | [x] | built (session 18; several waves and `wait`, session 20) |
 | Ashta Pradhan / Rajmandal | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
 | Ships and sea forts | [ ] | [ ] | [ ] | [ ] | planned (Phase 4) |
 
@@ -121,11 +121,11 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 12 | Agra | [ ] | [ ] | [x] (batch 11 painted, PR #6 open) | n/a | planned |
 | 13 | Kondhana | [x] | [x] | [x] (batch 12, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 14 | Surat and Vani | [x] | [x] | [x] (batch 13, reviewed session 18) | [x] 60.7% | built (session 18) |
-| 15 | Salher | [ ] | [ ] | [x] (painted, PR #11 in review) | [ ] | planned |
-| 16 | Panhala by Night (bonus) | [ ] | [ ] | [x] (painted, PR #11 in review) | [ ] | planned |
-| 17 | Umrani and Nesari | [ ] | [ ] | [x] (painted, PR #11 in review) | [ ] | planned |
-| 18 | Rajyabhishek (interlude) | [ ] | n/a | [ ] | n/a | planned |
-| 19 | Dakshin Digvijaya: Tiruvadi | [ ] | [ ] | [ ] | [ ] | planned |
+| 15 | Salher | [x] | [x] | [x] (batch 14, reviewed session 20) | [x] 66.3% | built (session 20) |
+| 16 | Panhala by Night (bonus) | [x] | [x] | [x] (batch 15, reviewed session 20) | [x] 50.0% | built (session 20) |
+| 17 | Umrani and Nesari | [x] | [x] | [x] (batch 15, reviewed session 20) | [x] 57.3% | built (session 20; Nesari = memorial afterword) |
+| 18 | Rajyabhishek (interlude) | [ ] | n/a | [ ] (prompts: batch 16) | n/a | planned |
+| 19 | Dakshin Digvijaya: Tiruvadi | [ ] | [ ] | [ ] (prompts: batch 16) | [ ] | planned |
 | 20 | Khanderi | [ ] | [ ] | [ ] | [ ] | planned |
 | 21 | Raigad (epilogue) | [ ] | n/a | [ ] | n/a | planned |
 

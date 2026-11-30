@@ -85,7 +85,7 @@ describe('scripted reinforcements', () => {
     endTurns(st, 2); // player turn 2, enemy turn 2
     const ids = st.players[1].support.map(u => u.cardId);
     expect(ids).toEqual(expect.arrayContaining(['mg_daud_khan', 'mg_topkhana']));
-    expect(st.reinforce!.done).toBe(true);
+    expect(st.reinforce![0].done).toBe(true);
     const n = st.players[1].support.length;
     endTurns(st, 2);
     expect(st.players[1].support.filter(u => u.cardId === 'mg_daud_khan').length).toBe(1);
@@ -100,6 +100,40 @@ describe('scripted reinforcements', () => {
     // only one slot was free (enemy AI does not act here: no cards, no kosha)
     expect(st.players[1].support.filter(u => u.cardId === 'mg_daud_khan').length).toBe(1);
     expect(st.players[1].support.some(u => u.cardId === 'mg_topkhana')).toBe(false);
+  });
+  it('several waves, for either side, each come once on their own turn (Salher)', () => {
+    const st = mk({ reinforce: [
+      { turn: 2, side: 0, cards: ['sw_havaldar'] },
+      { turn: 3, side: 0, cards: ['sw_shiledar'] },
+      { turn: 2, side: 1, cards: ['mg_daud_khan'] }
+    ] });
+    const has = (side: 0 | 1, id: string) => st.players[side].support.filter(u => u.cardId === id).length;
+    endTurns(st, 2); // player turn 1 ends, enemy turn 1 ends → player turn 2 starts
+    expect(has(0, 'sw_havaldar')).toBe(1);
+    expect(has(0, 'sw_shiledar')).toBe(0);
+    expect(has(1, 'mg_daud_khan')).toBe(0);
+    endTurns(st, 1); // enemy turn 2
+    expect(has(1, 'mg_daud_khan')).toBe(1);
+    endTurns(st, 1); // player turn 3
+    expect(has(0, 'sw_shiledar')).toBe(1);
+    expect(st.reinforce!.every(w => w.done)).toBe(true);
+    endTurns(st, 4);
+    expect(has(0, 'sw_havaldar')).toBe(1);
+  });
+  it('a waiting wave comes as room frees up instead of being turned away', () => {
+    const st = mk({ reinforce: { turn: 2, side: 0, cards: ['sw_havaldar', 'sw_shiledar'], wait: true } });
+    st.players[0].support = [1, 2, 3].map(i => unit(100 + i, 'sw_mavla', 0));
+    st.players[0].deck = []; st.players[1].hand = []; st.players[1].deck = []; st.players[1].kosha = 0;
+    endTurns(st, 2); // player turn 2 starts: one slot free
+    const ids = () => st.players[0].support.map(u => u.cardId);
+    expect(ids()).toContain('sw_havaldar');
+    expect(ids()).not.toContain('sw_shiledar');
+    expect(st.reinforce![0].done).toBe(false);
+    st.players[0].support = st.players[0].support.filter(u => u.cardId !== 'sw_mavla');
+    st.players[0].hand = [];
+    endTurns(st, 2);
+    expect(ids()).toContain('sw_shiledar');
+    expect(st.reinforce![0].done).toBe(true);
   });
   it('is ignored under YUDDH rules', () => {
     const st = newGame({

@@ -39,6 +39,9 @@ import { SURAT } from './surat';
 import { PURANDAR } from './purandar';
 import { KONDHANA } from './kondhana';
 import { VANI } from './vani';
+import { SALHER } from './salher';
+import { PANHALA } from './panhala';
+import { UMRANI } from './umrani';
 
 export interface CampaignNode {
   scenario: Scenario;
@@ -123,7 +126,10 @@ export const SWARAJYA_CAMPAIGN: CampaignNode[] = [
   { scenario: PURANDAR, face: 'sw_murarbaji', blurb: 'Hold Purandar against Jai Singh\'s siege.' },
   // ch12 Agra (escape puzzle) goes here when it is built; Purandar leads on to Kondhana until then
   { scenario: KONDHANA, face: 'sw_tanaji', blurb: 'Take Kondhana back by night, up the rock.' },
-  { scenario: VANI, face: 'sw_chauth', blurb: 'Bring the plunder of Surat home past Daud Khan.' }
+  { scenario: VANI, face: 'sw_chauth', blurb: 'Bring the plunder of Surat home past Daud Khan.' },
+  { scenario: SALHER, face: 'sw_gad_salher', blurb: 'Break the siege of Salher in open battle.' },
+  { scenario: PANHALA, face: 'sw_kondaji', blurb: 'Climb Panhala in the dark and take it back.' },
+  { scenario: UMRANI, face: 'as_bahlol_khan', blurb: 'Ring Bahlol Khan on the dry plain, far from water.' }
 ];
 export const SWARAJYA: Campaign = {
   id: 'swarajya', kicker: 'ACT I · THE REBEL', title: 'Hindavi Swarajya', ground: 'torna', nodes: SWARAJYA_CAMPAIGN,

@@ -4350,6 +4350,218 @@
       "refs": [
         "C-1670-SURAT2"
       ]
+    },
+    {
+      "id": "sw_moropant",
+      "name": "Moropant Pingle",
+      "sub": "Peshwa",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 2,
+      "hp": 4,
+      "range": "melee",
+      "deploy": "drawKosha",
+      "text": "Deploy — draw a card and gain 1 Kosha.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER",
+        "C-X-ASHTAPRADHAN"
+      ]
+    },
+    {
+      "id": "sw_suryarao_kakade",
+      "name": "Suryarao Kakade",
+      "sub": "Commander",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 3,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. He led the foot forward at Salher.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ]
+    },
+    {
+      "id": "sw_gad_salher",
+      "name": "Salher",
+      "sub": "Under Siege",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 0,
+      "hp": 12,
+      "gad": "durgWard",
+      "text": "Gad — while it stands, your Durg takes 1 less damage from each attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ]
+    },
+    {
+      "id": "mg_salher_morcha",
+      "name": "The Siege Lines",
+      "sub": "Morcha",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 2,
+      "hp": 3,
+      "range": "ranged",
+      "text": "Siege battery: 1 extra damage to a Gad, and may bombard an enemy Gad from the Rajya line.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": [
+        "C-1672-SALHER"
+      ],
+      "vsGad": 1
+    },
+    {
+      "id": "sw_do_fauja",
+      "name": "Two Armies Meet",
+      "sub": "From the Konkan and from Khandesh",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 3,
+      "draw": 1,
+      "text": "Draw a card. Your units gain +1 attack.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ],
+      "buffAtk": 1
+    },
+    {
+      "id": "sw_prataprao",
+      "name": "Prataprao Gujar",
+      "sub": "Sarnaubat",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "deploy": "buffLine",
+      "text": "Vega. Deploy — your other units on his line gain +1 attack.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-VANI",
+        "C-1672-SALHER",
+        "C-1673-UMRANI",
+        "C-1674-NESARI"
+      ]
+    },
+    {
+      "id": "sw_kondaji",
+      "name": "Kondaji Farzand",
+      "sub": "Escalader",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 2,
+      "range": "melee",
+      "kw": [
+        "ganim",
+        "veg"
+      ],
+      "text": "Ganim. Vega. He led the climb up Panhala in the dark.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-PANHALA"
+      ]
+    },
+    {
+      "id": "sw_annaji",
+      "name": "Annaji Datto",
+      "sub": "The Planner",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 1,
+      "hp": 3,
+      "range": "melee",
+      "deploy": "drawKosha",
+      "text": "Deploy — draw a card and gain 1 Kosha.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-PANHALA",
+        "C-X-ASHTAPRADHAN"
+      ]
+    },
+    {
+      "id": "as_gad_panhala",
+      "name": "Panhala (held for Bijapur)",
+      "sub": "Hill Fort",
+      "empire": "adilshahi",
+      "type": "gad",
+      "cost": 0,
+      "hp": 10,
+      "gad": "durgWard",
+      "text": "Gad — while it stands, its owner's Durg takes 1 less damage from each attack.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-PANHALA"
+      ]
+    },
+    {
+      "id": "as_bahlol_khan",
+      "name": "Bahlol Khan",
+      "sub": "General of Bijapur",
+      "empire": "adilshahi",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. General of Bijapur.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-UMRANI",
+        "C-1674-NESARI"
+      ]
+    },
+    {
+      "id": "sw_pani_band",
+      "name": "Cut Off the Water",
+      "sub": "Umrani",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "text": "Every enemy unit on the Yudhbhumi takes 1 damage: no water.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-UMRANI"
+      ],
+      "damageFront": 1
     }
   ],
   "pendingArt": []

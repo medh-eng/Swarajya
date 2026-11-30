@@ -118,18 +118,31 @@ Engine copied at YUDDH 6f1c852; ruleset `'swarajya'`; check-refs in `npm test`; 
 workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content kept as scaffolding (D-17).
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
+## Session 20 (1 Dec 2026): chapters 15, 16, 17 built; art batches 16 and 17 written
+- [ ] **Pon: merge PR #11** (now carries the batch 14/15 art and chapters 15–17).
+- [ ] **Pon: please play Salher, Panhala by Night and Umrani** (Campaign → after Surat and Vani). After Umrani, win or
+      lose, the Nesari memorial follows.
+- [ ] **Pon: paint `art/PROMPTS-BATCH16.md`** (coronation + Tiruvadi: `sw_chhatrapati`, `sw_ashta_pradhan`,
+      `sw_hambirrao`, `gk_madanna`, `as_sher_khan_lodi`, optional `gk_topkhana`; battlefields `raigad_darbar`, `tiruvadi`).
+- [ ] **Pon: paint `art/PROMPTS-BATCH17.md`** (Khanderi, Sangamner, Raigad: `sw_mainayak`, `sw_gad_khanderi`,
+      `ei_revenge`, `sd_siddi_admiral`, `sw_sidhoji`, optional `sw_galbat`, `mg_ranmast_khan`; battlefields `khanderi`,
+      `sangamner`, `raigad`).
+- [ ] Research: the English frigate's name at Khanderi (the draft called it "The Revenge"; not in the chronology).
+      Until two sources agree, `ei_revenge` is named "Company Frigate".
+- [ ] Claude next: chapter 12 Agra (art already painted, PR #6), then ch18 Rajyabhishek interlude once batch 16 is in.
+- [ ] Salher's beginner rate is 9%, Umrani 38%, Panhala 30%; recheck with the Easy foe at the Gate.
+
 ## Session 18 (30 Nov 2026): chapters 13 and 14 built
-- [ ] Pon: review the five Salher cards and February valley battlefield in PR #11.
-- [ ] Pon: review the five Panhala and Umrani cards, the two battlefields and the empty Nesari memorial in PR #11.
+- [x] Batch 14 (Salher) and 15 (Panhala, Umrani, Nesari) art reviewed by Claude, session 20: all fourteen fit.
 - [x] Art batches 12 (Kondhana) and 13 (Surat and Vani) reviewed and merged into branch `ch13-14-kondhana-vani`.
 - [x] Chapter 13 Kondhana (60.7%) and chapter 14 Surat and Vani (60.7%) built; `rallyAll`, `surgeAll`, `plunderFront`,
       scripted reinforcements (DESIGN 3.12). **Pon: please play both** (Campaign → after Purandar's treaty).
 - [ ] Pon: merge PR #6 (batch 11 Agra art; found 30 Nov, earlier reported missing) and this session's PR.
 - [ ] Pon: decide Q-09, campaign packs and rewarded video during downloads (DESIGN §9b, D-31). Claude builds it in Phase 5.
 - [ ] Claude: chapter 12 Agra, slotted between Purandar and Kondhana.
-- [ ] Claude: `reinforce` takes one wave; Salher (ch15) needs two (from two sides). Make it a list.
+- [x] `reinforce` takes a list of waves, with `wait` (session 20).
 - [ ] Kondhana's beginner rate is 1% (Easy foe is the remedy, as for Surat); recheck at the Gate.
-- [ ] `sw_prataprao` is painted but not in any deck: Salher (ch15) is his first chapter.
+- [x] `sw_prataprao` arrives at Salher (wave 2) and leads at Umrani (session 20).
 
 ## For Claude: research (before the chapters that need it)
 - [ ] **Prataprao Gujar's command at Vani (1670)**: only weak sources so far (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI,

@@ -39,7 +39,7 @@ Basis column: what we may show about them. `TRADITION` people (or deeds) are lab
 | Noor Khan Beg | Early sarnaubat | C-X-OFFICERS | none yet | HISTORY |
 | Sambhaji | Eldest son; hostage-mansabdar 1665; at Agra; later second Chhatrapati | C-1657-SAMBHAJI-BORN, C-1665-TREATY, C-1666-AGRA, C-1678-SAMBHAJI | none (story only; D-07) | HISTORY |
 | Rajaram | Younger son; installed April 1680 | C-1680-DEATH | none | HISTORY |
-| Sidhoji Nimbalkar | Led the rearguard at Sangamner, 1679; killed | C-1679-JALNA | none yet | HISTORY |
+| Sidhoji Nimbalkar | Led the rearguard at Sangamner, 1679; killed | C-1679-JALNA | `sw_sidhoji` | HISTORY |
 | Kanhoji Jedhe | Deshmukh of Kari; early ally | C-X-SOURCES (Jedhe family) | none yet | HISTORY (role: VERIFY details) |
 | Dadoji Kondadeo | Shahaji's administrator of the Pune jagir, and (as Purandare tells it) Shivaji's teacher; died 1647 | C-1640-PUNE | `sw_dadoji` (to design, Phase 1) | HISTORY (administrator) · CONTESTED (teacher; shown per D-15) |
 
@@ -86,7 +86,7 @@ as **two different people** until a source joins them (TASKS: verify).
 | Prince Muazzam | Mughal prince at Aurangabad (later Bahadur Shah I) | C-1670-VANI | none | HISTORY |
 | Daud Khan | Intercepted the Marathas at Vani 1670 | C-1670-VANI | `mg_daud_khan` | HISTORY |
 | Ikhlas Khan | Wounded at Vani 1670; captured at Salher 1672 | C-1670-VANI, C-1672-SALHER | `mg_ikhlas_khan` | HISTORY |
-| Ranmast Khan | Mughal commander at Sangamner, 1679 | C-1679-JALNA | none yet | HISTORY |
+| Ranmast Khan | Mughal commander at Sangamner, 1679 | C-1679-JALNA | `mg_ranmast_khan` | HISTORY |
 | Bahadur Khan | Mughal viceroy in the 1670s | C-1672-SALHER | none yet | HISTORY |
 
 ## Others

@@ -679,6 +679,61 @@
       "otherSide": "The fullest account is by Bhimsen, a Mughal officer who was there; in it Daud Khan's guns drive the Marathas back and save the wounded Ikhlas Khan.",
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, pp. 205-207 (W-SARKAR-VANI, W-SARKAR-VANI-207, based on Bhimsen's Dilkasha); the encyclopedia accounts of the second Surat raid and the battle (W-SURAT2, W-SAHASA-SURAT2, W-VANI).",
       "epilogue": "A year later the Mughals laid siege to Salher, and Shivaji sent Moropant Pingle and Prataprao Gujar to break it."
+    },
+    "ch15_salher": {
+      "kicker": "SALHER · 1672",
+      "happened": "In January 1671 Moropant Pingle took the Mughal forts of Aundha, Patta and Trimbak and attacked Salher and Mulher. From October 1671 a Mughal army under Ikhlas Khan and Bahlol Khan besieged Salher. Shivaji sent his Peshwa, Moropant Pingle, from the Konkan and his Sarnaubat, Prataprao Gujar, from Khandesh. The two armies came together and beat the Mughal field army in open battle in February 1672. Ikhlas Khan and Bahlol Khan were captured with many officers; Suryarao Kakade fell; Mulher was taken too.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "It was the first great victory of the Swarajya army in the open field, not from a fort, a forest pass or a night raid."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the garrison holds alone at first and the two relief armies arrive on set turns; Ikhlas Khan is on the field from the start. The Mughal Bahlol Khan who was captured here is not a card (he is not the Bijapur general of the same name in chapter 17). The cards' numbers are the game's own. Army sizes in the sources vary widely and none are given."
+        }
+      ],
+      "otherSide": "For the Mughals it was a heavy defeat in the field: the siege army lost its commanders as prisoners, and the forts of Baglan were lost with it.",
+      "source": "Sources: the encyclopedia accounts of the battle and of Prataprao Gujar (W-SALHER, W-PRATAPRAO). Chronology C-1672-SALHER.",
+      "epilogue": "A year later a small party climbed into Panhala by night."
+    },
+    "ch16_panhala": {
+      "kicker": "PANHALA · 1673",
+      "happened": "Panhala had been handed to Bijapur after the siege of 1660. On the night of 6 March 1673 a small party under Kondaji Farzand, sent by Annaji Datto, climbed the walls in the dark and took the fort. The Bijapur commander was killed.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Panhala, the great fort near Kolhapur, was the Raje's again, and Bijapur sent its general Bahlol Khan to answer the loss."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game you beat the walls down within a set number of turns, under the night rules. The party is often said to have been about sixty men; the game says only a few dozen. The cards' numbers are the game's own."
+        }
+      ],
+      "otherSide": "For Bijapur it was the loss of a key fort in a single night, which it answered by sending Bahlol Khan with an army.",
+      "source": "Sources: the encyclopedia accounts of Panhala Fort and its later siege (W-PANHALA-FORT, W-PANHALA1701); a history blog account of the retaking (W-SAHASA-PANHALA). Chronology C-1673-PANHALA.",
+      "epilogue": "Within weeks Bahlol Khan was on the march, and Prataprao Gujar rode to meet him."
+    },
+    "ch17_umrani_nesari": {
+      "kicker": "UMRANI AND NESARI · 1673–1674",
+      "happened": "In spring 1673 the Bijapur general Bahlol Khan (Abdul Karim) marched to check the Marathas after the loss of Panhala. Prataprao Gujar surrounded him at Umrani, west of Bijapur, and cut him off from water. Bahlol Khan asked for terms, and about 15 April Prataprao let him go on his promise not to attack again. Shivaji was displeased. In February 1674 Bahlol Khan came back. On 24 February, in a narrow pass at Nesari, Prataprao charged his army with only six horsemen, and all seven were killed. An English interpreter's letter written at Raigad that April records it. Hambirrao Mohite became senapati.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "The Swarajya lost its Sarnaubat a few months before the coronation at Raigad."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Tradition says it was Shivaji's rebuke for letting Bahlol Khan go that drove Prataprao to the charge, and it names the six who rode with him."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game Umrani is a battle against the clock, and Nesari is a short memorial scene, not a battle you can win. Nothing of the deaths is shown. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For Bijapur, Umrani was a narrow escape for its army; at Nesari its general came back and the Maratha commander who had let him go was killed.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, p. 249 (W-SARKAR-NESARI, citing Narayan Shenvi's letter of 4 April 1674); the encyclopedia accounts of Umrani, Nesari and Prataprao Gujar (W-UMRANI, W-NESARI, W-PRATAPRAO); a history blog account (W-SAHASA-UMRANI). Chronology C-1673-UMRANI, C-1674-NESARI.",
+      "epilogue": "In February 1674 Bahlol Khan came back."
     }
   }
 }

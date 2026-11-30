@@ -357,7 +357,7 @@ export function newGame(opts: NewGameOptions): GameState {
     rules: opts.rules || 'classic',
     season: isYuddhRules(opts.rules) ? opts.season || 'sharad' : undefined,
     ...(isSwarajyaRules(opts.rules) && opts.frontSize ? { frontSize: opts.frontSize } : {}),
-    ...(isSwarajyaRules(opts.rules) && opts.reinforce ? { reinforce: { ...opts.reinforce, cards: opts.reinforce.cards.slice(), done: false } } : {}),
+    ...(isSwarajyaRules(opts.rules) && opts.reinforce ? { reinforce: (Array.isArray(opts.reinforce) ? opts.reinforce : [opts.reinforce]).map(w => ({ ...w, cards: w.cards.slice(), done: false })) } : {}),
     ...(isSwarajyaRules(opts.rules) && opts.night ? { night: true, ...(opts.nightRaider !== undefined ? { nightRaider: opts.nightRaider } : {}) } : {}),
     rng: () => 0
   } as GameState;
@@ -492,22 +492,27 @@ function startTurn(st: GameState, idx: PlayerIndex, first?: boolean): void {
 }
 
 /** DESIGN 3.12 (Swarajya rules only): scripted reinforcements join their side's Rajya line at the start
-    of the named turn, as far as there is room (a full line turns the rest away). They may act at once. */
+    of the named turn, as far as there is room (a full line turns the rest away). They may act at once.
+    A scenario may script several waves, for either side (Salher: two relief armies). */
 function arriveReinforcements(st: GameState, idx: PlayerIndex): void {
-  const r = st.reinforce;
-  if (!r || r.done || !isSwarajyaRules(st.rules) || r.side !== idx || st.turn < r.turn) return;
-  r.done = true;
-  const p = st.players[idx];
-  const came: string[] = [];
-  r.cards.forEach(cardId => {
-    if (p.support.length >= 4) return;
-    const u = makeUnit(st, cardId, idx);
-    u.canAct = true;
-    p.support.push(u);
-    came.push(u.name);
-    pushEvent(st, { t: 'deploy', owner: idx, uid: u.uid, cardId });
-  });
-  if (came.length) log(st, `Reinforcements arrive: ${came.join(', ')}.`, idx);
+  if (!st.reinforce || !isSwarajyaRules(st.rules)) return;
+  for (const r of st.reinforce) {
+    if (r.done || r.side !== idx || st.turn < r.turn) continue;
+    const p = st.players[idx];
+    const came: string[] = [];
+    const left: string[] = [];
+    r.cards.forEach(cardId => {
+      if (p.support.length >= 4) { left.push(cardId); return; }
+      const u = makeUnit(st, cardId, idx);
+      u.canAct = true;
+      p.support.push(u);
+      came.push(u.name);
+      pushEvent(st, { t: 'deploy', owner: idx, uid: u.uid, cardId });
+    });
+    if (came.length) log(st, `Reinforcements arrive: ${came.join(', ')}.`, idx);
+    if (r.wait && left.length) { r.cards = left; log(st, `More reinforcements wait for room on the line.`, idx); }
+    else r.done = true;
+  }
 }
 
 /* ---------- Yantra resolution ---------- */

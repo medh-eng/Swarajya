@@ -2044,7 +2044,7 @@ export function battleArt(sc: Scenario = FIRST_THRONE_SCENARIO): string[] {
   let placed: string[] = [];
   try {
     const st = sc.game(1);
-    placed = [...st.players.flatMap(p => p.support.map(u => u.cardId)), ...st.front.units.map(u => u.cardId), ...(st.reinforce?.cards ?? [])];
+    placed = [...st.players.flatMap(p => p.support.map(u => u.cardId)), ...st.front.units.map(u => u.cardId), ...(st.reinforce ?? []).flatMap(w => w.cards)];
   } catch { /* a scenario that cannot be built ahead of time simply preloads its decks */ }
   return [...new Set([...sc.playerDeck, ...sc.enemyDeck, ...sc.durgArt, sc.heroCard, sc.defeatCard, ...placed, ...(sc.duel ? sc.duel.sides.map(x => x.hero) : [])])];
 }

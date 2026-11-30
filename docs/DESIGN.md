@@ -141,7 +141,10 @@ Adilshahi **hasham** and war elephants, Siddi galleys, English ships.
 A scenario may name a side, a turn and a list of cards (`reinforce`). At the start of that side's turn on
 that turn, the units join its Rajya line as far as there is room (a full line turns the rest away), once
 only, and may act at once; the renderer shows them arriving like a deploy. Swarajya rules only. First use:
-Vani, where Daud Khan comes up with his guns on turn 4. Planned: Salher (relief from two sides).
+Vani, where Daud Khan comes up with his guns on turn 4. **Session 20:** `reinforce` takes one wave or a list
+of waves (for either side), and a wave marked `wait` keeps the units that found no room and brings them at
+the start of the side's next turn (the session 20 playtest showed Salher's relief turned away by a full line).
+Salher: Moropant and Suryarao Kakade on turn 3, Prataprao Gujar on turn 5, both `wait`.
 
 ## 4. Factions
 
@@ -290,3 +293,11 @@ finishes the earlier ones, and a video ad offered around each download.
   built. Deploy `rallyAll` (Suryaji), orders `surgeAll` (Rope Ladders) and `plunderFront` (the Chauth Letter); scripted
   reinforcements (DESIGN 3.12). Prataprao Gujar is not shown at Vani until a second good source names him there; Purandar
   leads to Kondhana until Agra (ch12) is built (D-30). Campaign packs proposed, awaiting Pon (D-31, §9b).
+- 1 Dec 2026: chapters 15 Salher (`destroy`; the garrison holds Salher, Ikhlas Khan on the field; two relief waves that
+  wait for room; 66.3%), 16 Panhala by Night (night `capture` from Bijapur, Kondaji on the wall; 11 turns; 50.0%) and
+  17 Umrani (`deadline` 13; Cut Off the Water = `damageFront`; 57.3%) built, with the **Nesari memorial** as an
+  afterword shown won or lost (`afterword: 'nesari'`; seven pennants over the empty pass; no battle, D-07; the six
+  names and the rebuke stay TRADITION in the History note) (D-32). The Mughal Bahlol Khan of Salher is not a card.
+  Card effects mapped onto existing mechanics so no new keyword was needed: Prataprao `buffLine` (was a planned
+  `buffCavalry`), Kondaji Ganim + Vega (the planned night-only Vega hook dropped), Cut Off the Water `damageFront`
+  (the planned attack debuff dropped), Two Armies Meet `draw` + `buffAtk`, the Siege Lines `vsGad`.
