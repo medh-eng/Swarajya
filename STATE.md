@@ -222,4 +222,4 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 2. Claude: Phase 3, chapter 12 Agra (escape puzzle mode) with the CONTESTED #10/#20 checks; slot it before Kondhana.
 3. Claude: the VERIFY research pass (Prataprao at Vani: read Sarkar pp. 205–206 and Takakhav ch. 21 in full; Suryaji
    and the Kalyan gate; Purandar 1648; CONTESTED #27-#29).
-4. Pon: paint art batches 14 (Salher) and 15 (Panhala by Night; Umrani and Nesari); sheets in `art/`, PR `art/prompts-14-15`.
+4. Pon: review the 14 paintings for Salher, Panhala by Night, Umrani and Nesari in PR #11. All three optional paintings are included.

@@ -141,12 +141,12 @@ band calm** (the empty plain) for the cards. No close figures, no flags with emb
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_moropant` | [ ] |
-| 2 | `cards/sw_suryarao_kakade` | [ ] |
-| 3 | `cards/sw_gad_salher` | [ ] |
-| 4 | `cards/mg_salher_morcha` | [ ] |
-| 5 | `cards/sw_do_fauja` (optional) | [ ] |
-| B14 | `battlefields/salher` | [ ] |
+| 1 | `cards/sw_moropant` | [x] |
+| 2 | `cards/sw_suryarao_kakade` | [x] |
+| 3 | `cards/sw_gad_salher` | [x] |
+| 4 | `cards/mg_salher_morcha` | [x] |
+| 5 | `cards/sw_do_fauja` (optional) | [x] |
+| B14 | `battlefields/salher` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_moropant`,
 `sw_suryarao_kakade`, `sw_gad_salher`, `mg_salher_morcha`, `sw_do_fauja`, `salher`.*

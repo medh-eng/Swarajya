@@ -121,9 +121,9 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 12 | Agra | [ ] | [ ] | [x] (batch 11 painted, PR #6 open) | n/a | planned |
 | 13 | Kondhana | [x] | [x] | [x] (batch 12, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 14 | Surat and Vani | [x] | [x] | [x] (batch 13, reviewed session 18) | [x] 60.7% | built (session 18) |
-| 15 | Salher | [ ] | [ ] | [ ] | [ ] | planned |
-| 16 | Panhala by Night (bonus) | [ ] | [ ] | [ ] | [ ] | planned |
-| 17 | Umrani and Nesari | [ ] | [ ] | [ ] | [ ] | planned |
+| 15 | Salher | [ ] | [ ] | [x] (painted, PR #11 in review) | [ ] | planned |
+| 16 | Panhala by Night (bonus) | [ ] | [ ] | [x] (painted, PR #11 in review) | [ ] | planned |
+| 17 | Umrani and Nesari | [ ] | [ ] | [x] (painted, PR #11 in review) | [ ] | planned |
 | 18 | Rajyabhishek (interlude) | [ ] | n/a | [ ] | n/a | planned |
 | 19 | Dakshin Digvijaya: Tiruvadi | [ ] | [ ] | [ ] | [ ] | planned |
 | 20 | Khanderi | [ ] | [ ] | [ ] | [ ] | planned |

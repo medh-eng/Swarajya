@@ -1123,3 +1123,7 @@ Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth
   (basis and refs set; stats unbalanced). Rarities and subtitles in the sheets match the draft entries.
 - Campaign count: 13 of 23 chapters built; 10 left (ch2 Purandar 1648 blocked on VERIFY, 12 Agra, 15–21 with 20b).
 - Checks: `npm test` 198 passed / 15 skipped (check-refs included). No engine code changed, so no playtest this session.
+
+## 1 Dec 2026 · Salher, Panhala and Umrani artwork for review
+
+Added ten card paintings and four battlefield paintings to PR #11, including Two Armies Meet, Cut Off the Water and the empty Nesari memorial. Exported the game WebPs and registered the ten card IDs. The two Gad paintings use the square fort format.

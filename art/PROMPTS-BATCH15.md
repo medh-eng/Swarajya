@@ -159,14 +159,14 @@ No figures, no weapons, no horses, no flags.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_kondaji` | [ ] |
-| 2 | `cards/sw_annaji` | [ ] |
-| 3 | `cards/as_gad_panhala` | [ ] |
-| 4 | `cards/as_bahlol_khan` | [ ] |
-| 5 | `cards/sw_pani_band` (optional) | [ ] |
-| B15 | `battlefields/panhala_night` | [ ] |
-| B16 | `battlefields/umrani` | [ ] |
-| B17 | `battlefields/nesari` (optional) | [ ] |
+| 1 | `cards/sw_kondaji` | [x] |
+| 2 | `cards/sw_annaji` | [x] |
+| 3 | `cards/as_gad_panhala` | [x] |
+| 4 | `cards/as_bahlol_khan` | [x] |
+| 5 | `cards/sw_pani_band` (optional) | [x] |
+| B15 | `battlefields/panhala_night` | [x] |
+| B16 | `battlefields/umrani` | [x] |
+| B17 | `battlefields/nesari` (optional) | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_kondaji`,
 `sw_annaji`, `as_gad_panhala`, `as_bahlol_khan`, `sw_pani_band`, `panhala_night`, `umrani`, `nesari`.*
