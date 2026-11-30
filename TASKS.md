@@ -118,17 +118,21 @@ Engine copied at YUDDH 6f1c852; ruleset `'swarajya'`; check-refs in `npm test`; 
 workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content kept as scaffolding (D-17).
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
-## Art batches 12 and 13 (prompt sheets written 30 Nov 2026, session 17)
-- [ ] Review the five cards and battlefield from `art/PROMPTS-BATCH12.md` (ch13 Kondhana): `sw_tanaji`, `sw_suryaji`, `mg_udaybhan`, `mg_gad_kondhana` (square),
-  optional `sw_dor_shidi` (new draft id), battlefield `kondhana`. No lizard (TRADITION, CONTESTED #11); no deaths shown.
-- [ ] Review the five cards and battlefield from `art/PROMPTS-BATCH13.md` (ch14 Surat and Vani): `sw_prataprao`, `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar`
-  (new draft id, generic), optional `sw_chauth` (new draft id), battlefield `vani`.
-- Batch 11 (Agra): Pon reports the images uploaded, but none were found on any branch or PR on 30 Nov; ask again.
+## Session 18 (30 Nov 2026): chapters 13 and 14 built
+- [x] Art batches 12 (Kondhana) and 13 (Surat and Vani) reviewed and merged into branch `ch13-14-kondhana-vani`.
+- [x] Chapter 13 Kondhana (60.7%) and chapter 14 Surat and Vani (60.7%) built; `rallyAll`, `surgeAll`, `plunderFront`,
+      scripted reinforcements (DESIGN 3.12). **Pon: please play both** (Campaign → after Purandar's treaty).
+- [ ] Pon: merge PR #6 (batch 11 Agra art; found 30 Nov, earlier reported missing) and this session's PR.
+- [ ] Pon: decide Q-09, campaign packs and rewarded video during downloads (DESIGN §9b, D-31). Claude builds it in Phase 5.
+- [ ] Claude: chapter 12 Agra, slotted between Purandar and Kondhana.
+- [ ] Claude: `reinforce` takes one wave; Salher (ch15) needs two (from two sides). Make it a list.
+- [ ] Kondhana's beginner rate is 1% (Easy foe is the remedy, as for Surat); recheck at the Gate.
+- [ ] `sw_prataprao` is painted but not in any deck: Salher (ch15) is his first chapter.
 
 ## For Claude: research (before the chapters that need it)
 - [ ] **Prataprao Gujar's command at Vani (1670)**: only weak sources so far (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI,
-      the mdwiki infobox). Check Sarkar pp. 205-207 in full and Takakhav ch. 21 before `sw_prataprao` refs C-1670-VANI
-      in the game or ch14 names him as hero.
+      the mdwiki infobox). Session 18: Sarkar p. 205 names only Shivaji (the army split, half towards Nashik, half at the
+      Kanchana-Manchana pass); p. 206 not yet read (the fetch needed approval). The chapter is built without him.
 - [ ] Suryaji and the Kalyan gate at Kondhana (popular accounts only): VERIFY in C-1670-SINHAGAD.
 - [ ] Ikhlas Khan's men charging before putting on their armour (one weak source).
 - [ ] Run `history/PURANDARE-CHECK.md` chapter by chapter as Pon's page photos arrive (first batch done: Vol. I pp. 154-169); add S-PURANDARE

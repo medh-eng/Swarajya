@@ -3,29 +3,29 @@
 *Read this first in every session. It is a snapshot, rewritten (not appended) at the end of each
 session. History of changes lives in `LOG.md`.*
 
-**Last updated:** 30 Nov 2026 (session 17) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done (chapters 3, 5–11 built; step 5 Mughal faction growing; `shipsAtk` open)** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
+**Last updated:** 30 Nov 2026 (session 18) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done** → **Phase 3 under way (chapters 13 and 14 built; 12 Agra, 15–18 to do)** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
 
 ## In one paragraph
 Swarajya is a KARDS-style card game of Chhatrapati Shivaji Maharaj's life and wars, built on the YUDDH engine
-(ruleset `'swarajya'`). **Session 17 (30 Nov 2026):** art batch 10 (Purandar) reviewed: all six fit the sheet
-(PR #5; the merge was refused to Claude, **Pon merges it**; branch `ch11-purandar` is built on top of it). **Chapter 11,
-Purandar, is built and playable**: a 10-turn `survive` siege (Grishma) with Purandar (Gad, rakshaHp) on the Swarajya
-line and Vajragad's guns (Topkhana) on the Mughal line; **Jai Singh's terms** as a Bhet in the chapter's own words (send
-an envoy / hold the walls / sortie, against wait / batteries / storm; same 3×3 table, D-29); Jai Singh's new deploy
-**`gadDamageAll`** (2 to every enemy Gad, capture applies). Whatever the result, **the treaty scene** follows
-(`src/game/scenes/treaty.ts`): 35 forts drawn, 23 go dark one by one, 12 stay lit; only the chronology's named forts are
-named; no money (CONTESTED #19). Balance **51.0%** (300 games), 50% over the nine Bhet outcomes (sortie vs batteries 18%,
-envoy vs storm 37%, walls vs storm 72%); ladder 7 / 52 / 90. History: C-1665-PURANDAR and C-1665-TREATY rewritten on
-Sarkar ch. V (W-SARKAR-PURANDAR, new): Vajragad 13–14 April, Murarbaji early in the siege, the burning of the villages,
-the envoy, the assault during the meeting, 12 forts with Rajgad kept; CONTESTED #19 gains Sarkar's reading (4 lakh hun =
-yearly revenue). **Art batches 12 (Kondhana) and 13 (Surat and Vani) prompt sheets written**, three new draft ids
-(`sw_dor_shidi`, `mg_toradar`, `sw_chauth`); C-1670-SINHAGAD now on Takakhav ch. 21 too, C-1670-VANI on Sarkar p. 207.
-Needs Pon: merge PR #5 then this branch's PR; play Purandar; push batch 11 (Agra) paintings (none in the repo yet);
-review the Batch 12 and 13 art PRs; phone playtest; Gate 1.
+(ruleset `'swarajya'`). **Session 18 (30 Nov 2026):** art batches 12 (Kondhana, PR #8) and 13 (Surat and Vani, PR #9)
+reviewed, all twelve images fit their sheets; both merged into branch `ch13-14-kondhana-vani`, whose PR replaces #8 and #9.
+**Chapter 13, Kondhana, built**: a night `capture` (Ratra, raider = Swarajya, Hemanta, 12 turns) with Tanaji already on
+the Yudhbhumi (he led the climb), Kondhana (Gad 10, rakshaHp) and Udaybhan Rathod (Raksha) on the Mughal line; Suryaji's
+deploy **`rallyAll`**, the Rope Ladders order **`surgeAll`** (this turn any unit may advance and strike). Balance **60.7%**,
+ladder 1 / 54 / 100. **Chapter 14, Surat and Vani, built**: a `raid` (12 plunder in 10 turns, Sharad) with Ikhlas Khan on
+the Yudhbhumi from the start and **scripted reinforcements** (new, DESIGN 3.12): Daud Khan and a Topkhana join the Mughal
+line on turn 4; the Chauth Letter (**`plunderFront`**: 3 plunder, 4 holding the Yudhbhumi, draw 1); start Kosha 5.
+Balance **60.7%**, ladder 12 / 58 / 97. Prataprao Gujar is **not** in the Vani chapter: his command there is still
+VERIFY (Sarkar names only Shivaji); hero is Shivaji. Purandar now leads (after the treaty) to Kondhana; Agra (ch12) is
+to be slotted in between when built (D-30). **Campaign packs** (download later Acts on demand, optional rewarded video
+during the download) written up as a proposal in DESIGN §9b (D-31), awaiting Pon; build in Phase 5.
+Needs Pon: merge the open PRs (#6 batch 11 art; this branch's PR, which carries #8 and #9); play Kondhana and Vani;
+decide D-31; phone playtest; Gate 1.
 
 Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal →
-Surat → Purandar (→ treaty). All battles in band at Standard (Torna 58.3, Jaoli 50.0, Pratapgad 58.7, Kolhapur 54.0,
-Pavan Khind 57.3, Chakan 56.7, Umberkhind 56.7, Lal Mahal 55.0, Surat 57.7, Purandar 51.0 in its 40–60 lost-chapter band).
+Surat → Purandar (→ treaty) → Kondhana → Surat and Vani. All battles in band at Standard (Torna 58.3, Jaoli 50.0,
+Pratapgad 58.7, Kolhapur 54.0, Pavan Khind 57.3, Chakan 56.7, Umberkhind 56.7, Lal Mahal 55.0, Surat 57.7, Purandar 51.0
+in its 40–60 lost-chapter band, Kondhana 60.7, Surat and Vani 60.7).
 
 ## Start here (next session)
 1. Read this file, `TASKS.md` ("Phase 2" and "Phase 3"), the last three `LOG.md` entries, then `CLAUDE.md`.
@@ -33,15 +33,15 @@ Pavan Khind 57.3, Chakan 56.7, Umberkhind 56.7, Lal Mahal 55.0, Surat 57.7, Pura
 3. Next Claude work: **Phase 3, chapter 12 Agra** (escape puzzle): new `escape` objective and puzzle mode (fixed hand,
    scripted guards, a solution test; DESIGN 3.6), cards from art batch 11 (`sw_hiroji`, `sw_madari_mehtar` TRADITION,
    `sw_mithai_petara`, `mg_agra_pahara`, `sw_shivaji_darbar`). Before it: the interlude text (C-1666-PANHALA-FAIL)
-   and a second source for the escape mechanism (CONTESTED #20) and the date (#10). Then ch13 Kondhana (`capture` at
-   night: Ratra + a Gad; `sw_suryaji`'s `rallyAll`, `sw_dor_shidi`), ch14 Surat and Vani (raid + a reinforcement on turn
-   4: "Scripted reinforcements" is a new mechanic). VERIFY before ch14: Prataprao's command at Vani.
+   and a second source for the escape mechanism (CONTESTED #20) and the date (#10). Slot it between Purandar and Kondhana
+   (`PURANDAR.nextId`, campaign order, `tests/scenarios.test.ts`). Then ch15 Salher (two-sided relief: reuse `reinforce`,
+   which now takes one wave; extend it to a list of waves).
 4. Before adding a scenario: `heroCard`, `defeatCard` and a campaign node's `face` must be ids in
    `src/data/cards.json` (not only the draft), or `cardFace()` throws when the screen opens. A card ported from the
    draft must be removed from `data/cards.draft.json` (check-refs fails on a duplicate id).
 5. The real playtest is mandatory. Seed the save through `localStorage['yuddh.meta.v2'] = {done: {...ids: true}}`,
    then `window.__yuddhCampaignReveal(id)` and `window.__yuddhCampaign()` for the node's screen position (LOG.md
-   sessions 16–17; script pattern in `/tmp/pt/purandar.cjs` style, playwright-core + system Chrome). A full chapter
+   sessions 16–18; script pattern in `/tmp/pt/ch.cjs` (LOG session 18) style, playwright-core + system Chrome). A full chapter
    takes 15–25 minutes under swiftshader; run it in the background.
 6. Loose ends: the tutorial coach shows Chanakya's portrait (YUDDH scaffolding); the rest of Phase 1 step 9
    (YUDDH scaffolding removal; read TASKS.md first); the briefing's place line overlaps the History/Foe buttons at
@@ -189,6 +189,7 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 | D-27 | **Ratra names its raider:** in a night chapter only the raider's deployed units get Dhuan (both sides if no raider is set). With both sides hidden, defenders on the Yudhbhumi could not be struck and the Lal Mahal was unwinnable (6%). The Lal Mahal gets 10 turns, not the draft's 7. | 29 Nov 2026 |
 | D-28 | **Raid wins at once:** reaching the plunder target ends the game in the raider's favour; there is no "then survive to turn T" phase (that would reward turtling). Losing = the turns run out. Every point of damage on the enemy Durg is plunder. Surat: plunder 14 in 10 turns (12 gave 68%). | 29 Nov 2026 |
 | D-29 | **Purandar's Bhet is Jai Singh's terms, in its own words:** send an envoy / hold the walls / sortie, against wait on the talks / keep the batteries firing / storm the walls, on the unchanged 3×3 table (storming during talks is what Sarkar reports on 11 June). The treaty screen follows the battle whether it is won or lost; it names only the forts the chronology names and shows no money (CONTESTED #19). | 30 Nov 2026 |
+| D-30 | **Kondhana and Vani (session 18):** Tanaji starts on the Yudhbhumi (with him in the deck, Udaybhan's Raksha wall made it 1–15%); Vani's Prataprao stays out until a second good source; Ikhlas Khan opens on the field and Daud Khan arrives on turn 4 by script; Purandar leads to Kondhana until Agra exists. | 30 Nov 2026 |
 | D-26 | **Umberkhind without the Bhet:** the draft's Rai Bagan Bhet is not built. Her advice to ask for terms comes at the end, so it is the win text and the History note. The column starts in a Khind of 2 and the player's Khind Ambush strikes each unit that advances. | 28 Nov 2026 |
 | D-17 | Phase 0 keeps YUDDH's content code (`src/campaign/*`, YUDDH cards and duel factions in `src/data/*.json`) as **scaffolding** so the battle screen, duel and tests keep compiling. It is not reachable from the game (the title is a placeholder). Phase 1 replaces it piece by piece with Swarajya content and deletes what is left. YUDDH's art is not copied (`src/assets/card-art.json` is empty, so cards draw their placeholder frame). | 24 Nov 2026 |
 
@@ -201,6 +202,7 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 | Q-05 | Who reviews the Marathi | — | Someone Pon trusts, before Gate 1 |
 | Q-07 | **Baji More's fate** (#27); **elder Sambhaji and Afzal** (#28); **Siddi Hilal on which side in 1659** (#29: now seen twice on Afzal's side, pp. 257 and 284) | Purandare vs earlier retellings | Follow Purandare; History notes say "Purandare tells it so" and print no year for #28 |
 | Q-06 | Swarajya passive | Sahyadri (first Mavla has Vega) · Gadkot (forts heal the Durg) | Sahyadri, test in Phase 1 |
+| Q-09 | **Campaign packs (D-31, DESIGN §9b):** small first install, later Acts downloaded on finishing the previous one | Packs by Act from GitHub Pages · Play Asset Delivery · one full download | Packs by Act from Pages; download free, optional rewarded video while it runs; build in Phase 5 |
 (Q-01 and Q-02 resolved: D-14, D-13; the old Q-07 and Q-08 became D-15 and D-16.)
 
 ## Known gaps (VERIFY before use)
@@ -215,7 +217,8 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 - "Bahlol Khan" at Salher (Mughal) vs the Bijapuri Bahlol Khan: assumed two people.
 
 ## Next three things
-1. Pon: merge PR #5 (batch 10 art) and the chapter 11 PR; play Purandar (Campaign map; try each Bhet choice); push the
-   batch 11 (Agra) paintings; review the Batch 12 (Kondhana) and Batch 13 (Surat and Vani) art PRs.
-2. Claude: Phase 3, chapter 12 Agra (escape puzzle mode) with the CONTESTED #10/#20 checks.
-3. Claude: the VERIFY research pass (Prataprao at Vani; Suryaji and the Kalyan gate; Purandar 1648; CONTESTED #27-#29).
+1. Pon: merge PR #6 (batch 11 Agra art) and this session's PR (carries batches 12 and 13); play Kondhana and Surat and
+   Vani from the campaign map; answer Q-09 (campaign packs and ads).
+2. Claude: Phase 3, chapter 12 Agra (escape puzzle mode) with the CONTESTED #10/#20 checks; slot it before Kondhana.
+3. Claude: the VERIFY research pass (Prataprao at Vani: read Sarkar pp. 205–206 and Takakhav ch. 21 in full; Suryaji
+   and the Kalyan gate; Purandar 1648; CONTESTED #27-#29); art batch 14 (Salher) prompt sheet.

@@ -407,7 +407,7 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Event:** Prince Muazzam sent Daud Khan to intercept the Maratha army returning with the Surat plunder. They met between Vani and Dindori (Nashik district). Ikhlas Khan charged ahead without waiting for Daud Khan and was wounded; Daud Khan came up, drove the Marathas back with his artillery and rescued him (Sarkar p. 207). The Marathas got away with the plunder, and Daud Khan's force fell back to Nashik for a month. The eyewitness account is the *Dilkasha* of Bhimsen.
 - **Basis:** HISTORY. VERIFY (not to print yet): Prataprao Gujar's command at Vani (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI and the mdwiki infobox name him; not yet seen in Sarkar or Takakhav); that Ikhlas Khan's men charged before putting on their armour (one weak source).
 - **Refs:** W-SARKAR-VANI, W-SARKAR-VANI-207, W-ESAM-PRATAP, W-VANI, W-VANI-BHARATPEDIA, W-SAHASA-SURAT2
-- **Game:** `ch14_vani` (raid-and-escape objective); cards `mg_daud_khan`, `mg_ikhlas_khan`, `sw_prataprao`, `mg_toradar` (generic), `sw_chauth` (art batch 13)
+- **Game:** `ch14_vani` (built session 18: raid, Daud Khan arrives on turn 4); cards `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar` (generic), `sw_chauth`; `sw_prataprao` (painted, art batch 13) is kept out of this chapter while his Vani command is VERIFY
 
 ### C-1672-SALHER · Salher, the open-field victory
 - **Date:** February 1672 (Mughal siege of Salher from October 1671)

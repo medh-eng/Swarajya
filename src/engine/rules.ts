@@ -357,6 +357,7 @@ export function newGame(opts: NewGameOptions): GameState {
     rules: opts.rules || 'classic',
     season: isYuddhRules(opts.rules) ? opts.season || 'sharad' : undefined,
     ...(isSwarajyaRules(opts.rules) && opts.frontSize ? { frontSize: opts.frontSize } : {}),
+    ...(isSwarajyaRules(opts.rules) && opts.reinforce ? { reinforce: { ...opts.reinforce, cards: opts.reinforce.cards.slice(), done: false } } : {}),
     ...(isSwarajyaRules(opts.rules) && opts.night ? { night: true, ...(opts.nightRaider !== undefined ? { nightRaider: opts.nightRaider } : {}) } : {}),
     rng: () => 0
   } as GameState;
@@ -450,6 +451,7 @@ function startTurn(st: GameState, idx: PlayerIndex, first?: boolean): void {
   });
   if (!first) draw(st, idx, 1 + (p.drawBonus || 0));
   log(st, `${EMPIRES[p.empire].name} — turn begins.`, idx);
+  arriveReinforcements(st, idx);
 
   // Gad upkeep (DESIGN 3.1): the standing benefit of every fort this side holds
   if (isSwarajyaRules(st.rules)) {
@@ -487,6 +489,25 @@ function startTurn(st: GameState, idx: PlayerIndex, first?: boolean): void {
     }
   }
   if (idx === 0) checkCapture(st);
+}
+
+/** DESIGN 3.12 (Swarajya rules only): scripted reinforcements join their side's Rajya line at the start
+    of the named turn, as far as there is room (a full line turns the rest away). They may act at once. */
+function arriveReinforcements(st: GameState, idx: PlayerIndex): void {
+  const r = st.reinforce;
+  if (!r || r.done || !isSwarajyaRules(st.rules) || r.side !== idx || st.turn < r.turn) return;
+  r.done = true;
+  const p = st.players[idx];
+  const came: string[] = [];
+  r.cards.forEach(cardId => {
+    if (p.support.length >= 4) return;
+    const u = makeUnit(st, cardId, idx);
+    u.canAct = true;
+    p.support.push(u);
+    came.push(u.name);
+    pushEvent(st, { t: 'deploy', owner: idx, uid: u.uid, cardId });
+  });
+  if (came.length) log(st, `Reinforcements arrive: ${came.join(', ')}.`, idx);
 }
 
 /* ---------- Yantra resolution ---------- */
@@ -689,6 +710,17 @@ function applyDeploy(st: GameState, pIdx: PlayerIndex, unit: Unit, line: Line): 
       gads.forEach(uid => damageUnit(st, foe, uid, 2, pIdx));
       break;
     }
+    case 'rallyAll': {
+      // Suryaji Malusare (Swarajya): the men who broke are brought back into the fight at once
+      allUnits(st, pIdx).forEach(x => {
+        if (!x.unit.routed) return;
+        delete x.unit.routed;
+        if (!x.unit.attacked) x.unit.canAct = true;
+        log(st, `${unit.name} rallies ${x.unit.name}.`, pIdx);
+        pushEvent(st, { t: 'rally', owner: pIdx, uid: x.unit.uid });
+      });
+      break;
+    }
     case 'elephantBuff':
       allUnits(st, pIdx).forEach(x => { if (isElephant(x.unit)) { x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; } });
       break;
@@ -746,6 +778,7 @@ function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: T
         if (!u.kw.includes('dhuan')) u.kw.push('dhuan');
         u.smokeBroken = false;
       });
+      if (c.surgeAll && isSwarajyaRules(st.rules)) allUnits(st, pIdx).forEach(x => { if (!isGadCard(x.unit.cardId)) x.unit.surge = st.turn; });
       if (c.damageAll) damageAll(st, other(pIdx), c.damageAll, pIdx);
       if (c.damageFront && st.front.owner === other(pIdx)) [...st.front.units].forEach(u => damageUnit(st, other(pIdx), u.uid, c.damageFront as number, pIdx));
       if (c.buffAtk) allUnits(st, pIdx).forEach(x => { x.unit.atk += c.buffAtk as number; });
@@ -753,7 +786,7 @@ function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: T
       if (c.heal) p.hq.hp = Math.min(p.hq.maxHp, p.hq.hp + c.heal);
       if (c.draw) draw(st, pIdx, c.draw);
       if (c.dharma) shiftDharma(st, pIdx, c.dharma, 'an honest account');
-      if (c.plunder && pIdx === 0) addPlunder(st, c.plunder);
+      if (c.plunder && pIdx === 0) addPlunder(st, c.plunder + (c.plunderFront && st.front.owner === 0 ? c.plunderFront : 0));
     }
   }
   p.counters.ordersPlayed += 1;

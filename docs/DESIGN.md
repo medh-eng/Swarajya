@@ -137,6 +137,12 @@ New unit subtypes for the Swarajya army: **Mavla** (hill infantry: ignores Varsh
 The enemy: Mughal **mansabdar** cavalry, **topkhana** (artillery: ranged, cannot move),
 Adilshahi **hasham** and war elephants, Siddi galleys, English ships.
 
+### 3.12 Scripted reinforcements — S (built, session 18)
+A scenario may name a side, a turn and a list of cards (`reinforce`). At the start of that side's turn on
+that turn, the units join its Rajya line as far as there is room (a full line turns the rest away), once
+only, and may act at once; the renderer shows them arriving like a deploy. Swarajya rules only. First use:
+Vani, where Daud Khan comes up with his guns on turn 4. Planned: Salher (relief from two sides).
+
 ## 4. Factions
 
 | Faction id | Name | Frame (art) | Identity | Passive (draft) |
@@ -232,6 +238,30 @@ Same method as YUDDH: AI "normal" vs "normal", 200 seeded games per chapter.
 - Pratapgad (27 Nov 2026): 58.7% before the Bhet, 49% averaged over the nine Bhet outcomes (Strike v Guard 26%).
 - Puzzles (Agra): solvable by the scripted solution in a test; not simulated.
 
+## 9b. Distribution: campaign packs (PROPOSAL, D-31, awaiting Pon)
+Pon asked (30 Nov 2026) for a small first download, with later campaigns downloaded as the player
+finishes the earlier ones, and a video ad offered around each download.
+- **Packs by Act.** The first install carries the engine, the title, the tutorial and Act I (Torna to
+  Pratapgad) with its art. Finishing the last chapter of an Act offers the next Act's pack. Each pack is
+  only paintings and battlefields (and later music); all chapter rules and text stay in the app, so a
+  pack never changes balance and an old pack never breaks a newer app.
+- **Where packs live.** The game already loads every painting by URL from `public/assets/`. The app keeps
+  Act I inside the APK and fetches the other Acts' files from the same GitHub Pages site (free, already
+  live), storing them on the phone (Cache Storage / Capacitor Filesystem) with a version number per pack.
+  Google Play Asset Delivery is the alternative; it needs a native plugin and is more work for the same result.
+- **Never stuck.** A battle whose pack is missing still plays with the drawn placeholders (the engine
+  already falls back), and a failed download can be retried; an ad that fails to load never blocks a
+  download.
+- **Ads.** The download itself is free. While it runs (it takes a few seconds), offer an optional
+  rewarded video for a small cosmetic reward (regalia, renown). Forcing a video before story content is
+  allowed by Play only as an opt-in reward and tends to cost reviews; ads stay between chapters as in
+  Pon's model (Medhaneeka Games: free, cosmetic purchases, ads between levels). If the game is listed for
+  children, only Families-certified ad networks may be used.
+- **Size today:** card paintings 12 MB, battlefields 6 MB, code 0.7 MB for 14 chapters; the full game
+  might reach 35–40 MB of art, plus music. The cheapest win comes first: re-export cards at a lower WebP
+  quality (each is about 180 KB at 720×1008).
+- **When:** Phase 5 (release), after Gate 4, so it is built once against the final art.
+
 ## 10. Decisions log
 
 - 23 Nov 2026: project started; built on the YUDDH engine (commit 6f1c852); new ruleset
@@ -255,3 +285,8 @@ Same method as YUDDH: AI "normal" vs "normal", 200 seeded games per chapter.
 - 30 Nov 2026: chapter 11 Purandar built (51.0%; 50% over the nine Bhet outcomes). Jai Singh's Bhet in the chapter's own
   words (envoy / walls / sortie against wait / batteries / storm) on the same 3×3 table; deploy `gadDamageAll`; the treaty
   scene follows the battle won or lost (`afterword`), 23 forts dimmed, only the chronology's named forts named (D-29).
+- 30 Nov 2026: chapters 13 Kondhana (night `capture`, Tanaji on the rampart at the start, Udaybhan guarding the fort;
+  60.7%) and 14 Surat and Vani (`raid` with Ikhlas Khan on the field and Daud Khan's scripted arrival on turn 4; 60.7%)
+  built. Deploy `rallyAll` (Suryaji), orders `surgeAll` (Rope Ladders) and `plunderFront` (the Chauth Letter); scripted
+  reinforcements (DESIGN 3.12). Prataprao Gujar is not shown at Vani until a second good source names him there; Purandar
+  leads to Kondhana until Agra (ch12) is built (D-30). Campaign packs proposed, awaiting Pon (D-31, §9b).
