@@ -115,7 +115,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 8 | Umberkhind | [x] | [x] | [x] | [x] 56.7% | built (session 14) |
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
 | 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
-| 11 | Purandar | [ ] | [ ] | [ ] | [ ] | planned |
+| 11 | Purandar | [ ] | [ ] | [x] six paintings ready for review | [ ] | planned |
 | 12 | Agra | [ ] | [ ] | [ ] | n/a | planned |
 | 13 | Kondhana | [ ] | [ ] | [ ] | [ ] | planned |
 | 14 | Surat and Vani | [ ] | [ ] | [ ] | [ ] | planned |

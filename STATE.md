@@ -5,6 +5,8 @@ session. History of changes lives in `LOG.md`.*
 
 **Last updated:** 29 Nov 2026 (session 16) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 under way (steps 1–3 done, step 5 Mughal faction started; chapters 3, 5, 6, 7, 8, 9 and 10 built)** · **Next gate:** Gate 1 (vertical slice)
 
+**Art for review, 29 Nov 2026.** Batch 10 adds five Purandar card paintings and the chapter battlefield. The Purandar scenario is still planned.
+
 ## In one paragraph
 Swarajya is a KARDS-style card game of Chhatrapati Shivaji Maharaj's life and wars, built on the YUDDH engine
 (ruleset `'swarajya'`). **Session 16 (29 Nov 2026):** art batch 9 reviewed and merged (PR #4: Inayat Khan, the
@@ -18,7 +20,7 @@ the Mughal line, never acts or guards the Durg, and strikes back at any attacker
 now rests on Sarkar too (W-SARKAR-SURAT: the attempt on Shivaji's life, the departure on news of the relief);
 CONTESTED #34 (dates; was he hurt). **Art batches 10 (Purandar) and 11 (Agra) prompt sheets written**, with five
 new draft ids (`sw_gad_purandar`, `mg_siege_gunner`, `sw_mithai_petara`, `mg_agra_pahara`, `sw_shivaji_darbar`).
-Needs Pon: play the Lal Mahal and Surat, paint batches 10 and 11, phone playtest, Gate 1.
+Needs Pon: play the Lal Mahal and Surat, review Batch 10 and paint Batch 11, phone playtest, Gate 1.
 
 Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal →
 Surat. All battles are in the 45–70% band at Standard (Torna 58.3, Jaoli 50.0, Pratapgad 58.7, Kolhapur 54.0,
@@ -209,6 +211,6 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 - "Bahlol Khan" at Salher (Mughal) vs the Bijapuri Bahlol Khan: assumed two people.
 
 ## Next three things
-1. Pon: play the Lal Mahal and Surat (Campaign map; Foe: Easy if needed). Paint art batches 10 (Purandar) and 11 (Agra).
+1. Pon: play the Lal Mahal and Surat (Campaign map; Foe: Easy if needed). Review Batch 10 (Purandar) and paint Batch 11 (Agra).
 2. Claude: chapter 11 Purandar (survive + Bhet terms + the treaty scene), with a second source for C-1665-PURANDAR.
 3. Claude: the VERIFY research pass (Purandar 1648; CONTESTED #27-#29); then Phase 3 (Agra escape puzzle).

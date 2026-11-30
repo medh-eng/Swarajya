@@ -1020,3 +1020,7 @@ Added five Batch 9 card paintings and the Surat waterfront battlefield, includin
   HEMANTA and RAID lines → "To Surat" → first-move bot won on turn 6 (plunder 15, Durg 20 → 8), VICTORY with the win
   text, zero console errors. Second short run after moving the tag: "PLUNDER 0 / 14 · TURN 2 / 10" shows above the
   season chip, zero errors. The whole run takes about 20 minutes under swiftshader.
+
+## 29 Nov 2026 · Purandar art review
+
+Prepared five Batch 10 cards and the Purandar battlefield, including the optional Siege Gunner. The five card filenames match their draft IDs and appear in the asset manifest. All twelve PNG and WebP files decode at their specified sizes. The production build and type check passed. The test suite reported 182 passed and 11 skipped.

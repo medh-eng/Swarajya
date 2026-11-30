@@ -151,12 +151,12 @@ calm** (the grassy saddle) for the cards. No figures in the foreground, no flags
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/mg_jai_singh` | [ ] |
-| 2 | `cards/mg_diler_khan` | [ ] |
-| 3 | `cards/sw_murarbaji` | [ ] |
-| 4 | `cards/sw_gad_purandar` (square) | [ ] |
-| 5 | `cards/mg_siege_gunner` (optional) | [ ] |
-| B10 | `battlefields/purandar` | [ ] |
+| 1 | `cards/mg_jai_singh` | [x] |
+| 2 | `cards/mg_diler_khan` | [x] |
+| 3 | `cards/sw_murarbaji` | [x] |
+| 4 | `cards/sw_gad_purandar` (square) | [x] |
+| 5 | `cards/mg_siege_gunner` (optional) | [x] |
+| B10 | `battlefields/purandar` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `mg_jai_singh`,
 `mg_diler_khan`, `sw_murarbaji`, `sw_gad_purandar`, `mg_siege_gunner`, `purandar`.*

@@ -3,6 +3,7 @@
 *What is next, in order. Updated at the end of every session. Done items move to PROGRESS.md.*
 
 ## For Pon (now)
+- [ ] Review the five Batch 10 Purandar cards and the battlefield against `art/PROMPTS-BATCH10.md`.
 - [x] GitHub Pages switched on (Pon, 24 Nov 2026): open https://medh-eng.github.io/Swarajya/ on your phone, sideways, to look.
 - [x] Purandare pages for the vertical slice (Torna to the Pratapgad meeting) sent and recorded. **No more pages needed** (D-22).
 - [ ] Read `history/CONTESTED.md` and `docs/DESIGN.md` §5 (chapter list) and §3 (new mechanics).
