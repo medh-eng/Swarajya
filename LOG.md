@@ -1110,3 +1110,16 @@ Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth
   on turn 10 (Durg destroyed) → VICTORY with the win text and "Surat and Vani" offered; zero console errors. Vani →
   "Hold the road" → won on turn 4 (plunder 12/12) before the reinforcement; second run with a passive player: on the enemy's
   turn 4 Daud Khan and the Topkhana arrive (painted, after the preload fix), zero errors.
+
+## 1 Dec 2026 · session 19 · Claude · PR #6 conflicts resolved; art batches 14 and 15 prompt sheets
+- **PR #6 (batch 11 Agra art):** merged main into `art/batch-11-agra-review`. LOG.md and `src/assets/card-art.json` keep both
+  sides (71 painted ids); STATE, TASKS and PROGRESS take main's. The Agra paintings were checked against batch 11 and are fine.
+- **`art/PROMPTS-BATCH14.md`** (ch15 Salher): `sw_moropant`, `sw_suryarao_kakade`, `sw_gad_salher`, `mg_salher_morcha`,
+  optional `sw_do_fauja`; battlefield `salher`. Facts only from C-1672-SALHER, C-X-ASHTAPRADHAN.
+- **`art/PROMPTS-BATCH15.md`** (ch16 Panhala by Night, ch17 Umrani and Nesari): `sw_kondaji`, `sw_annaji`, `as_gad_panhala`,
+  `as_bahlol_khan` (Bijapur's, not the Mughal Bahlol Khan of Salher), optional `sw_pani_band`; battlefields `panhala_night`,
+  `umrani`, optional `nesari` (a memorial scene with no figures). Facts only from C-1673-PANHALA, C-1673-UMRANI, C-1674-NESARI.
+- `data/cards.draft.json`: new draft ids `sw_gad_salher`, `mg_salher_morcha`, `sw_do_fauja`, `sw_annaji`, `sw_pani_band`
+  (basis and refs set; stats unbalanced). Rarities and subtitles in the sheets match the draft entries.
+- Campaign count: 13 of 23 chapters built; 10 left (ch2 Purandar 1648 blocked on VERIFY, 12 Agra, 15–21 with 20b).
+- Checks: `npm test` 198 passed / 15 skipped (check-refs included). No engine code changed, so no playtest this session.

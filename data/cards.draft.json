@@ -649,6 +649,101 @@
       ],
       "phase": 3,
       "_engine": "NEW: ch12 opening; optional painting in art batch 11."
+    },
+    {
+      "id": "sw_gad_salher",
+      "name": "Salher",
+      "sub": "Under Siege",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 0,
+      "hp": 12,
+      "gad": "durgWard",
+      "text": "Gad: while it stands, its owner's Durg takes 1 less damage from each attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ],
+      "phase": 3,
+      "_art": "PROMPTS-BATCH14 #3"
+    },
+    {
+      "id": "mg_salher_morcha",
+      "name": "The Siege Lines",
+      "sub": "Morcha",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 2,
+      "hp": 3,
+      "range": "ranged",
+      "text": "Siege battery: deals 1 extra damage to Gads.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": [
+        "C-1672-SALHER"
+      ],
+      "phase": 3,
+      "_art": "PROMPTS-BATCH14 #4",
+      "_engine": "bonus vs gad: check existing effects"
+    },
+    {
+      "id": "sw_do_fauja",
+      "name": "Two Armies Meet",
+      "sub": "From the Konkan and from Khandesh",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 3,
+      "draw": 1,
+      "text": "Draw a card. Your units on the front gain +1 attack this turn.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ],
+      "phase": 3,
+      "_art": "PROMPTS-BATCH14 #5 (optional)"
+    },
+    {
+      "id": "sw_annaji",
+      "name": "Annaji Datto",
+      "sub": "The Planner",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 1,
+      "hp": 3,
+      "range": "melee",
+      "deploy": "drawKosha",
+      "text": "Deploy: draw a card and gain 1 Kosha.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-PANHALA",
+        "C-X-ASHTAPRADHAN"
+      ],
+      "phase": 3,
+      "_art": "PROMPTS-BATCH15 #2"
+    },
+    {
+      "id": "sw_pani_band",
+      "name": "Cut Off the Water",
+      "sub": "Umrani",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "text": "Enemy units on the front lose 1 attack until your next turn.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-UMRANI"
+      ],
+      "phase": 3,
+      "_art": "PROMPTS-BATCH15 #5 (optional)",
+      "_engine": "NEW: front-wide attack debuff"
     }
   ]
 }

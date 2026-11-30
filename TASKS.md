@@ -119,6 +119,9 @@ workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content 
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
 ## Session 18 (30 Nov 2026): chapters 13 and 14 built
+- [ ] **Pon: paint `art/PROMPTS-BATCH14.md`** (ch15 Salher: 4 cards + optional `sw_do_fauja`, battlefield `salher`).
+- [ ] **Pon: paint `art/PROMPTS-BATCH15.md`** (ch16 Panhala by Night, ch17 Umrani and Nesari: 4 cards + optional
+      `sw_pani_band`, battlefields `panhala_night`, `umrani`, optional `nesari`).
 - [x] Art batches 12 (Kondhana) and 13 (Surat and Vani) reviewed and merged into branch `ch13-14-kondhana-vani`.
 - [x] Chapter 13 Kondhana (60.7%) and chapter 14 Surat and Vani (60.7%) built; `rallyAll`, `surgeAll`, `plunderFront`,
       scripted reinforcements (DESIGN 3.12). **Pon: please play both** (Campaign → after Purandar's treaty).
