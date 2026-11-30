@@ -140,12 +140,12 @@ calm** (the empty grassy valley) for the cards. No close figures, no flags with 
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_prataprao` | [ ] |
-| 2 | `cards/mg_daud_khan` | [ ] |
-| 3 | `cards/mg_ikhlas_khan` | [ ] |
-| 4 | `cards/mg_toradar` | [ ] |
-| 5 | `cards/sw_chauth` (optional) | [ ] |
-| B13 | `battlefields/vani` | [ ] |
+| 1 | `cards/sw_prataprao` | [x] |
+| 2 | `cards/mg_daud_khan` | [x] |
+| 3 | `cards/mg_ikhlas_khan` | [x] |
+| 4 | `cards/mg_toradar` | [x] |
+| 5 | `cards/sw_chauth` (optional) | [x] |
+| B13 | `battlefields/vani` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_prataprao`,
 `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar`, `sw_chauth`, `vani`.*

@@ -1067,3 +1067,7 @@ Prepared five Batch 10 cards and the Purandar battlefield, including the optiona
   Second run (Sortie chosen): the reveal line reads in the chapter's words; the bot held to turn 11 → VICTORY with
   "The treaty" → epilogue → treaty scene (FORTS HELD falls 35 → 12, the nine named forts dim, Rajgad stays lit) →
   Continue → campaign map. Zero console errors in both runs. A full run takes about 15 minutes under swiftshader.
+
+## 30 Nov 2026 · Batch 13 Surat and Vani art
+
+Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth Letter and the Vani–Dindori battlefield for review. Registered the five card paintings and exported all six game images from the PNG masters.
