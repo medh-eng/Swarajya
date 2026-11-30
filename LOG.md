@@ -1071,3 +1071,7 @@ Prepared five Batch 10 cards and the Purandar battlefield, including the optiona
 ## 30 Nov 2026 · Batch 12 Kondhana art
 
 Prepared the Tanaji, Suryaji, Udaybhan, Kondhana fort and Rope Ladders cards and the night battlefield for review. Ran the asset converter to produce the WebPs and register all five card IDs.
+
+## 30 Nov 2026 · Batch 13 Surat and Vani art
+
+Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth Letter and the Vani–Dindori battlefield for review. Registered the five card paintings and exported all six game images from the PNG masters.

@@ -21,7 +21,7 @@ the envoy, the assault during the meeting, 12 forts with Rajgad kept; CONTESTED 
 yearly revenue). **Art batches 12 (Kondhana) and 13 (Surat and Vani) prompt sheets written**, three new draft ids
 (`sw_dor_shidi`, `mg_toradar`, `sw_chauth`); C-1670-SINHAGAD now on Takakhav ch. 21 too, C-1670-VANI on Sarkar p. 207.
 Needs Pon: merge PR #5 then this branch's PR; play Purandar; push batch 11 (Agra) paintings (none in the repo yet);
-review the five Kondhana cards and battlefield on the Batch 12 art branch; paint batch 13; phone playtest; Gate 1.
+review the Batch 12 and 13 art PRs; phone playtest; Gate 1.
 
 Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal →
 Surat → Purandar (→ treaty). All battles in band at Standard (Torna 58.3, Jaoli 50.0, Pratapgad 58.7, Kolhapur 54.0,
@@ -216,6 +216,6 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 
 ## Next three things
 1. Pon: merge PR #5 (batch 10 art) and the chapter 11 PR; play Purandar (Campaign map; try each Bhet choice); push the
-   batch 11 (Agra) paintings; review batch 12 (Kondhana) and paint batch 13 (Surat and Vani).
+   batch 11 (Agra) paintings; review the Batch 12 (Kondhana) and Batch 13 (Surat and Vani) art PRs.
 2. Claude: Phase 3, chapter 12 Agra (escape puzzle mode) with the CONTESTED #10/#20 checks.
 3. Claude: the VERIFY research pass (Prataprao at Vani; Suryaji and the Kalyan gate; Purandar 1648; CONTESTED #27-#29).
