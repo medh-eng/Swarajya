@@ -34,3 +34,9 @@ checker runs in `npm test`, and a placeholder title is published. See `STATE.md`
 
 ## Credits
 Design and direction: Pon. Engine: YUDDH (Sarwam, Pon, Claude). Research, code and writing: Claude.
+
+## Publisher and support
+
+- **Publisher:** Medhaneeka Healthcare Private Limited, Nagpur, India — brand **Medhaneeka Games**
+- **Support email:** support@medhaneekahealthcare.in — use this one address everywhere: the Google Play listing (developer contact), the privacy policy, any in-game "Contact us" or credits screen, and replies to players.
+- **Website:** https://games.medhaneekahealthcare.in/ — the game's page and its privacy policy live there (privacy policy address: `https://games.medhaneekahealthcare.in/privacy-<game>.html`). Nothing about the game goes on the website before it is published on Google Play.
