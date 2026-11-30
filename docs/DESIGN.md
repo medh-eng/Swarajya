@@ -90,7 +90,9 @@ guarding side starts with an extra unit on the Yudhbhumi; Strike vs Trust, the t
 starts with its commander damaged. The AI's stance odds are data (`bhet` in `rules.json`).
 Used at **Pratapgad** (the History note then tells you what the sources say happened), and later
 for **Purandar** (Jai Singh's terms: fight on or concede) and **Umberkhind** (Rai Bagan's offer of
-surrender: accept and gain loot, or fight on). The Bhet never claims to show what really happened
+surrender: accept and gain loot, or fight on). A chapter may tell the three stances in its own words
+(`BhetConfig.stances`, `words`, `sideText`; session 17): at Purandar the player sends an envoy, holds the walls or
+sorties, and Jai Singh waits on the talks, keeps the batteries firing or storms the walls (D-29). The Bhet never claims to show what really happened
 in the tent; it is a game about the fear of treachery that both men had.
 
 ### 3.6 New objectives — M
@@ -250,3 +252,6 @@ Same method as YUDDH: AI "normal" vs "normal", 200 seeded games per chapter.
   `hqDamage` (Ratri Halla); deploy `disarmDraw` (Bahirji Naik: the enemy's Yantras are spent without effect,
   then draw). Chapter 9, the Lal Mahal: a 10-turn deadline (the draft's 7 was 6% at Standard).
 - 29 Nov 2026: `raid` objective built (DESIGN 3.6) with neutral structures and Lut's `plunder` (D-28); chapter 10 Surat built (57.7%).
+- 30 Nov 2026: chapter 11 Purandar built (51.0%; 50% over the nine Bhet outcomes). Jai Singh's Bhet in the chapter's own
+  words (envoy / walls / sortie against wait / batteries / storm) on the same 3×3 table; deploy `gadDamageAll`; the treaty
+  scene follows the battle won or lost (`afterword`), 23 forts dimmed, only the chronology's named forts named (D-29).

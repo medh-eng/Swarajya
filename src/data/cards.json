@@ -4083,6 +4083,104 @@
       "rarity": "common",
       "basis": "GENERIC",
       "refs": []
+    },
+    {
+      "id": "sw_murarbaji",
+      "name": "Murarbaji Deshpande",
+      "sub": "Defender of Purandar",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 4,
+      "hp": 4,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. Strikes out from the walls.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR"
+      ]
+    },
+    {
+      "id": "sw_gad_purandar",
+      "name": "Purandar",
+      "sub": "The Twin-Hill Fort",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 3,
+      "hp": 12,
+      "gad": "rakshaHp",
+      "text": "Gad — while it stands, your Raksha units have +1 health.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR",
+        "C-1665-TREATY"
+      ]
+    },
+    {
+      "id": "mg_jai_singh",
+      "name": "Mirza Raja Jai Singh",
+      "sub": "Of Amber",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 7,
+      "op": 2,
+      "atk": 5,
+      "hp": 7,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "deploy": "gadDamageAll",
+      "text": "Raksha. Deploy — deal 2 damage to every enemy Gad.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR",
+        "C-1665-TREATY"
+      ]
+    },
+    {
+      "id": "mg_diler_khan",
+      "name": "Diler Khan",
+      "sub": "General",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR"
+      ]
+    },
+    {
+      "id": "mg_siege_gunner",
+      "name": "Siege Gunner",
+      "sub": "Jai Singh's Battery",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 2,
+      "range": "ranged",
+      "text": "Ranged.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": []
     }
   ],
   "pendingArt": []

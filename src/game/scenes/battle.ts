@@ -1888,6 +1888,8 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
       ? makeButton(sc.nextLabel ?? 'Next battle', () => showEpilogue(next), { primary: true, w: wMain, ui: kk })
       : makeButton('Fight again', () => { overlay = null; destroyTree(c); busy = false; start(); }, { primary: true, w: wMain, ui: kk });
     const btns: Container[] = [again];
+    // DESIGN 3.7: an afterword (Purandar's treaty) follows whatever the result, so a defeat offers it too
+    if (!won && next && sc.afterword) btns.push(makeButton(sc.nextLabel ?? 'Continue', () => showEpilogue(next), { w: wSide, ui: kk }));
     if (nav?.map) btns.push(makeButton('Campaign map', nav.map, { w: wSide, ui: kk }));
     btns.push(makeButton('Title screen', nav ? nav.title : exit, { w: wSide, ui: kk }));
     const widths = btns.map((_, i) => (i === 0 ? wMain : wSide) * kk), gap = 24 * kk;

@@ -2,7 +2,7 @@
    Durgs, its music, and how to set up the game. The First Throne and the
    tutorial are both scenarios; later campaign missions will be too. */
 import type { GameState } from '../engine/types';
-import type { BhetOdds, BhetOutcome } from '../engine/bhet';
+import type { BhetOdds, BhetOutcome, BhetStance, BhetWords } from '../engine/bhet';
 import { pick } from '../i18n';
 
 export interface DuelSide { name: string; hero: string; durg: string }
@@ -18,8 +18,16 @@ export interface BhetConfig {
   aiOdds?: BhetOdds;
   /** the unit a side gains in support when its Guard reads the other side's Strike */
   extraUnit: { player: string; enemy: string };
-  /** Marathi for `intro` (Phase 1 step 8; unreviewed — see src/i18n.ts) */
-  mr?: { intro?: string };
+  /** the scene's heading; default "THE MEETING" */
+  title?: string;
+  /** the three choices in this chapter's own words (default: Trust / Guard / Strike, the hidden blade) */
+  stances?: Record<BhetStance, { label: string; body: string }>;
+  /** the reveal sentence in this chapter's own words (src/engine/bhet.ts BhetWords) */
+  words?: BhetWords;
+  /** what a wound or an extra unit means here, for each side (default: "commander already wounded") */
+  sideText?: { wounded: string; extra: string };
+  /** Marathi for the fields above (Phase 1 step 8; unreviewed — see src/i18n.ts) */
+  mr?: { intro?: string; title?: string; stances?: Record<BhetStance, { label: string; body: string }>; sideText?: { wounded: string; extra: string } };
 }
 
 export interface Scenario {
@@ -47,6 +55,9 @@ export interface Scenario {
   game: (seed: number, bhet?: BhetOutcome) => GameState;
   /** DESIGN 3.5: play a Bhet scene before the battle. Absent on most chapters. */
   bhet?: BhetConfig;
+  /** a short scene after the battle, whatever its result (DESIGN 3.7: the treaty of Purandar).
+      The battle's end screen then offers it as the way on, won or lost. */
+  afterword?: 'treaty';
   /** the battle that follows in the campaign, and the label of the victory button that leads to it */
   nextId?: string;
   nextLabel?: string;
@@ -89,6 +100,12 @@ export function localizeScenario(sc: Scenario): Scenario {
     nextLabel: pick(sc.nextLabel, m.nextLabel),
     winText: pick(sc.winText, m.winText),
     loseText: pick(sc.loseText, m.loseText),
-    bhet: sc.bhet && { ...sc.bhet, intro: pick(sc.bhet.intro, sc.bhet.mr?.intro) }
+    bhet: sc.bhet && {
+      ...sc.bhet,
+      intro: pick(sc.bhet.intro, sc.bhet.mr?.intro),
+      title: pick(sc.bhet.title, sc.bhet.mr?.title),
+      stances: pick(sc.bhet.stances, sc.bhet.mr?.stances),
+      sideText: pick(sc.bhet.sideText, sc.bhet.mr?.sideText)
+    }
   };
 }

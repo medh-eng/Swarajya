@@ -174,6 +174,8 @@ function unitPlayScore(st: GameState, pIdx: PlayerIndex, entry: PlayOption): num
   if (c.deploy) s += 1.2;
   // Bahirji Naik: worth far more when the enemy has traps waiting
   if (c.deploy === 'disarmDraw') s += 1.5 * st.players[other(pIdx)].yantras.length;
+  // Jai Singh: his deploy batters every enemy Gad, more so when one is close to falling
+  if (c.deploy === 'gadDamageAll') st.players[other(pIdx)].support.forEach(u => { if (CARDS[u.cardId]?.type === 'gad') s += u.hp <= 2 ? 3 : 1.2; });
   if (st.players[other(pIdx)].support.length >= 3 && (c.hp ?? 0) <= 2) s -= 0.8;
   if (p.hand.length >= 8) s += 1;
   return s;

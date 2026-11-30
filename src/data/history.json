@@ -608,6 +608,31 @@
       "otherSide": "For the Mughal court it was a deep humiliation: the empire's greatest port had been sacked while its governor sat in the castle. The English factors, who had held their warehouse, were praised and rewarded for it.",
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. IV §7-9 (W-SARKAR-SURAT, from the English factory records); N. S. Takakhav, The Life of Shivaji Maharaj, ch. 17 (W-TAKAKHAV-SURAT); the encyclopedia account of the sack, after Mehendale and Sardesai (W-SURAT).",
       "epilogue": "Within the year Aurangzeb sent Mirza Raja Jai Singh of Amber, with Diler Khan, at the head of a great army to the Deccan."
+    },
+    "ch11_purandar": {
+      "kicker": "PURANDAR · 1665",
+      "happened": "In 1665 Aurangzeb sent Mirza Raja Jai Singh of Amber, with Diler Khan, against Shivaji. Jai Singh did not chase the Maratha horsemen; he went for the forts. On 13 and 14 April Diler Khan took Vajragad, the hill beside Purandar, and turned on Purandar itself. Its defender, Murarbaji Deshpande, was killed early in the siege, leading a sortie against Diler Khan's men. Meanwhile Mughal columns burned the villages round Rajgad, Kondhana, Rohida, Lohagad and Tikona. In May an envoy went to Jai Singh's camp, and on 11 June, while an assault on Purandar's works was under way, Shivaji came to Jai Singh's tent and made terms.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "By the Treaty of Purandar Shivaji gave up 23 forts with their lands and kept 12, Rajgad among them. His son Sambhaji received an imperial command; Shivaji promised to serve when called on and to go to the emperor's court. The garrison marched out of Purandar the next day."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The money in the treaty is told differently: one standard history reads the figures as the yearly revenue of the forts' lands and a conditional offer tied to Bijapur's territory; another reference calls part of it a compensation. The game shows no figure. The sources also count the Raje's forts before the treaty as 35 or 36."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Diler Khan, admiring Murarbaji's courage, is said to have offered him his life and a high post, and to have shot him with an arrow when he refused."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "Jai Singh's terms as a choice before the battle, the ten turns of the siege and the cards' numbers are the game's own. History lost this siege: whatever the result on the board, the treaty follows."
+        }
+      ],
+      "otherSide": "In the Mughal records Jai Singh had won by siege and by talks what years of pursuit had not; the emperor accepted his terms at Delhi on 23 June.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. V (W-SARKAR-PURANDAR, from Jai Singh's letters and the Alamgirnama); the encyclopedia accounts of the siege and the treaty (W-PURANDAR, W-TREATY).",
+      "epilogue": "A year later, keeping the treaty's promise, Shivaji travelled north with Sambhaji to the emperor's court at Agra."
     }
   }
 }
