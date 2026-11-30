@@ -119,7 +119,7 @@ workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content 
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
 ## Art batches 12 and 13 (prompt sheets written 30 Nov 2026, session 17)
-- `art/PROMPTS-BATCH12.md` (ch13 Kondhana): `sw_tanaji`, `sw_suryaji`, `mg_udaybhan`, `mg_gad_kondhana` (square),
+- [ ] Review the five cards and battlefield from `art/PROMPTS-BATCH12.md` (ch13 Kondhana): `sw_tanaji`, `sw_suryaji`, `mg_udaybhan`, `mg_gad_kondhana` (square),
   optional `sw_dor_shidi` (new draft id), battlefield `kondhana`. No lizard (TRADITION, CONTESTED #11); no deaths shown.
 - `art/PROMPTS-BATCH13.md` (ch14 Surat and Vani): `sw_prataprao`, `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar`
   (new draft id, generic), optional `sw_chauth` (new draft id), battlefield `vani`.

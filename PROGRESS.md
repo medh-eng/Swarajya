@@ -119,7 +119,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
 | 11 | Purandar | [x] | [x] | [x] (batch 10, PR #5: review done, merge pending Pon) | [x] 51.0% | built (session 17) |
 | 12 | Agra | [ ] | [ ] | [ ] (batch 11 sheet written; paintings not yet in the repo) | n/a | planned |
-| 13 | Kondhana | [ ] | [ ] | [ ] (batch 12 sheet written, session 17) | [ ] | planned |
+| 13 | Kondhana | [ ] | [ ] | [x] (batch 12, five cards and battlefield ready for review) | [ ] | planned |
 | 14 | Surat and Vani | [ ] | [ ] | [ ] (batch 13 sheet written, session 17) | [ ] | planned |
 | 15 | Salher | [ ] | [ ] | [ ] | [ ] | planned |
 | 16 | Panhala by Night (bonus) | [ ] | [ ] | [ ] | [ ] | planned |

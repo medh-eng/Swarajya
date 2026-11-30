@@ -139,12 +139,12 @@ grassy shoulder) for the cards. No figures, no flags with emblems.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_tanaji` | [ ] |
-| 2 | `cards/sw_suryaji` | [ ] |
-| 3 | `cards/mg_udaybhan` | [ ] |
-| 4 | `cards/mg_gad_kondhana` (square) | [ ] |
-| 5 | `cards/sw_dor_shidi` (optional) | [ ] |
-| B12 | `battlefields/kondhana` | [ ] |
+| 1 | `cards/sw_tanaji` | [x] |
+| 2 | `cards/sw_suryaji` | [x] |
+| 3 | `cards/mg_udaybhan` | [x] |
+| 4 | `cards/mg_gad_kondhana` (square) | [x] |
+| 5 | `cards/sw_dor_shidi` (optional) | [x] |
+| B12 | `battlefields/kondhana` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_tanaji`,
 `sw_suryaji`, `mg_udaybhan`, `mg_gad_kondhana`, `sw_dor_shidi`, `kondhana`.*

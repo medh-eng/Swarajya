@@ -1067,3 +1067,7 @@ Prepared five Batch 10 cards and the Purandar battlefield, including the optiona
   Second run (Sortie chosen): the reveal line reads in the chapter's words; the bot held to turn 11 → VICTORY with
   "The treaty" → epilogue → treaty scene (FORTS HELD falls 35 → 12, the nine named forts dim, Rajgad stays lit) →
   Continue → campaign map. Zero console errors in both runs. A full run takes about 15 minutes under swiftshader.
+
+## 30 Nov 2026 · Batch 12 Kondhana art
+
+Prepared the Tanaji, Suryaji, Udaybhan, Kondhana fort and Rope Ladders cards and the night battlefield for review. Ran the asset converter to produce the WebPs and register all five card IDs.
