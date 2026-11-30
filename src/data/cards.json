@@ -4083,6 +4083,273 @@
       "rarity": "common",
       "basis": "GENERIC",
       "refs": []
+    },
+    {
+      "id": "sw_murarbaji",
+      "name": "Murarbaji Deshpande",
+      "sub": "Defender of Purandar",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 4,
+      "hp": 4,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. Strikes out from the walls.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR"
+      ]
+    },
+    {
+      "id": "sw_gad_purandar",
+      "name": "Purandar",
+      "sub": "The Twin-Hill Fort",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 3,
+      "hp": 12,
+      "gad": "rakshaHp",
+      "text": "Gad — while it stands, your Raksha units have +1 health.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR",
+        "C-1665-TREATY"
+      ]
+    },
+    {
+      "id": "mg_jai_singh",
+      "name": "Mirza Raja Jai Singh",
+      "sub": "Of Amber",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 7,
+      "op": 2,
+      "atk": 5,
+      "hp": 7,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "deploy": "gadDamageAll",
+      "text": "Raksha. Deploy — deal 2 damage to every enemy Gad.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR",
+        "C-1665-TREATY"
+      ]
+    },
+    {
+      "id": "mg_diler_khan",
+      "name": "Diler Khan",
+      "sub": "General",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1665-PURANDAR"
+      ]
+    },
+    {
+      "id": "mg_siege_gunner",
+      "name": "Siege Gunner",
+      "sub": "Jai Singh's Battery",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 2,
+      "range": "ranged",
+      "text": "Ranged.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": []
+    },
+    {
+      "id": "sw_tanaji",
+      "name": "Tanaji Malusare",
+      "sub": "Subhedar",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 5,
+      "op": 2,
+      "atk": 5,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. He led the first men up the rock in the dark.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-SINHAGAD"
+      ]
+    },
+    {
+      "id": "sw_suryaji",
+      "name": "Suryaji Malusare",
+      "sub": "Tanaji's Brother",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 3,
+      "range": "melee",
+      "deploy": "rallyAll",
+      "text": "Deploy — your broken units rally at once.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-SINHAGAD"
+      ]
+    },
+    {
+      "id": "sw_dor_shidi",
+      "name": "Rope Ladders",
+      "sub": "Up the Cliff in the Dark",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "surgeAll": true,
+      "text": "This turn, any of your units may advance to the Yudhbhumi and strike at once.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-SINHAGAD"
+      ]
+    },
+    {
+      "id": "mg_udaybhan",
+      "name": "Udaybhan Rathod",
+      "sub": "Killedar of Kondhana",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 5,
+      "op": 1,
+      "atk": 4,
+      "hp": 6,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. He held Kondhana for the emperor.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-SINHAGAD"
+      ]
+    },
+    {
+      "id": "mg_gad_kondhana",
+      "name": "Kondhana",
+      "sub": "Held for the Emperor",
+      "empire": "mughal",
+      "type": "gad",
+      "cost": 0,
+      "hp": 10,
+      "gad": "rakshaHp",
+      "text": "Gad — while it stands, its owner's Raksha units have +1 health.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-SINHAGAD",
+        "C-1665-TREATY"
+      ]
+    },
+    {
+      "id": "mg_daud_khan",
+      "name": "Daud Khan",
+      "sub": "Imperial General",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 6,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. He came up with the guns to cut the road home.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-VANI"
+      ]
+    },
+    {
+      "id": "mg_ikhlas_khan",
+      "name": "Ikhlas Khan",
+      "sub": "Commander",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 4,
+      "hp": 3,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. He charged ahead without waiting for the army.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-VANI",
+        "C-1672-SALHER"
+      ]
+    },
+    {
+      "id": "mg_toradar",
+      "name": "Matchlock Infantry",
+      "sub": "Toradar",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 2,
+      "hp": 3,
+      "range": "ranged",
+      "text": "Ranged.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": []
+    },
+    {
+      "id": "sw_chauth",
+      "name": "The Chauth Letter",
+      "sub": "A Quarter, or Another Visit",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "plunder": 3,
+      "plunderFront": 1,
+      "draw": 1,
+      "text": "Gain 3 plunder (in a raid), 4 if you hold the Yudhbhumi. Draw a card.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-SURAT2"
+      ]
     }
   ],
   "pendingArt": []

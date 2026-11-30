@@ -1888,6 +1888,8 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
       ? makeButton(sc.nextLabel ?? 'Next battle', () => showEpilogue(next), { primary: true, w: wMain, ui: kk })
       : makeButton('Fight again', () => { overlay = null; destroyTree(c); busy = false; start(); }, { primary: true, w: wMain, ui: kk });
     const btns: Container[] = [again];
+    // DESIGN 3.7: an afterword (Purandar's treaty) follows whatever the result, so a defeat offers it too
+    if (!won && next && sc.afterword) btns.push(makeButton(sc.nextLabel ?? 'Continue', () => showEpilogue(next), { w: wSide, ui: kk }));
     if (nav?.map) btns.push(makeButton('Campaign map', nav.map, { w: wSide, ui: kk }));
     btns.push(makeButton('Title screen', nav ? nav.title : exit, { w: wSide, ui: kk }));
     const widths = btns.map((_, i) => (i === 0 ? wMain : wSide) * kk), gap = 24 * kk;
@@ -2036,12 +2038,13 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
 
 /** the art a battle needs: both decks, the two Durgs, the battlefield, and every card the
     scenario places on the board before the first turn (a preset fort or killedar that is in
-    neither deck, e.g. Sangramdurg at Chakan — found in the session 13 playtest) */
+    neither deck, e.g. Sangramdurg at Chakan — found in the session 13 playtest), and scripted
+    reinforcements (Vani's Topkhana drew its placeholder — session 18 playtest) */
 export function battleArt(sc: Scenario = FIRST_THRONE_SCENARIO): string[] {
   let placed: string[] = [];
   try {
     const st = sc.game(1);
-    placed = [...st.players.flatMap(p => p.support.map(u => u.cardId)), ...st.front.units.map(u => u.cardId)];
+    placed = [...st.players.flatMap(p => p.support.map(u => u.cardId)), ...st.front.units.map(u => u.cardId), ...(st.reinforce?.cards ?? [])];
   } catch { /* a scenario that cannot be built ahead of time simply preloads its decks */ }
   return [...new Set([...sc.playerDeck, ...sc.enemyDeck, ...sc.durgArt, sc.heroCard, sc.defeatCard, ...placed, ...(sc.duel ? sc.duel.sides.map(x => x.hero) : [])])];
 }

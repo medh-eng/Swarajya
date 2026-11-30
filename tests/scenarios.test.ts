@@ -15,12 +15,16 @@ import { CHAKAN } from '../src/campaign/chakan';
 import { UMBERKHIND } from '../src/campaign/umberkhind';
 import { LALMAHAL } from '../src/campaign/lalmahal';
 import { SURAT } from '../src/campaign/surat';
+import { PURANDAR } from '../src/campaign/purandar';
+import { KONDHANA } from '../src/campaign/kondhana';
+import { VANI } from '../src/campaign/vani';
+import { resolveBhet, BHET_STANCES } from '../src/engine/bhet';
 import { CARDS } from '../src/engine/cards';
 import { scenarioById, SWARAJYA_CAMPAIGN } from '../src/campaign/campaign';
 
 describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   it('every scenario builds a game from a non-empty deck on both sides', () => {
-    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND, LALMAHAL]) {
+    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND, LALMAHAL, SURAT, PURANDAR]) {
       expect(sc.playerDeck.length).toBeGreaterThan(0);
       expect(sc.enemyDeck.length).toBeGreaterThan(0);
       const st = sc.game(1);
@@ -29,7 +33,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     }
   });
 
-  it('chains ch00_maval → ch01_torna → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind → ch09_lalmahal → ch10_surat by nextId', () => {
+  it('chains ch00_maval → ch01_torna → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind → ch09_lalmahal → ch10_surat → ch11_purandar → ch13_kondhana → ch14_vani by nextId', () => {
     expect(MAVAL_TUTORIAL.nextId).toBe('ch01_torna');
     expect(TORNA.nextId).toBe('ch03_jaoli');
     expect(JAOLI.nextId).toBe('ch04_pratapgad');
@@ -40,7 +44,14 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     expect(CHAKAN.nextId).toBe('ch08_umberkhind');
     expect(UMBERKHIND.nextId).toBe('ch09_lalmahal');
     expect(LALMAHAL.nextId).toBe('ch10_surat');
-    expect(SURAT.nextId).toBeUndefined();
+    expect(SURAT.nextId).toBe('ch11_purandar');
+    expect(PURANDAR.nextId).toBe('ch13_kondhana');
+    expect(KONDHANA.nextId).toBe('ch14_vani');
+    expect(VANI.nextId).toBeUndefined();
+    expect(scenarioById('ch13_kondhana')).toBe(KONDHANA);
+    expect(scenarioById('ch14_vani')).toBe(VANI);
+    expect(PURANDAR.afterword).toBe('treaty');
+    expect(scenarioById('ch11_purandar')).toBe(PURANDAR);
     expect(scenarioById('ch10_surat')).toBe(SURAT);
     expect(scenarioById('ch09_lalmahal')).toBe(LALMAHAL);
     expect(scenarioById('ch08_umberkhind')).toBe(UMBERKHIND);
@@ -52,7 +63,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   });
 
   it('is reachable as its own campaign, in chapter order', () => {
-    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat']);
+    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat', 'ch11_purandar', 'ch13_kondhana', 'ch14_vani']);
   });
 
   it('ch01_torna starts with Bijapur’s fort already on the board, waiting to be captured', () => {
@@ -153,5 +164,53 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     expect(SURAT.playerDeck).toContain('sw_lut');
     expect(SURAT.enemyDeck).toContain('mg_inayat_khan');
   });
-});
 
+  it('ch11_purandar: a 10-turn siege, Purandar on the Swarajya line, Vajragad\'s guns on the Mughal line; every Bhet outcome builds', () => {
+    const st = PURANDAR.game(1);
+    expect(st.players[1].empire).toBe('mughal');
+    expect(st.objective).toEqual({ type: 'survive', turns: 10 });
+    expect(st.players[0].support.map(u => u.cardId)).toEqual(['sw_gad_purandar']);
+    expect(st.players[1].support.map(u => u.cardId)).toEqual(['mg_topkhana']);
+    const node = SWARAJYA_CAMPAIGN.find(n => n.scenario.id === 'ch11_purandar')!;
+    for (const id of [PURANDAR.heroCard, PURANDAR.defeatCard, node.face, PURANDAR.bhet!.extraUnit.player, PURANDAR.bhet!.extraUnit.enemy, ...PURANDAR.playerDeck, ...PURANDAR.enemyDeck]) expect(CARDS[id], id).toBeDefined();
+    expect(PURANDAR.enemyDeck).toEqual(expect.arrayContaining(['mg_jai_singh', 'mg_diler_khan']));
+    expect(PURANDAR.playerDeck).toContain('sw_murarbaji');
+    for (const p of BHET_STANCES) for (const e of BHET_STANCES) {
+      const o = resolveBhet(p, e, PURANDAR.bhet!.words);
+      expect(o.resultLine).not.toMatch(/blade|armoured/);
+      const g = PURANDAR.game(2, o);
+      expect(g.over).toBe(false);
+      expect(g.players[0].support.length).toBe(o.playerExtra ? 2 : 1);
+      expect(g.players[1].support.length).toBe(o.enemyExtra ? 2 : 1);
+    }
+    // the storm-during-talks outcome tells it in the chapter's words
+    expect(resolveBhet('trust', 'strike', PURANDAR.bhet!.words).resultLine).toBe('You sent an envoy to the camp; the other side stormed the walls while the envoys talked.');
+    expect(resolveBhet('guard', 'guard', PURANDAR.bhet!.words).resultLine).toMatch(/siege goes on/);
+  });
+
+  it('ch13_kondhana: a night capture of Kondhana, Udaybhan on its walls; only the raiders are hidden', () => {
+    const st = KONDHANA.game(1);
+    expect(st.players[1].empire).toBe('mughal');
+    expect(st.objective).toEqual({ type: 'capture', forts: ['mg_gad_kondhana'], turns: 12 });
+    expect(st.night).toBe(true);
+    expect(st.nightRaider).toBe(0);
+    expect(st.players[1].support.map(u => u.cardId)).toEqual(['mg_gad_kondhana', 'mg_udaybhan']);
+    expect(st.front.owner).toBe(0);
+    expect(st.front.units.map(u => u.cardId)).toEqual(['sw_tanaji']);
+    const node = SWARAJYA_CAMPAIGN.find(n => n.scenario.id === 'ch13_kondhana')!;
+    for (const id of [KONDHANA.heroCard, KONDHANA.defeatCard, node.face, ...KONDHANA.playerDeck, ...KONDHANA.enemyDeck]) expect(CARDS[id], id).toBeDefined();
+    expect(KONDHANA.playerDeck).toEqual(expect.arrayContaining(['sw_suryaji', 'sw_dor_shidi']));
+  });
+
+  it('ch14_vani: a raid with Ikhlas Khan already on the field and Daud Khan due on turn 4', () => {
+    const st = VANI.game(1);
+    expect(st.objective).toEqual({ type: 'raid', plunder: 12, turns: 10 });
+    expect(st.front.owner).toBe(1);
+    expect(st.front.units.map(u => u.cardId)).toEqual(['mg_ikhlas_khan']);
+    expect(st.reinforce).toEqual({ turn: 4, side: 1, cards: ['mg_daud_khan', 'mg_topkhana'], done: false });
+    const node = SWARAJYA_CAMPAIGN.find(n => n.scenario.id === 'ch14_vani')!;
+    for (const id of [VANI.heroCard, VANI.defeatCard, node.face, ...VANI.playerDeck, ...VANI.enemyDeck, ...st.reinforce!.cards]) expect(CARDS[id], id).toBeDefined();
+    expect(VANI.playerDeck).toContain('sw_chauth');
+    expect(VANI.playerDeck).not.toContain('sw_prataprao'); // his Vani command is VERIFY
+  });
+});

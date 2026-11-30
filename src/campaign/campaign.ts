@@ -36,6 +36,9 @@ import { CHAKAN } from './chakan';
 import { UMBERKHIND } from './umberkhind';
 import { LALMAHAL } from './lalmahal';
 import { SURAT } from './surat';
+import { PURANDAR } from './purandar';
+import { KONDHANA } from './kondhana';
+import { VANI } from './vani';
 
 export interface CampaignNode {
   scenario: Scenario;
@@ -116,7 +119,11 @@ export const SWARAJYA_CAMPAIGN: CampaignNode[] = [
   { scenario: CHAKAN, face: 'sw_firangoji', blurb: 'Hold Chakan against Shaista Khan\'s siege.' },
   { scenario: UMBERKHIND, face: 'sw_netaji', blurb: 'Trap Kartalab Khan in the forest pass.' },
   { scenario: LALMAHAL, face: 'sw_bahirji', blurb: 'Strike Shaista Khan in the Lal Mahal, by night.' },
-  { scenario: SURAT, face: 'sw_lut', blurb: 'Raid Surat, the richest port of the empire.' }
+  { scenario: SURAT, face: 'sw_lut', blurb: 'Raid Surat, the richest port of the empire.' },
+  { scenario: PURANDAR, face: 'sw_murarbaji', blurb: 'Hold Purandar against Jai Singh\'s siege.' },
+  // ch12 Agra (escape puzzle) goes here when it is built; Purandar leads on to Kondhana until then
+  { scenario: KONDHANA, face: 'sw_tanaji', blurb: 'Take Kondhana back by night, up the rock.' },
+  { scenario: VANI, face: 'sw_chauth', blurb: 'Bring the plunder of Surat home past Daud Khan.' }
 ];
 export const SWARAJYA: Campaign = {
   id: 'swarajya', kicker: 'ACT I · THE REBEL', title: 'Hindavi Swarajya', ground: 'torna', nodes: SWARAJYA_CAMPAIGN,

@@ -39,7 +39,7 @@ export function bhetScene(stage: Stage, sc: Scenario, onDone: (outcome: BhetOutc
   const dim = new Graphics();
   s.addChild(dim);
 
-  const titleText = loc('THE MEETING', 'भेट');
+  const titleText = cfg.title ?? loc('THE MEETING', 'भेट');
   const title = new Text({ text: titleText, style: { fontFamily: fontFor(titleText, FONT_TITLE), fontSize: 40, fontWeight: '700', letterSpacing: fontFor(titleText, FONT_TITLE) === FONT_TITLE ? 10 : 0, fill: INK.goldPale, stroke: { color: 0x1a0d05, width: 5 } } });
   const intro = new Text({ text: cfg.intro, style: { fontFamily: fontFor(cfg.intro, FONT_STORY), fontSize: 26, fontWeight: '500', fill: INK.creamBright, wordWrap: true, wordWrapWidth: 820, lineHeight: 36, align: 'center' } });
   const promptText = loc('Each side chooses in secret; both are shown only once the meeting is over.', 'प्रत्येक बाजू गुप्तपणे निवड करते; भेट संपल्यावरच दोन्ही निवडी उघड होतात.');
@@ -50,7 +50,7 @@ export function bhetScene(stage: Stage, sc: Scenario, onDone: (outcome: BhetOutc
   const choices = new Container();
   s.addChild(choices);
   const stanceButtons: Container[] = (['trust', 'guard', 'strike'] as BhetStance[]).map(stance => {
-    const info = STANCE_INFO[stance];
+    const info = cfg.stances?.[stance] ?? STANCE_INFO[stance];
     const col = new Container();
     const b = makeButton(info.label, () => pick(stance), { w: 260, primary: false });
     const d = new Text({ text: info.body, style: { fontFamily: FONT_BODY, fontSize: 17, fill: INK.cream, wordWrap: true, wordWrapWidth: 240, align: 'center', lineHeight: 22 } });
@@ -71,7 +71,7 @@ export function bhetScene(stage: Stage, sc: Scenario, onDone: (outcome: BhetOutc
     audio.unlock(); audio.play('click');
     const odds = cfg!.aiOdds ?? RULES.bhet.aiOdds;
     const enemyStance = chooseBhetStance(Math.random, odds);
-    const outcome = resolveBhet(stance, enemyStance);
+    const outcome = resolveBhet(stance, enemyStance, cfg!.words);
     gsap.to(choices, {
       alpha: 0, duration: 0.3, onComplete: () => {
         choices.visible = false;
@@ -82,6 +82,11 @@ export function bhetScene(stage: Stage, sc: Scenario, onDone: (outcome: BhetOutc
 
   function sideLine(labelEn: string, labelMr: string, wounded: boolean, extra: boolean): string | null {
     const label = loc(labelEn, labelMr);
+    if (cfg!.sideText) {
+      if (wounded) return `${label} ${cfg!.sideText.wounded}`;
+      if (extra) return `${label} ${cfg!.sideText.extra}`;
+      return null;
+    }
     if (wounded) return loc(`${label} starts the battle with its commander already wounded.`, `${label} लढाई सुरू होताना आधीच जखमी सेनापतीसह सुरू करते.`);
     if (extra) return loc(`${label} starts the battle with one extra unit ready in support.`, `${label} लढाई एक जादा तुकडी सोबत घेऊन सुरू करते.`);
     return null;

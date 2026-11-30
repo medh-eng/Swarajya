@@ -1,5 +1,5 @@
 {
-  "_about": "(Playable cards live in src/data/cards.json: 7 ported 24 Nov 2026 + 4 Gads ported 25 Nov 2026 (session 8, Phase 1 step 2) + 4 Ganim units ported 25 Nov 2026 (Phase 2, Ganim mechanic: sw_shivaji, sw_mavla, sw_havaldar, sw_shiledar), removed here.) DRAFT card roster for SWARAJYA. Not balanced, not loaded by the game. Same schema as YUDDH's src/data/cards.json, plus: refs (chronology IDs, required when basis is HISTORY or TRADITION), basis (HISTORY | TRADITION | GENERIC = a type of soldier or a game term, no claim about a person), phase (when it is needed), and _engine (NEW = needs engine work). type 'gad' is new (fort card, see DESIGN 3.1; the engine now has it). Keyword 'ganim' is new (DESIGN 3.3; the engine now has it, Phase 2). Stats move to src/data/cards.json only after balancing. Wagh Nakh (new `powerVsLegendary` order effect) and Gopinath Pant (Bhet-peek text dropped; plain draw) ported 27 Nov 2026 (session 12, balance pass). Ratri Halla, Bahirji Naik (deploy now disarmDraw: the enemy's Yantras come to nothing), the Lal Mahal Gad and the Palace Guard ported 29 Nov 2026 (session 15, chapter 9).",
+  "_about": "(Playable cards live in src/data/cards.json: 7 ported 24 Nov 2026 + 4 Gads ported 25 Nov 2026 (session 8, Phase 1 step 2) + 4 Ganim units ported 25 Nov 2026 (Phase 2, Ganim mechanic: sw_shivaji, sw_mavla, sw_havaldar, sw_shiledar); 5 Purandar cards ported 30 Nov 2026 (session 17: sw_murarbaji, sw_gad_purandar, mg_jai_singh, mg_diler_khan, mg_siege_gunner), removed here.) DRAFT card roster for SWARAJYA. Not balanced, not loaded by the game. Same schema as YUDDH's src/data/cards.json, plus: refs (chronology IDs, required when basis is HISTORY or TRADITION), basis (HISTORY | TRADITION | GENERIC = a type of soldier or a game term, no claim about a person), phase (when it is needed), and _engine (NEW = needs engine work). type 'gad' is new (fort card, see DESIGN 3.1; the engine now has it). Keyword 'ganim' is new (DESIGN 3.3; the engine now has it, Phase 2). Stats move to src/data/cards.json only after balancing. Wagh Nakh (new `powerVsLegendary` order effect) and Gopinath Pant (Bhet-peek text dropped; plain draw) ported 27 Nov 2026 (session 12, balance pass). Ratri Halla, Bahirji Naik (deploy now disarmDraw: the enemy's Yantras come to nothing), the Lal Mahal Gad and the Palace Guard ported 29 Nov 2026 (session 15, chapter 9).",
   "empires": {
     "swarajya": {
       "id": "swarajya",
@@ -130,28 +130,6 @@
       "_engine": "NEW type gad"
     },
     {
-      "id": "sw_murarbaji",
-      "name": "Murarbaji Deshpande",
-      "sub": "Defender of Purandar",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 4,
-      "op": 1,
-      "atk": 4,
-      "hp": 4,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega. Strikes out from the walls.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1665-PURANDAR"
-      ],
-      "phase": 2
-    },
-    {
       "id": "sw_madari_mehtar",
       "name": "Madari Mehtar",
       "sub": "The Faithful Attendant",
@@ -192,50 +170,6 @@
         "C-1666-ESCAPE"
       ],
       "phase": 3
-    },
-    {
-      "id": "sw_tanaji",
-      "name": "Tanaji Malusare",
-      "sub": "Subhedar",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 5,
-      "op": 2,
-      "atk": 5,
-      "hp": 5,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega. At night (Ratra), he may advance and strike in the same turn.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD"
-      ],
-      "phase": 3,
-      "_engine": "NEW (Ratra hook)"
-    },
-    {
-      "id": "sw_suryaji",
-      "name": "Suryaji Malusare",
-      "sub": "Tanaji's Brother",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 3,
-      "hp": 3,
-      "range": "melee",
-      "deploy": "rallyAll",
-      "text": "Deploy — your broken units rally at once.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD"
-      ],
-      "phase": 3,
-      "_engine": "NEW deploy rallyAll"
     },
     {
       "id": "sw_kondaji",
@@ -563,136 +497,6 @@
       "phase": 4
     },
     {
-      "id": "mg_jai_singh",
-      "name": "Mirza Raja Jai Singh",
-      "sub": "Of Amber",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 7,
-      "op": 2,
-      "atk": 5,
-      "hp": 7,
-      "range": "melee",
-      "kw": [
-        "raksha"
-      ],
-      "deploy": "gadDamageAll",
-      "text": "Raksha. Deploy — deal 2 damage to every enemy Gad.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1665-PURANDAR",
-        "C-1665-TREATY"
-      ],
-      "phase": 2,
-      "_engine": "NEW deploy"
-    },
-    {
-      "id": "mg_diler_khan",
-      "name": "Diler Khan",
-      "sub": "General",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 6,
-      "op": 2,
-      "atk": 5,
-      "hp": 5,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1665-PURANDAR"
-      ],
-      "phase": 2
-    },
-    {
-      "id": "mg_udaybhan",
-      "name": "Udaybhan Rathod",
-      "sub": "Killedar of Kondhana",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 5,
-      "op": 1,
-      "atk": 4,
-      "hp": 6,
-      "range": "melee",
-      "kw": [
-        "raksha"
-      ],
-      "text": "Raksha. Held Kondhana for the emperor.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD"
-      ],
-      "phase": 3
-    },
-    {
-      "id": "mg_gad_kondhana",
-      "name": "Kondhana (held for the emperor)",
-      "sub": "Hill Fort",
-      "empire": "neutral",
-      "type": "gad",
-      "cost": 0,
-      "hp": 11,
-      "gad": "rakshaHp",
-      "text": "Gad — while it stands, its owner's Raksha units have +1 health.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-SINHAGAD",
-        "C-1665-TREATY"
-      ],
-      "phase": 3,
-      "_engine": "NEW type gad"
-    },
-    {
-      "id": "mg_daud_khan",
-      "name": "Daud Khan",
-      "sub": "General",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 6,
-      "op": 2,
-      "atk": 5,
-      "hp": 6,
-      "range": "melee",
-      "text": "He rode to cut the road home.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-VANI"
-      ],
-      "phase": 3
-    },
-    {
-      "id": "mg_ikhlas_khan",
-      "name": "Ikhlas Khan",
-      "sub": "Commander",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 4,
-      "op": 1,
-      "atk": 4,
-      "hp": 3,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "text": "Vega. Charges before the army is ready.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1670-VANI",
-        "C-1672-SALHER"
-      ],
-      "phase": 3
-    },
-    {
       "id": "ei_revenge",
       "name": "The Revenge",
       "sub": "Company Frigate",
@@ -793,43 +597,6 @@
         "C-1677-GOLCONDA"
       ],
       "phase": 4
-    },
-    {
-      "id": "sw_gad_purandar",
-      "name": "Purandar",
-      "sub": "The Twin-Hill Fort",
-      "empire": "swarajya",
-      "type": "gad",
-      "cost": 0,
-      "hp": 12,
-      "gad": "rakshaHp",
-      "text": "Gad — while it stands, your Raksha units have +1 health.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1665-PURANDAR",
-        "C-1665-TREATY"
-      ],
-      "phase": 2,
-      "_engine": "Gad (existing type). Art batch 10. Numbers unbalanced."
-    },
-    {
-      "id": "mg_siege_gunner",
-      "name": "Siege Gunner",
-      "sub": "Jai Singh's Battery",
-      "empire": "mughal",
-      "type": "unit",
-      "cost": 3,
-      "op": 1,
-      "atk": 3,
-      "hp": 2,
-      "range": "ranged",
-      "text": "Ranged.",
-      "rarity": "common",
-      "basis": "GENERIC",
-      "refs": [],
-      "phase": 2,
-      "_engine": "plain unit; optional painting in art batch 10"
     },
     {
       "id": "sw_mithai_petara",

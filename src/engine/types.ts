@@ -19,7 +19,7 @@ export type GadEffect = 'kosha1' | 'drawEvery2' | 'rakshaHp' | 'durgWard' | 'shi
 export type Range = 'melee' | 'ranged';
 export type AiLevel = 'easy' | 'normal' | 'hard' | 'search';
 export type Line = 'support' | 'front';
-export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw';
+export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw' | 'gadDamageAll' | 'rallyAll';
 export type YantraTrigger = 'onEnemyDeploy' | 'onHQAttack' | 'onUnitAttack' | 'onEnemyAdvance';
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary';
 
@@ -87,6 +87,10 @@ export interface CardDef {
   gadWard?: number;
   /** Swarajya (orders): your units on the Yudhbhumi gain Dhuan, hidden until they next strike (Ratri Halla) */
   dhuanFront?: boolean;
+  /** Swarajya (orders): this turn every unit you have may advance and strike at once (Rope Ladders, Kondhana) */
+  surgeAll?: boolean;
+  /** Swarajya (orders, `raid`): extra plunder when your side holds the Yudhbhumi (the Chauth Letter) */
+  plunderFront?: number;
   /** Swarajya rules, type 'gad' only: the standing benefit this fort gives while it stands */
   gad?: GadEffect;
 }
@@ -204,6 +208,9 @@ export interface GameState {
   nightRaider?: PlayerIndex;
   /** DESIGN 3.6 `raid` (Swarajya rules only): plunder gathered so far by player 0 */
   plunder?: number;
+  /** Swarajya rules: scripted reinforcements (DESIGN 3.12) — units that join `side`'s Rajya line at the start
+      of its turn `turn`, as far as there is room; `done` once they have come */
+  reinforce?: Reinforcement;
   rng: () => number;
 }
 
@@ -266,7 +273,10 @@ export interface NewGameOptions {
   night?: boolean;
   /** Ratra: the raider, whose deployed units alone get Dhuan (unset = both sides, D-27) */
   nightRaider?: PlayerIndex;
+  /** Scripted reinforcements (Swarajya rules only; DESIGN 3.12) */
+  reinforce?: Reinforcement;
 }
+export interface Reinforcement { turn: number; side: PlayerIndex; cards: string[]; done?: boolean }
 export type Ruleset = 'classic' | 'yuddh' | 'swarajya';
 /** Ritu, the season a battle is fought in (Yuddh rules) */
 export type Season = 'sharad' | 'varsha' | 'grishma' | 'hemanta';

@@ -332,18 +332,18 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Game:** interlude; unlocks `sw_gurab`, `sw_gad_sindhudurg`
 
 ### C-1665-PURANDAR · Jai Singh and the siege of Purandar
-- **Date:** 31 March – 11 June 1665
-- **Event:** Aurangzeb sent Mirza Raja Jai Singh I of Amber, with Diler Khan, at the head of a large army. Diler Khan took Vajragad, beside Purandar, and pressed Purandar itself; its defender Murarbaji Deshpande was killed in a sortie. The Mughals ravaged the surrounding country.
-- **Basis:** HISTORY. TRADITION: Diler Khan offered Murarbaji service and shot him with an arrow when he refused.
-- **Refs:** W-PURANDAR, W-TREATY
-- **Game:** `ch11_purandar` (survive + forced terms); cards `mg_jai_singh`, `mg_diler_khan`, `sw_murarbaji`
+- **Date:** 31 March – 11 June 1665 (Jai Singh before Purandar 29–31 March; Vajragad stormed 13 April and given up on the evening of 14 April)
+- **Event:** Aurangzeb sent Mirza Raja Jai Singh I of Amber, with Diler Khan, at the head of a large army. Instead of chasing the Maratha horse, Jai Singh went for the forts. Diler Khan took Vajragad, the hill beside Purandar that commanded its lower fort, and the garrison was allowed to go home; the Mughals then pressed Purandar itself with guns and trenches and took outworks in May. Its defender Murarbaji Deshpande was killed early in the siege, in a sortie against Diler Khan's men. From late April Mughal columns burned the villages round Rajgad, Kondhana and Rohida, and round Lohagad and Tikona. An envoy went to Jai Singh's camp in May; on 11 June, while an assault on the fort's works was going on, Shivaji came to Jai Singh's tent and made terms (C-1665-TREATY).
+- **Basis:** HISTORY. TRADITION: Diler Khan, admiring his courage, offered Murarbaji his life and service and shot him with an arrow when he refused (told in Sarkar's narrative and in W-PURANDAR; kept as tradition until a primary record is checked).
+- **Refs:** W-SARKAR-PURANDAR, W-PURANDAR, W-TREATY
+- **Game:** `ch11_purandar` (survive 10 + Bhet "Jai Singh's terms"); cards `mg_jai_singh`, `mg_diler_khan`, `sw_murarbaji`, `sw_gad_purandar`, `mg_siege_gunner` (generic)
 
 ### C-1665-TREATY · The Treaty of Purandar
-- **Date:** 11 June 1665
-- **Event:** Shivaji came to terms with Jai Singh: he gave up 23 forts (among them Purandar, Rudramal, Kondhana, Karnala, Lohagad, Tung, Tikona, Rohida and Mahuli) and kept 12 with lands yielding about 1 lakh hun a year; he agreed to serve the Mughals when called on and to visit the emperor; his son Sambhaji was given a Mughal command (mansab) of 5,000. A money payment is reported differently (4 lakh hun as compensation, or 40 lakh hun tied to a claim on Bijapur's Konkan): CONTESTED #19.
+- **Date:** 11 June 1665 (the garrison left Purandar on 12 June; the emperor accepted the terms on 23 June)
+- **Event:** Shivaji came to terms with Jai Singh: he gave up 23 forts (among them Purandar, Rudramal, Kondhana, Karnala, Lohagad, Tung, Tikona, Rohida and Mahuli) with their lands, and kept 12, Rajgad among them; he agreed to serve the Mughals when called on and to visit the emperor; his son Sambhaji was given a Mughal command (mansab) of 5,000, Shivaji himself none. Money: Sarkar gives 4 lakh hun a year as the revenue of the lands given up and 1 lakh hun of those kept, and a conditional offer of 40 lakh hun in instalments tied to Bijapur's lands; another reference calls 4 lakh hun a compensation: CONTESTED #19.
 - **Basis:** HISTORY (total fort count is given as 35 or 36 in different sources) · CONTESTED (the payment)
-- **Refs:** W-TREATY, W-PURANDAR, W-PREPP
-- **Game:** after `ch11_purandar` the campaign map dims 23 forts (the treaty screen)
+- **Refs:** W-SARKAR-PURANDAR, W-TREATY, W-PURANDAR, W-PREPP
+- **Game:** after `ch11_purandar` the treaty scene (`src/game/scenes/treaty.ts`): 23 forts go dark, 12 stay lit; only the forts named here are named
 
 ---
 
@@ -382,11 +382,11 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ## Act IV · The Return of the Lion (1670–1674)
 
 ### C-1670-SINHAGAD · Kondhana by night
-- **Date:** night of 4 February 1670
-- **Event:** Tanaji Malusare, a subhedar of the Mavla infantry, led a night assault on Kondhana, held for the Mughals by the Rajput killedar Udaybhan Rathod. The Marathas scaled the walls with rope ladders; in the fighting inside, both Tanaji and Udaybhan were killed, Tanaji's brother Suryaji took command and the fort was taken. A ballad (powada) by the poet Tulsidas made Tanaji's story famous.
-- **Basis:** HISTORY. TRADITION: the climb with a monitor lizard (ghorpad); Shivaji's line "the fort is won but the lion is gone"; that Kondhana was renamed Sinhagad for Tanaji. A recent biography states that letters from before Tanaji's death already use the name Sinhagad; the ChatGPT report attributes the point to Mehendale (CONTESTED.md #11).
-- **Refs:** W-SINHAGAD, W-TANAJI, W-SURYAJI, W-SCROLL-BIO
-- **Game:** `ch13_kondhana` (Ratra); cards `sw_tanaji`, `sw_suryaji`, `mg_udaybhan`
+- **Date:** night of 4 February 1670 (Takakhav: the eighth day of the dark half of Magh; the moon rose only after midnight)
+- **Event:** Tanaji Malusare, a subhedar of the Mavla infantry, led a night assault on Kondhana, held for the Mughals by the Rajput killedar Udaybhan Rathod. He divided his men: half went up with him, half were held back under his brother Suryaji. The climbers came up a rope ladder made fast on the rock, and lay down on the rampart as each one reached it. In the fighting inside, both Tanaji and Udaybhan were killed; Suryaji brought up the rest of the men, took command and the fort was taken. A ballad (powada) by the poet Tulsidas made Tanaji's story famous.
+- **Basis:** HISTORY. TRADITION: the climb with a monitor lizard (ghorpad); Shivaji's line "the fort is won but the lion is gone"; that Kondhana was renamed Sinhagad for Tanaji. A recent biography states that letters from before Tanaji's death already use the name Sinhagad; the ChatGPT report attributes the point to Mehendale (CONTESTED.md #11). VERIFY (not to print yet): that Suryaji came in by the Kalyan gate (blogs and popular accounts only).
+- **Refs:** W-SINHAGAD, W-TAKAKHAV-SINHAGAD, W-TANAJI, W-SURYAJI, W-SCROLL-BIO, W-GOODREADS-KONDANA (moonrise only)
+- **Game:** `ch13_kondhana` (Ratra); cards `sw_tanaji`, `sw_suryaji`, `mg_udaybhan`, `mg_gad_kondhana`, `sw_dor_shidi` (art batch 12)
 
 ### C-1670-RECAPTURE · Twenty-three forts come back
 - **Date:** February–July 1670
@@ -404,10 +404,10 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 
 ### C-1670-VANI · Vani–Dindori
 - **Date:** October 1670: 17 October in some references; the night of 16 October in another; Sarkar says only "late in the month"
-- **Event:** Prince Muazzam sent Daud Khan to intercept the Maratha army returning with the Surat plunder. They met between Vani and Dindori (Nashik district). Ikhlas Khan charged ahead without waiting for Daud Khan and was wounded; the Marathas got away with the plunder, and Daud Khan's force fell back to Nashik for a month. The eyewitness account is the *Dilkasha* of Bhimsen.
-- **Basis:** HISTORY
-- **Refs:** W-SARKAR-VANI, W-ESAM-PRATAP, W-VANI, W-VANI-BHARATPEDIA, W-SAHASA-SURAT2
-- **Game:** `ch14_vani` (raid-and-escape objective); cards `mg_daud_khan`, `mg_ikhlas_khan`, `sw_prataprao`
+- **Event:** Prince Muazzam sent Daud Khan to intercept the Maratha army returning with the Surat plunder. They met between Vani and Dindori (Nashik district). Ikhlas Khan charged ahead without waiting for Daud Khan and was wounded; Daud Khan came up, drove the Marathas back with his artillery and rescued him (Sarkar p. 207). The Marathas got away with the plunder, and Daud Khan's force fell back to Nashik for a month. The eyewitness account is the *Dilkasha* of Bhimsen.
+- **Basis:** HISTORY. VERIFY (not to print yet): Prataprao Gujar's command at Vani (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI and the mdwiki infobox name him; not yet seen in Sarkar or Takakhav); that Ikhlas Khan's men charged before putting on their armour (one weak source).
+- **Refs:** W-SARKAR-VANI, W-SARKAR-VANI-207, W-ESAM-PRATAP, W-VANI, W-VANI-BHARATPEDIA, W-SAHASA-SURAT2
+- **Game:** `ch14_vani` (built session 18: raid, Daud Khan arrives on turn 4); cards `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar` (generic), `sw_chauth`; `sw_prataprao` (painted, art batch 13) is kept out of this chapter while his Vani command is VERIFY
 
 ### C-1672-SALHER · Salher, the open-field victory
 - **Date:** February 1672 (Mughal siege of Salher from October 1671)

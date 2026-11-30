@@ -79,6 +79,10 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
   if (c.plunder) out.push({ icon: 'kosha', title: 'PLUNDER', body: raidText() });
   if (c.dhuanFront) out.push({ icon: 'dhuan', title: 'DHUAN', body: 'Hidden: an enemy cannot strike or target it until it strikes first.' });
   if (c.deploy === 'disarmDraw') out.push({ icon: 'yantra', title: 'SCOUT', body: 'When he is deployed, every hidden enemy Yantra is found out and spent without effect. Then you draw a card.' });
+  if (c.deploy === 'rallyAll') out.push({ icon: 'deploy', title: 'RALLY', body: 'When he is deployed, every unit of yours that has broken and fled rallies at once and may fight this turn.' });
+  if (c.surgeAll) out.push({ icon: 'charge', title: 'UP AND STRIKE', body: 'This turn any of your units may advance to the Yudhbhumi and strike in the same turn, as if it were cavalry.' });
+  if (c.plunderFront) out.push({ icon: 'kosha', title: 'CHAUTH', body: `Worth ${c.plunderFront} more plunder if your side holds the Yudhbhumi when you play it.` });
+  if (c.deploy === 'gadDamageAll') out.push({ icon: 'gad', title: 'BATTERIES', body: 'When he is deployed, every enemy Gad takes 2 damage. A fort beaten to 0 this way is captured by his side.' });
   return out;
 }
 
@@ -88,7 +92,7 @@ export const khindText = (n: number): string =>
 
 /** DESIGN 3.6 (D-28): the plain-language rule for a raid, for the glossary and the briefing */
 export const raidText = (): string =>
-  'A raid: gather the plunder before the turns run out. Every point of damage on the enemy Durg is plunder, and Lut orders add more. The Durg need not fall.';
+  'A raid: gather the plunder before the turns run out. Every point of damage on the enemy Durg is plunder, and plunder orders (Lut, the Chauth Letter) add more. The Durg need not fall.';
 
 /** DESIGN 3.4 (D-27): the plain-language rule for a night battle, for the glossary and the briefing */
 export const ratraText = (raider?: 0 | 1): string =>

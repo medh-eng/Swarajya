@@ -73,7 +73,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
       session 10** (new `jaoli` faction, 3 Jaoli cards ported, first chapter to deck Shivaji + the Ganim
       units; 50.0% player wins in the balance harness; real playtest clean). **ch05 Kolhapur** (54.0%) and
       **ch06 Panhala and the Pass / Pavan Khind** (57.3%, Khind + survive 8) built 26 Nov 2026 session 11.
-      ch07 Chakan (session 13), ch08 Umberkhind (session 14), **ch09 The Lal Mahal (55.0%, session 15)**, **ch10 Surat (57.7%, session 16)**. Ch11 to go.
+      ch07 Chakan (session 13), ch08 Umberkhind (session 14), **ch09 The Lal Mahal (55.0%, session 15)**, **ch10 Surat (57.7%, session 16)**, **ch11 Purandar (51.0%, session 17; survive 10 + Bhet terms + treaty scene)**. Act II chapters done.
 - [ ] Step 5 (Mughal faction cards)
 - [~] Step 6 (art batches 2-4) — batch 2 (Jaoli, ch3) fully painted and registered. Batch 3 (Kolhapur,
       ch5) 3 of 4 painted 26 Nov 2026 session 9 (`sw_siddi_hilal` still outstanding); plus a bonus
@@ -95,7 +95,9 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | Ratra (night) | [x] | [x] | [x] | [x] | built (session 15, D-27: only the named raider's units get Dhuan), first used in ch09 The Lal Mahal |
 | New objective `raid` | [x] | [x] | [x] | [x] | built (session 16, D-28: win at once on reaching the plunder; lose when the turns run out), first used in ch10 Surat |
 | Neutral structures | [x] | [x] | [x] | [x] | built (session 16): `neutralStructure` — never acts, never guards, strikes back at any attacker; ch10's English factory |
-| Treaty scene (23 forts go dark) | n/a | n/a | [ ] | [ ] | planned (Phase 2) |
+| Treaty scene (23 forts go dark) | n/a | n/a | [x] | [x] | built (session 17): `src/game/scenes/treaty.ts`, `Scenario.afterword = 'treaty'`; shown after ch11 won or lost. The painted map (DESIGN 3.7) is still to come |
+| Batteries (deploy `gadDamageAll`) | [x] | [x] | [x] | [x] | built (session 17): Jai Singh, 2 damage to every enemy Gad; capture applies |
+| Bhet in a chapter's own words | [x] | n/a | [x] | [x] | built (session 17): `BhetConfig.title/stances/words/sideText`; Purandar's envoy / walls / sortie |
 | Escape puzzle mode | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
 | Scripted reinforcements | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
 | Ashta Pradhan / Rajmandal | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
@@ -115,10 +117,10 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 8 | Umberkhind | [x] | [x] | [x] | [x] 56.7% | built (session 14) |
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
 | 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
-| 11 | Purandar | [ ] | [ ] | [ ] | [ ] | planned |
-| 12 | Agra | [ ] | [ ] | [x] six paintings ready for review | n/a | planned |
-| 13 | Kondhana | [ ] | [ ] | [ ] | [ ] | planned |
-| 14 | Surat and Vani | [ ] | [ ] | [ ] | [ ] | planned |
+| 11 | Purandar | [x] | [x] | [x] (batch 10, PR #5 merged) | [x] 51.0% | built (session 17) |
+| 12 | Agra | [ ] | [ ] | [x] (batch 11 painted, PR #6 open) | n/a | planned |
+| 13 | Kondhana | [x] | [x] | [x] (batch 12, reviewed session 18) | [x] 60.7% | built (session 18) |
+| 14 | Surat and Vani | [x] | [x] | [x] (batch 13, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 15 | Salher | [ ] | [ ] | [ ] | [ ] | planned |
 | 16 | Panhala by Night (bonus) | [ ] | [ ] | [ ] | [ ] | planned |
 | 17 | Umrani and Nesari | [ ] | [ ] | [ ] | [ ] | planned |
