@@ -101,17 +101,18 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1647-JAVLI · Javli's succession (1647), as Purandare tells it
 - **Date:** 1647 (Chandrarao More's death); Shivaji in his seventeenth year
 - **Event:** Chandrarao More of Javli (Chandrarao was the family's title; the man who died was Daulatrao) had no son. The widow, fearing the estate would be taken by relatives or by Bijapur, and looking towards Shivaji's Rajgad, asked him to come. He came with cavalry and troops, took over Javli's posts without difficulty and, as she wished, set up the man she had chosen from the More family of Shivthar as the new Chandrarao: an adult with two sons, probably named Yashwantrao. Purandare presents this as Shivaji keeping faith with the widow, and expecting the new Chandrarao's loyalty.
-- **Basis:** HISTORY per S-PURANDARE (single source; agrees with pp. 207 and 211, which present Yashwantrao as the heir Shivaji's favour had secured; CONTESTED.md #26 now closed as consistent). Year and the adoption: VERIFY in Mehendale or Jedhe before a card states them.
-- **Refs:** S-PURANDARE (Vol. I, Campaign: Fort Shivneri, "Fort Kondana", pp. 165-166)
+- **Basis:** HISTORY per S-PURANDARE (single source; agrees with pp. 207 and 211, which present Yashwantrao as the heir Shivaji's favour had secured; CONTESTED.md #26 now closed as consistent). Year and the adoption: VERIFY in Mehendale or Jedhe before a card states them. **Session 23:** Sardesai (W-SARDESAI-NH1) dates Daulatrao More's death and the start of the friction to **1648**, not 1647: the year stays unprinted.
+- **Refs:** S-PURANDARE (Vol. I, Campaign: Fort Shivneri, "Fort Kondana", pp. 165-166), W-SARDESAI-NH1
 - **Game:** none yet (D-07: the later killing of Chandrarao More is never playable)
 
 ### C-1648-SHAHAJI · Shahaji arrested; Bijapur strikes back
 - **Date:** 25 July 1648 (arrest); released 1649
 - **Event:** To contain Shivaji, the Bijapur government had Shahaji imprisoned by the Maratha sardar Baji Ghorpade. He was released in 1649 after the capture of Jinji secured Bijapur's position in the Karnatak. Popular accounts add that Bijapur sent Fateh Khan against Pune and was repulsed at Purandar.
-- **Basis:** HISTORY (arrest, release) · VERIFY (the Purandar fight against Fateh Khan: find it in Sabhasad, Shivabharat or Jedhe before building a chapter on it)
-- **Refs:** W-SHIVAJI (arrest, release), W-VKENDRA (Fateh Khan: popular, weak), S-PURANDARE (Vol. I, pp. 167-169, run-up only)
+- **Basis:** HISTORY (arrest, release; **the defeat of Fateh Khan's force near Purandar**: two independent scholarly accounts, checked 1 Dec 2026, session 23, see below) · CONTESTED (the release date: CONTESTED #36; which Bijapur officer fell: #37) · VERIFY (Baji Pasalkar killed in this fight; Fateh Khan's camp at Belsar; Bijapur taking Subhanmangal first; Kavji at Shirwal: popular or single-source; not to print)
+- **Refs:** W-SHIVAJI (arrest, release), W-VAIDYA-1931, W-SARDESAI-NH1, W-SARKAR-CH2, W-SWARAJYA-AFZAL, W-VKENDRA (Fateh Khan: popular, weak), S-PURANDARE (Vol. I, pp. 167-169, run-up only)
+- **Fateh Khan's defeat (online research, 1 Dec 2026, session 23):** C. V. Vaidya (W-VAIDYA-1931, ch. IX, about p. 60): Fateh Khan marched against Shivaji and besieged Purandar; the defenders sallied out and beat him, and a lieutenant of his was killed; Kavji had earlier scattered a Bijapur force at Shirwal. Vaidya draws on the Shivabharat (which, he warns, tells the battle with epic, imaginary detail) and on a Bijapur parwana to the deshmukh of Shirwal pargana dated 10 August 1649, which confirms the campaign. G. S. Sardesai (W-SARDESAI-NH1): the Bijapur armies attacked from their camp at Shirwal; one of their officers was killed and Fateh Khan fled, routed. Both put Shahaji's release on **16 May 1649** (the Jedhe chronology), on condition that his sons gave up Kondhana and Bangalore. Sarkar (W-SARKAR-CH2, pp. 38-41) does not tell the fight and thinks Shahaji was probably held until Jinji fell (17 December 1649): CONTESTED #36. **So the fight is HISTORY:** a Bijapur force under Fateh Khan, sent against Shivaji while Shahaji was a prisoner, was beaten near Purandar (1648). Print "1648"; no troop numbers (D-04).
 - **Purandare adds (pp. 167-169):** The run-up: after Shivaji took Kondhana and Subhanmangal, the sultan, Mahammad Adilshah, was alarmed but feared that moving against Shivaji would provoke Shahaji, who had troops of his own in the Karnatak; letters from Afzal Khan and from a court retainer, Lehmaji Jyoti, accused Shahaji of double dealing. The wazir Mustafakhan, with the queen and Baji Ghorpade, advised arresting Shahaji first. Mustafakhan set out from Bijapur for Jinji with Baji Ghorpade on **17 January 1648**; Khankhanan, Rustumjaman and Bahlolkhan were among the sardars with him.
-- **Game:** candidate chapter `ch02_purandar1648` (status: blocked on VERIFY)
+- **Game:** chapter `ch02_purandar1648` (status **planned**; unblocked 1 Dec 2026, session 23: the battle now rests on two sources). Hero Shivaji; foe Fateh Khan (no portrait yet); the fallen officer is not named (#37).
 
 ### C-1649-PAUSE · Five quiet years
 - **Date:** 1649–1655
@@ -142,7 +143,7 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Event:** The fort of Pratapgad was built in the Jaoli country.
 - **Basis:** HISTORY
 - **Refs:** W-PRATAPGAD-FORT, S-PURANDARE (Vol. I, "Darya Sarang", pp. 226-227)
-- **Purandare adds (pp. 226-227):** The fort was designed and built by Moropant (Pingle) in the Javli valley; the book gives no year for its completion and tells it after the late-1656 treaty with Sawant (so: started 1656, finished at an unknown later date: VERIFY). Shivaji came to inspect it and named it Pratapgad; Jijabai admired it. It had living quarters, offices, ponds, secret passages, strong armour-like defences and a citadel. A Shiva lingam found under a creeper on the site became a temple, Kedareshwar. Huge mountains of the Mahabaleshwar range lie to the east, sheer drops north and south and deep valleys west; the forest around was so dense that even an elephant hidden in it would be hard to find; only Mavle dared the foot tracks down towards Rohidkhore. First fort commander: Arjoji Yadav, later Ganoji Govind; Gorakhoji Kakde ("Dinkarrao") was subedar of Javli. Nearby guard-forts: Makarandgad (near Ghonaspur), Chandragad (near Umrathe, Tanaji Malusare's village) and Mangalgad.
+- **Purandare adds (pp. 226-227):** The fort was designed and built by Moropant (Pingle) in the Javli valley; the book gives no year for its completion and tells it after the late-1656 treaty with Sawant (so: started 1656, finished at an unknown later date). **Session 23:** W-PRATAPGAD-FORT, citing the Maharashtra Gazetteer, says it was completed in 1656; one fan site says 1658 (weak). The game prints only "raised in 1656" and no completion date, so nothing here blocks the game. Shivaji came to inspect it and named it Pratapgad; Jijabai admired it. It had living quarters, offices, ponds, secret passages, strong armour-like defences and a citadel. A Shiva lingam found under a creeper on the site became a temple, Kedareshwar. Huge mountains of the Mahabaleshwar range lie to the east, sheer drops north and south and deep valleys west; the forest around was so dense that even an elephant hidden in it would be hard to find; only Mavle dared the foot tracks down towards Rohidkhore. First fort commander: Arjoji Yadav, later Ganoji Govind; Gorakhoji Kakde ("Dinkarrao") was subedar of Javli. Nearby guard-forts: Makarandgad (near Ghonaspur), Chandragad (near Umrathe, Tanaji Malusare's village) and Mangalgad.
 - **Game:** `ch04_pratapgad` battlefield; card `sw_gad_pratapgad`
 
 ### C-1657-MUGHALS · First clash with the Mughals
@@ -156,8 +157,8 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1656-SUPA · Supa taken from Sambhaji Mohite
 - **Date:** 24 September 1656
 - **Event:** Supa, part of Shahaji's jagir, was held by Shahaji's brother-in-law Sambhaji Mohite, whom Shivaji addressed as maternal uncle (his stepmother Tukabai's brother). Complaints of bribes and cruelty reached Shahaji. Shivaji rode to Supa after the Dasara festival, entered unannounced, asked for the post, the fort and the district, was refused, and had Mohite taken into custody. Shivaji then sent him to Shahaji in the Karnatak with an honourable escort; Yesaji Ganesh Atre was made havaldar of Supa.
-- **Basis:** HISTORY per S-PURANDARE (single source: VERIFY the date)
-- **Refs:** S-PURANDARE (Vol. I, "Karhe plateau", pp. 215-217)
+- **Basis:** HISTORY (the event: Purandare, Sardesai and Sarkar all tell Shivaji taking Supa from Sambhaji Mohite and sending him to Shahaji) · CONTESTED (the date: Purandare 24 September 1656; Sardesai "between 1649 and 1652"; Sarkar soon after Dadoji's death, 1647: CONTESTED #38). No date printed.
+- **Refs:** S-PURANDARE (Vol. I, "Karhe plateau", pp. 215-217), W-SARDESAI-NH1, W-SARKAR-CH2
 - **Game:** none planned (family matter); person file only
 
 ### C-1656-BHAVANI-SWORD · The gift of a European sword
@@ -170,15 +171,16 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1657-KONDHANA-RETAKEN · Kondhana won back
 - **Date:** around 13 August 1657
 - **Event:** Kondhana had been handed back to Bijapur at the time of Shahaji's release (1649). With Aurangzeb gone north and Bijapur weakened, Shivaji's forces took it again; a saffron flag went up on the fort.
-- **Basis:** HISTORY per S-PURANDARE (single source: VERIFY the date). It was given up again at the Treaty of Purandar (C-1665-TREATY) and taken a third time in 1670 (C-1670-SINHAGAD).
-- **Refs:** S-PURANDARE (Vol. I, "Darya Sarang", p. 223)
+- **Basis:** HISTORY (**August 1657**: Purandare and W-SWARAJYA-AFZAL; the exact day, about the 13th, is Purandare's alone; one popular page says 1656). That it was handed back in 1649 for Shahaji's release: Sardesai, Vaidya and W-SWARAJYA-AFZAL agree. It was given up again at the Treaty of Purandar (C-1665-TREATY) and taken a third time in 1670 (C-1670-SINHAGAD).
+- **Refs:** S-PURANDARE (Vol. I, "Darya Sarang", p. 223), W-SWARAJYA-AFZAL, W-SARDESAI-NH1, W-VAIDYA-1931
 - **Game:** campaign map only
 
 ### C-1657-NORTH-KONKAN · Kalyan, Bhivandi and the northern Konkan
 - **Date:** August 1657 – May 1658
 - **Event:** Raghunath Ballal Atre took Dabhol (about August 1657) and went on to Dandarajpuri, facing Janjira. In October 1657 Shivaji sent his commanders against Kalyan and Bhivandi (Dadaji Bapuji Ranzekar, Sakho Krishna Lohokare); both fell on 24 October 1657, and about forty hill forts (including Lohgad, Tung, Tikona, Visapur, Rajmachi, Prabalgad and Sarasgad) followed. In January 1658 Shivaji took Mahuli (a fort Shahaji had defended in 1636), then dealt with the Portuguese-held Chaul region, taking Tale and Ghosale. Portugal's governor at Goa reported anxiously to Lisbon (5 May 1658).
-- **Basis:** HISTORY per S-PURANDARE (single source: VERIFY each date)
-- **Refs:** S-PURANDARE (Vol. I, "Darya Sarang", pp. 223-225)
+- **Basis:** HISTORY (Kalyan and Bhiwandi taken in **October 1657**: Purandare and Sardesai, who says the north Konkan was in Shivaji's hands towards the end of October 1657; **Mahuli in January 1658**: Purandare, W-MAHULI, and Sarkar's order of events, Mahuli next after Kalyan). Single source for the exact days (24 October; Mahuli 8 or 9 January) and for Dabhol, Chaul, Tale and Ghosale: VERIFY, print the month only.
+- **Refs:** S-PURANDARE (Vol. I, "Darya Sarang", pp. 223-225), W-SARDESAI-NH1, W-MAHULI, W-SARKAR-P36
+- **Note (session 23):** Sarkar (W-SARKAR-P36, p. 36) tells an earlier raid by Abaji Sondev on the unwalled towns of Kalyan and Bhiwandi among the events of the late 1640s, with no year; Sardesai puts a raid in 1655 and possession in October 1657. A raid before 1657 and the conquest in 1657 can both be true; the game uses only October 1657 for the conquest.
 - **Game:** campaign map; navy cards
 
 ### C-1657-SAMBHAJI-BORN · Sambhaji born
@@ -231,8 +233,8 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1659-SAIBAI-DIED · Saibai dies at Rajgad
 - **Date:** 5 September 1659 (the book's date)
 - **Event:** Saibai, Shivaji's wife and the mother of the two-year-old Sambhaji, died at Rajgad during the Afzal Khan crisis. Her son was cared for by a wet-nurse.
-- **Basis:** HISTORY per S-PURANDARE (single source: VERIFY the date)
-- **Refs:** S-PURANDARE (Vol. I, "Khan's envoy", p. 258)
+- **Basis:** HISTORY (5 September 1659 at Rajgad: Purandare and W-SAIBAI agree, checked session 23)
+- **Refs:** S-PURANDARE (Vol. I, "Khan's envoy", p. 258), W-SAIBAI
 - **Game:** none (family event: History note only)
 
 ### C-1659-NIMBALKAR · Bajaji Naik Nimbalkar held by Afzal Khan

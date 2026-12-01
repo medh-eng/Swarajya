@@ -18,7 +18,7 @@ from Sarkar's account (W-SARKAR-TIRUVADI, new: the night of 26 June 1677, the ch
 there in mid-July). New empire **`golconda`** (ally cards: Madanna and Akkanna, the Golconda Guns; indigo frame); deploys
 `buffAllBoth` (the Chhatrapati) and `buffCavalry` (Hambirrao, `isCavalry`); order `withdraw` (Ganimi Kava). Balance
 **64.3%**. Hambirrao is kept out of Tiruvadi (CONTESTED #35: Gujarat raid or the south?). **Art batch 19** supplies the first eight **Durg** paintings. Needs Pon: merge PR #11; play Umrani → Nesari →
-coronation → Tiruvadi; paint Batches 17, 20 and 21 (Batch 19 reviewed, session 23); decide D-31; Gate 1 phone playtest.
+coronation → Tiruvadi; paint Batches 17, 20 and 21 (Batch 19 reviewed, session 23); **Session 23 research:** the Act I VERIFY pass is done; the 1648 Purandar fight against Fateh Khan is now HISTORY (Vaidya 1931, Sardesai), so `ch02_purandar1648` is unblocked (planned); new CONTESTED #36–#38; decide D-31; Gate 1 phone playtest.
 
 Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal →
 Surat → Purandar (→ treaty) → Agra → Kondhana → Surat and Vani → Salher → Panhala by Night → Umrani (→ Nesari →

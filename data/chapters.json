@@ -95,7 +95,7 @@
       "act": "act1",
       "order": 2,
       "phase": 2,
-      "status": "blocked",
+      "status": "planned",
       "title": "Purandar, 1648",
       "titleMr": "पुरंदर, १६४८",
       "date": "1648",
@@ -111,7 +111,7 @@
       "refs": [
         "C-1648-SHAHAJI"
       ],
-      "invented": "Blocked: the Fateh Khan battle is VERIFY in the chronology. Do not build until a primary source is found."
+      "invented": "Unblocked 1 Dec 2026 (session 23): Fateh Khan's defeat near Purandar rests on Vaidya 1931 and Sardesai (C-1648-SHAHAJI). Not printed: which Bijapur officer fell (CONTESTED #37); Baji Pasalkar's death (VERIFY); troop numbers (D-04)."
     },
     {
       "id": "ch03_jaoli",

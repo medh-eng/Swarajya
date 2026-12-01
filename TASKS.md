@@ -38,7 +38,7 @@
       the Bhet and 49% averaged over the nine Bhet outcomes. Try the new **Foe: Easy** button on the briefing
       if it still feels hard, and tell me which chapters still feel too hard.
 - [x] Torna and Rajgad as per the book (D-19, D-20), 24 Nov 2026.
-- [ ] Claude: online research pass on the VERIFY items and unchecked chronology rows (D-22); ask Pon for specific book pages only for CONTESTED #27-#28 if online sources cannot settle them.
+- [x] Claude: online research pass on the **Act I** VERIFY items (D-22), session 23: see "Session 23 research" below. Acts II–IV VERIFY items still to do.
 - [x] Rewrite `ch01_torna` objective as a take-hold-fortify race now that the Gad mechanic and `capture` objective exist (25 Nov 2026, Phase 1 step 5).
 - [x] Name: YUDDH: Swarajya (D-14). Dadoji as teacher (D-15). English edition; Sangamner kept (D-16).
 - [x] Repo `medh-eng/Swarajya` created; Gemini report re-sent and reviewed.
@@ -294,3 +294,18 @@ Every step: engine code behind `isSwarajyaRules`, an AI value, a rules test, a g
       `decks.json`, checked with the harness.
     - Known: Pratapgad's Strike-versus-Guard Bhet outcome is 26% by design (you struck into a guarded man).
     - Still to do: phone playtest of the new Pratapgad deck (desktop only so far), then Gate 1 with Pon.
+
+## Session 23 research (1 Dec 2026): Act I VERIFY pass
+- [x] **Purandar 1648 (Fateh Khan) settled as HISTORY** (Vaidya 1931 + Sardesai; Shirwal parwana of 10 Aug 1649).
+      `ch02_purandar1648` is now **planned** (was blocked). Officer who fell: CONTESTED #37; Baji Pasalkar's death: VERIFY.
+- [x] Shahaji's release: 16 May 1649 (Jedhe, Sardesai, Vaidya) vs Sarkar's Dec 1649: CONTESTED #36; print "1649".
+- [x] Kalyan and Bhiwandi **October 1657** and Mahuli **January 1658**: HISTORY (month only; days single-source).
+- [x] Kondhana retaken **August 1657**: HISTORY. Saibai died **5 Sep 1659**: HISTORY.
+- [x] Supa: three different dates (1647 / 1649–52 / 1656): CONTESTED #38, not printed.
+- [x] Javli 1647 succession: Sardesai says 1648; year stays unprinted. Pratapgad: print "1656" only.
+- [x] CONTESTED #28: Sambhaji fell at Kanakgiri with Afzal in command (HISTORY); year 1655/1656 and intent contested.
+- [x] CONTESTED #27: still split on Baji More; note added that the "More who escaped to Bijapur" may be Prataprao More.
+- [ ] Claude (later): build `ch02_purandar1648` (survive at Purandar; foe Fateh Khan); it needs an art prompt for
+      Fateh Khan and a Purandar 1648 battlefield (the Purandar Durg `durg_purandar` already exists).
+- [ ] Claude: same research pass for Acts II–IV VERIFY items (Chakan Rajput officers, Suryaji at the Kalyan gate,
+      Prataprao at Vani, Hiroji's decoy, Hambirrao in 1677).

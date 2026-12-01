@@ -138,3 +138,4 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 - [ ] Gate 4 — Act V, Duel, challenges
 - [ ] Release — Google Play
 - [x] Batch 19 Durg tiles reviewed (session 23); prompt sheets 20 and 21 written (the last nineteen Durgs).
+- [x] Online research pass, Act I VERIFY items (session 23): Purandar 1648 unblocked; 6 dates upgraded; CONTESTED #36–#38 added, #27–#28 updated.

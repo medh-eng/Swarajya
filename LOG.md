@@ -1277,3 +1277,21 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   `durg_vani_column`, `durg_salher`, `durg_panhala_slope`, `durg_umrani_ring`. Every fact from the chronology entries
   named in each Basis line. After 20 and 21 every built chapter has both Durgs painted.
 - Checks: docs and prompt sheets only, no code change; `node scripts/check-refs.mjs` OK.
+
+## 1 Dec 2026 · session 23 (cont.) · Claude · online research pass, Act I VERIFY items (D-22)
+- **Purandar, 1648 (C-1648-SHAHAJI): VERIFY → HISTORY.** C. V. Vaidya, *Shivaji the Founder of Maratha Swaraj* (1931,
+  ch. IX; W-VAIDYA-1931): Fateh Khan besieged Purandar and was beaten by a sally, a lieutenant of his killed; Kavji
+  scattered a force at Shirwal; confirmed by a Bijapur parwana to the Shirwal deshmukh dated 10 Aug 1649 (he also
+  uses the Shivabharat, warning that its battle detail is epic). Sardesai (W-SARDESAI-NH1): attack from the Shirwal
+  camp, one officer killed, Fateh Khan routed. Sarkar is silent on the fight. `ch02_purandar1648` → **planned**.
+  New CONTESTED #36 (release 16 May vs Dec 1649), #37 (which Bijapur officer fell; Baji Pasalkar's death unconfirmed).
+- **Dates upgraded to HISTORY:** Kalyan/Bhiwandi October 1657 (Purandare + Sardesai), Mahuli January 1658 (Purandare
+  + W-MAHULI + Sarkar's order), Kondhana retaken August 1657 (Purandare + W-SWARAJYA-AFZAL), Saibai's death
+  5 Sep 1659 (Purandare + W-SAIBAI). Exact days that rest on one source stay unprinted.
+- **Contested:** Supa (Purandare 1656 / Sardesai 1649–52 / Sarkar 1647) → #38. Javli succession year 1647 vs 1648
+  (Sardesai) noted. #28: Sambhaji's death at Kanakgiri under Afzal's command now HISTORY, year and intent contested.
+  #27: still split on Baji More; Sardesai's Prataprao More escaping to Bijapur may be the source of the confusion.
+- Sources added: W-VAIDYA-1931, W-SARDESAI-NH1, W-SARKAR-CH2, W-SARKAR-P36, W-SWARAJYA-AFZAL, W-SAIBAI, W-MAHULI,
+  W-SAMBHAJI-ELDER, W-JAVLI-CAMPAIGN.
+- Checks: `npm test` 240 passed / 19 skipped (golden and check-refs included), `npx tsc --noEmit`, `npm run build`.
+  No game code or card text changed (history files, chapters.json status only), so no playtest needed.
