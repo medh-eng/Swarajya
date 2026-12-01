@@ -13,32 +13,6 @@
   },
   "cards": [
     {
-      "id": "sw_chhatrapati",
-      "name": "Chhatrapati Shivaji Maharaj",
-      "sub": "Chhatrapati",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 8,
-      "op": 2,
-      "atk": 6,
-      "hp": 8,
-      "range": "melee",
-      "kw": [
-        "veg",
-        "raksha"
-      ],
-      "deploy": "buffAllBoth",
-      "text": "Vega, Raksha. Deploy — all your units get +1 attack and +1 health.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1674-CORONATION"
-      ],
-      "phase": 3,
-      "_engine": "NEW deploy buffAllBoth",
-      "_art": "PROMPTS-BATCH16 #1"
-    },
-    {
       "id": "sw_herkari",
       "name": "Herkari",
       "sub": "Scout",
@@ -78,24 +52,6 @@
       "_engine": "cost reduction for the next unit of class mavla: small new effect (Phase 1)"
     },
     {
-      "id": "sw_ganimi_kava",
-      "name": "Ganimi Kava",
-      "sub": "The Hill War",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 2,
-      "target": "enemyUnit",
-      "text": "Deal 2 damage to an enemy unit, then return one of your units from the Yudhbhumi to your Rajya line.",
-      "rarity": "common",
-      "basis": "GENERIC",
-      "refs": [
-        "C-1661-UMBERKHIND"
-      ],
-      "phase": 2,
-      "_engine": "NEW order effect",
-      "_art": "PROMPTS-BATCH18 #6"
-    },
-    {
       "id": "sw_gad_sindhudurg",
       "name": "Sindhudurg",
       "sub": "Sea Fort",
@@ -132,31 +88,6 @@
       "phase": 4,
       "_engine": "NEW type gad",
       "_art": "PROMPTS-BATCH17 #2"
-    },
-    {
-      "id": "sw_hambirrao",
-      "name": "Hambirrao Mohite",
-      "sub": "Senapati",
-      "empire": "swarajya",
-      "type": "unit",
-      "cost": 5,
-      "op": 2,
-      "atk": 4,
-      "hp": 5,
-      "range": "melee",
-      "kw": [
-        "veg"
-      ],
-      "deploy": "buffCavalry",
-      "text": "Vega. Deploy — your cavalry get +1 attack.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1674-NESARI",
-        "C-X-ASHTAPRADHAN"
-      ],
-      "phase": 4,
-      "_art": "PROMPTS-BATCH16 #3"
     },
     {
       "id": "sw_galbat",
@@ -308,29 +239,6 @@
       "_engine": "NEW flag static"
     },
     {
-      "id": "as_sher_khan_lodi",
-      "name": "Sher Khan Lodi",
-      "sub": "Bijapur's Man in the South",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 6,
-      "op": 2,
-      "atk": 4,
-      "hp": 6,
-      "range": "melee",
-      "kw": [
-        "raksha"
-      ],
-      "text": "Raksha.",
-      "rarity": "legendary",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1677-TIRUVADI"
-      ],
-      "phase": 4,
-      "_art": "PROMPTS-BATCH16 #5"
-    },
-    {
       "id": "ei_revenge",
       "name": "Company Frigate",
       "sub": "English East India Company",
@@ -398,64 +306,6 @@
       "refs": [],
       "phase": 4,
       "_art": "PROMPTS-BATCH18 #5"
-    },
-    {
-      "id": "gk_madanna",
-      "name": "Madanna and Akkanna",
-      "sub": "Ministers of Golconda",
-      "empire": "neutral",
-      "type": "order",
-      "cost": 2,
-      "kosha": 2,
-      "draw": 1,
-      "text": "Ally — gain 2 Kosha and draw a card.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1677-GOLCONDA"
-      ],
-      "phase": 4,
-      "_art": "PROMPTS-BATCH16 #4"
-    },
-    {
-      "id": "gk_topkhana",
-      "name": "Golconda Guns",
-      "sub": "Allied Artillery",
-      "empire": "neutral",
-      "type": "unit",
-      "cost": 4,
-      "op": 1,
-      "atk": 3,
-      "hp": 4,
-      "range": "ranged",
-      "static": true,
-      "text": "Ally. Ranged. Cannot move to the Yudhbhumi.",
-      "rarity": "rare",
-      "basis": "HISTORY",
-      "refs": [
-        "C-1677-GOLCONDA"
-      ],
-      "phase": 4,
-      "_art": "PROMPTS-BATCH16 #6 (optional)"
-    },
-    {
-      "id": "sw_ashta_pradhan",
-      "name": "The Council of Eight",
-      "sub": "Ashta Pradhan",
-      "empire": "swarajya",
-      "type": "order",
-      "cost": 3,
-      "draw": 2,
-      "kosha": 1,
-      "text": "Draw 2 cards and gain 1 Kosha.",
-      "rarity": "epic",
-      "basis": "HISTORY",
-      "refs": [
-        "C-X-ASHTAPRADHAN",
-        "C-1674-CORONATION"
-      ],
-      "phase": 3,
-      "_art": "PROMPTS-BATCH16 #2"
     },
     {
       "id": "sw_sidhoji",

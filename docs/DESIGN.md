@@ -160,7 +160,7 @@ Salher: Moropant and Suryarao Kakade on turn 3, Prataprao Gujar on turn 5, both 
 | `jaoli` | The Mores of Jaoli | Dark teak | Forest ambushers, Raksha | none (neutral frame) |
 | `siddi` | Siddis of Janjira | Sea-worn timber | Galleys, island fort | none |
 | `english` | English East India Co. | Ship's oak and brass | Factory guards, a frigate | none |
-| `golconda` | Qutb Shahi (ally) | Turquoise and gold | Ally cards in Act V only | n/a |
+| `golconda` | Qutb Shahi (ally) | Indigo, ivory and gold (as painted in batch 16) | Ally cards in Act V only | n/a |
 
 Enemy factions use YUDDH's neutral empire with their own card prefixes (as YUDDH does for Nandas,
 Seleucids, Ghurids): `as_`, `mg_`, `jm_`, `sd_`, `ei_`, `gk_`. Swarajya is a full empire (`sw_`).
@@ -309,3 +309,11 @@ finishes the earlier ones, and a video ad offered around each download.
   (D-33): watch 4, two scripted guards (enemy turns 3 and 5), six baskets, Hiroji (`decoy`) and Madari (Raksha) in the
   hand; monsoon, so the Raje steps out one turn and leaves the next; out on turn 5 or 6. A card may borrow another's
   painting (`src/assets/card-art-alias.json`): `sw_raje_agra` shows `sw_shivaji` until batch 18 is painted.
+- 1 Dec 2026 (session 22): chapter 18 Rajyabhishek built as an interlude scene (`rajyabhishek`), shown after the Nesari
+  memorial: Umrani's `afterword` may now be a **list**, played in order (`['nesari', 'rajyabhishek']`), then Umrani's
+  `nextId` leads on to Tiruvadi. Chapter 19 Tiruvadi built as a **night pursuit** (`deadline` 12, Ratra, raider =
+  Swarajya; Sher Khan Lodi on the Bijapur Rajya line), following Sarkar (W-SARKAR-TIRUVADI: the night of 26 June, the
+  chase, his flight when the moon set; Shivaji at Tiruvadi in mid-July). 64.3% at Standard. New empire `golconda`
+  (ally cards only, indigo frame); deploys `buffAllBoth` (the Chhatrapati: other units +1/+1) and `buffCavalry`
+  (Hambirrao: other horsemen +1 attack, `isCavalry`); order `withdraw` (Ganimi Kava: the most wounded unit on the
+  Yudhbhumi falls back). Hambirrao kept out of Tiruvadi (CONTESTED #35) (D-34).

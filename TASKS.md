@@ -118,6 +118,19 @@ Engine copied at YUDDH 6f1c852; ruleset `'swarajya'`; check-refs in `npm test`; 
 workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content kept as scaffolding (D-17).
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
+## Session 22 (1 Dec 2026): batches 16 and 18 reviewed; chapters 18 and 19 built; art batch 19 written
+- [x] Batches 16 and 18 reviewed: all 12 cards and both battlefields fit their sheets and the dignity rules.
+- [x] Chapter 18 Rajyabhishek (scene after Nesari) and chapter 19 Tiruvadi (night pursuit, 64.3%) built.
+- [x] `art/PROMPTS-BATCH19.md` written: the first eight Durg paintings.
+- [ ] **Pon: merge PR #11.** Then play Umrani → Nesari → the coronation → Tiruvadi (Campaign → after Panhala).
+- [ ] **Pon: paint `art/PROMPTS-BATCH19.md`** (Durgs: `durg_mughal_camp`, `durg_bijapur_camp`, `durg_rajgad`,
+      `durg_pratapgad`, `durg_panhala`, `durg_purandar`, `durg_maratha_horse`, `durg_tiruvadi_camp`).
+- [ ] **Pon: paint `art/PROMPTS-BATCH17.md`** (still open: Khanderi, Sangamner, Raigad).
+- [ ] Claude, next: **chapter 20 Khanderi** once batch 17 is in (the navy cards of batch 18 are painted: `sw_daulat_khan`,
+      `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`; ships need the planned `ship` rules and `buffShips`/`shipsAtk`).
+- [ ] Claude: CONTESTED #35 (Hambirrao in June 1677: Mehendale or Sarkar on the Gujarat raid); Sher Khan's surrender
+      on 5 July (W-SOUTH only, VERIFY); a Durg batch 20 for the other nineteen Durgs (or aliases for near-duplicates).
+
 ## Session 20 (1 Dec 2026): chapters 15, 16, 17 built; art batches 16 and 17 written
 - [ ] **Pon: merge PR #11** (now carries the batch 14/15 art and chapters 15–17).
 - [ ] **Pon: please play Salher, Panhala by Night and Umrani** (Campaign → after Surat and Vani). After Umrani, win or
@@ -140,7 +153,7 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
       `sd_galiot`, `sw_ganimi_kava`).
 - [ ] **Pon: play Agra** (Campaign → after Purandar's treaty). It is a puzzle: if it is too easy or too hard, say so.
 - [x] Painted all six Batch 18 cards and removed the Agra Raje art alias.
-- [ ] Pon: review the Batch 16 and 18 paintings in PR #11.
+- [x] Batch 16 and 18 paintings reviewed (session 22).
 - [ ] Durg tokens `durg_agra_house` and `durg_agra_gate` draw the plain frame (no Durg is painted yet in any chapter).
 
 ## Session 18 (30 Nov 2026): chapters 13 and 14 built

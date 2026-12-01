@@ -7,7 +7,7 @@
 import { frontCap, isYuddhRules } from './ruleset';
 import { CARDS } from './cards';
 import {
-  allUnits, applyAction, canAttack, canFallback, canMove, canPlay, findUnit, isGadCard, koshaCost, other, strikeDamage, wouldRout
+  allUnits, applyAction, canAttack, canFallback, canMove, canPlay, findUnit, isCavalry, isGadCard, koshaCost, other, strikeDamage, wouldRout
 } from './rules';
 import { searchTurn } from './search';
 import type { AiLevel, CardDef, GameState, PlayerIndex, Target, Unit } from './types';
@@ -133,7 +133,9 @@ function orderValue(st: GameState, pIdx: PlayerIndex, entry: PlayOption): number
     const dmg = (entry.c.powerVsLegendary && CARDS[v.cardId]?.rarity === 'legendary')
       ? entry.c.powerVsLegendary
       : (entry.c.power ?? (id === 's_agni' ? 5 : 2));
-    return (dmg >= v.hp ? unitValue(v) + 2 : dmg * 0.6) + (entry.c.hqDamage ?? 0) * 0.5;
+    // Ganimi Kava: pulling a badly hurt man off the Yudhbhumi is worth a little more
+    const saved = entry.c.withdraw && st.front.owner === pIdx && st.front.units.some(u => u.hp * 2 <= u.maxHp) ? 1.5 : 0;
+    return (dmg >= v.hp ? unitValue(v) + 2 : dmg * 0.6) + (entry.c.hqDamage ?? 0) * 0.5 + saved;
   }
   if (id === 'm_sindhu_nauka') return st.front.owner !== other(pIdx) && p.support.filter(u => u.canAct && !u.moved).length >= 1 ? 6.5 : 0;
   if (id === 'm_gaja_sandhi') return (p.hq.maxHp - p.hq.hp) >= 6 ? 8 : (p.hand.length <= 5 ? 3 : 0);
@@ -190,6 +192,9 @@ function unitPlayScore(st: GameState, pIdx: PlayerIndex, entry: PlayOption): num
   if (c.deploy === 'gadDamageAll') st.players[other(pIdx)].support.forEach(u => { if (CARDS[u.cardId]?.type === 'gad') s += u.hp <= 2 ? 3 : 1.2; });
   // Suryaji Malusare: rallies every broken unit of his side at once
   if (c.deploy === 'rallyAll') s += 1.5 * allUnits(st, pIdx).filter(x => x.unit.routed).length;
+  // the Chhatrapati: +1/+1 to every unit of his side; Hambirrao: +1 attack to the cavalry
+  if (c.deploy === 'buffAllBoth') s += 1.6 * allUnits(st, pIdx).filter(x => !isGadCard(x.unit.cardId)).length;
+  if (c.deploy === 'buffCavalry') s += 1.1 * allUnits(st, pIdx).filter(x => isCavalry(x.unit)).length;
   if (st.players[other(pIdx)].support.length >= 3 && (c.hp ?? 0) <= 2) s -= 0.8;
   if (p.hand.length >= 8) s += 1;
   return s;

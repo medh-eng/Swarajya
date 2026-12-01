@@ -22,13 +22,14 @@ import { VANI } from '../src/campaign/vani';
 import { SALHER } from '../src/campaign/salher';
 import { PANHALA } from '../src/campaign/panhala';
 import { UMRANI } from '../src/campaign/umrani';
+import { TIRUVADI } from '../src/campaign/tiruvadi';
 import { resolveBhet, BHET_STANCES } from '../src/engine/bhet';
 import { CARDS } from '../src/engine/cards';
 import { scenarioById, SWARAJYA_CAMPAIGN } from '../src/campaign/campaign';
 
 describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   it('every scenario builds a game from a non-empty deck on both sides', () => {
-    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND, LALMAHAL, SURAT, PURANDAR, AGRA, KONDHANA, VANI, SALHER, PANHALA, UMRANI]) {
+    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND, LALMAHAL, SURAT, PURANDAR, AGRA, KONDHANA, VANI, SALHER, PANHALA, UMRANI, TIRUVADI]) {
       expect(sc.playerDeck.length).toBeGreaterThan(0);
       expect(sc.enemyDeck.length).toBeGreaterThan(0);
       const st = sc.game(1);
@@ -56,8 +57,10 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     expect(VANI.nextId).toBe('ch15_salher');
     expect(SALHER.nextId).toBe('ch16_panhala');
     expect(PANHALA.nextId).toBe('ch17_umrani_nesari');
-    expect(UMRANI.nextId).toBeUndefined();
-    expect(UMRANI.afterword).toBe('nesari');
+    expect(UMRANI.nextId).toBe('ch19_tiruvadi');
+    expect(UMRANI.afterword).toEqual(['nesari', 'rajyabhishek']);
+    expect(TIRUVADI.nextId).toBeUndefined();
+    expect(scenarioById('ch19_tiruvadi')).toBe(TIRUVADI);
     expect(scenarioById('ch15_salher')).toBe(SALHER);
     expect(scenarioById('ch16_panhala')).toBe(PANHALA);
     expect(scenarioById('ch17_umrani_nesari')).toBe(UMRANI);
@@ -76,7 +79,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   });
 
   it('is reachable as its own campaign, in chapter order', () => {
-    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat', 'ch11_purandar', 'ch12_agra', 'ch13_kondhana', 'ch14_vani', 'ch15_salher', 'ch16_panhala', 'ch17_umrani_nesari']);
+    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat', 'ch11_purandar', 'ch12_agra', 'ch13_kondhana', 'ch14_vani', 'ch15_salher', 'ch16_panhala', 'ch17_umrani_nesari', 'ch19_tiruvadi']);
   });
 
   it('ch01_torna starts with Bijapur’s fort already on the board, waiting to be captured', () => {
@@ -265,6 +268,17 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     allIdsDefined(UMRANI);
     expect(UMRANI.playerDeck).toContain('sw_pani_band');
     expect(UMRANI.enemyDeck).toContain('as_bahlol_khan');
-    expect(UMRANI.afterword).toBe('nesari');
+    expect(UMRANI.afterword).toContain('nesari');
+  });
+
+  it('ch19_tiruvadi: a night pursuit of Sher Khan Lodi, with Golconda allies and the Chhatrapati', () => {
+    const st = TIRUVADI.game(1);
+    expect(st.objective).toEqual({ type: 'deadline', turns: 12 });
+    expect(st.night).toBe(true);
+    expect(st.players[1].empire).toBe('adilshahi');
+    expect(st.players[1].support.map(u => u.cardId)).toContain('as_sher_khan_lodi');
+    allIdsDefined(TIRUVADI);
+    expect(TIRUVADI.playerDeck).toEqual(expect.arrayContaining(['gk_madanna', 'gk_topkhana', 'sw_chhatrapati', 'sw_ashta_pradhan']));
+    expect(CARDS.gk_madanna.empire).toBe('golconda');
   });
 });

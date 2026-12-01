@@ -482,7 +482,7 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Event:** After the death of Ali Adil Shah II left Bijapur divided, Shivaji agreed terms with Abul Hasan Qutb Shah of Golconda through his ministers Madanna and Akkanna, was received in Hyderabad, and marched south with Golconda's support (money and artillery are mentioned).
 - **Basis:** HISTORY (army sizes: do not use)
 - **Refs:** W-SOUTH, W-DNA-GINGEE, W-HERO-CHRONO
-- **Game:** `ch19_dakshin` briefing; cards `gk_madanna`, `gk_topkhana`
+- **Game:** `ch19_tiruvadi` briefing; ally cards `gk_madanna`, `gk_topkhana`
 
 ### C-1677-GINGEE · Gingee
 - **Date:** May 1677
@@ -496,14 +496,14 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Event:** Shivaji left a force to besiege Vellore, one of the strongest forts in the south, with a wet ditch and four lines of walls. The Marathas built two small forts on the hill above it (Sajra and Gojra) to bombard it. After a siege of fourteen months its commandant Abdullah Khan surrendered on terms; the English records mention a payment to him. Shivaji had already gone home.
 - **Basis:** HISTORY (fall in August 1678; the exact day differs)
 - **Refs:** W-HERO-CHRONO, W-SAHASA-SOUTH, W-SARKAR-VELLORE, W-INDCULT-VELLORE, W-SAJRA
-- **Game:** campaign map: Vellore lit after `ch19_dakshin`
+- **Game:** campaign map: Vellore lit after `ch19_tiruvadi`; `ch19_tiruvadi` briefing (the siege was under way)
 
 ### C-1677-TIRUVADI · Tiruvadi
 - **Date:** 26 June 1677
-- **Event:** The Bijapur commander Sher Khan Lodi was defeated near Tiruvadi and put to flight. (A blog says he had the support of the French at Pondicherry: VERIFY.)
-- **Basis:** HISTORY
-- **Refs:** W-SOUTH, W-SAHASA-SOUTH
-- **Game:** `ch19_dakshin` (field battle); card `as_sher_khan_lodi`
+- **Event:** The Bijapur commander Sher Khan Lodi was defeated near Tiruvadi and put to flight. (A blog says he had the support of the French at Pondicherry: VERIFY.) Sarkar, from the Madras factory letters, gives the shape of it: Shivaji had laid siege to Vellore in mid-May; on the night of 26 June Sher Khan tried to slip away from the fort of Tiruvadi (west of Cuddalore) towards the coast; the Maratha horse found out, gave chase and drove him into a wood on the road, where a body of his horsemen held up the pursuers for a time; when the moon set he got away south with part of his cavalry and his elephants, still pursued. Tiruvadi fort held out under his father-in-law, and about the middle of July Shivaji came there in person to finish it. (That Sher Khan surrendered on 5 July: W-SOUTH only, VERIFY.)
+- **Basis:** HISTORY (date and outcome: W-SOUTH, W-SAHASA-SOUTH, W-SARKAR-TIRUVADI; the night chase and Shivaji's coming in July: W-SARKAR-TIRUVADI, which cites two letters from Shivaji's camp in the Fort St. George records). No numbers (D-04).
+- **Refs:** W-SOUTH, W-SAHASA-SOUTH, W-SARKAR-TIRUVADI
+- **Game:** `ch19_tiruvadi` (a night pursuit, `deadline`); card `as_sher_khan_lodi`
 
 ### C-1678-RETURN · Home from the south
 - **Date:** reached Panhala in March 1678 (Sarkar; the ChatGPT report says April 1678)

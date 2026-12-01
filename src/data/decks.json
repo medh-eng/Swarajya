@@ -920,5 +920,23 @@
 "as_gaja*2",
 "as_fazl_khan*1"
 ]
+},
+"ch19_tiruvadi": {
+"player": [
+"sw_shiledar*4",
+"sw_bargir*4",
+"sw_mavla*2",
+"sw_havaldar*2",
+"sw_ganimi_kava*2",
+"gk_madanna*2",
+"gk_topkhana*1",
+"sw_ashta_pradhan*1",
+"sw_chhatrapati*1"
+],
+"enemy": [
+"as_hasham*8",
+"as_gaja*2",
+"y_kavach*1"
+]
 }
 }

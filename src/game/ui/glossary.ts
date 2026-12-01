@@ -80,6 +80,10 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
   if (c.dhuanFront) out.push({ icon: 'dhuan', title: 'DHUAN', body: 'Hidden: an enemy cannot strike or target it until it strikes first.' });
   if (c.deploy === 'disarmDraw') out.push({ icon: 'yantra', title: 'SCOUT', body: 'When he is deployed, every hidden enemy Yantra is found out and spent without effect. Then you draw a card.' });
   if (c.deploy === 'rallyAll') out.push({ icon: 'deploy', title: 'RALLY', body: 'When he is deployed, every unit of yours that has broken and fled rallies at once and may fight this turn.' });
+  if (c.deploy === 'buffAllBoth') out.push({ icon: 'deploy', title: 'CHHATRAPATI', body: 'When he is deployed, every other unit of yours gets +1 attack and +1 health.' });
+  if (c.deploy === 'buffCavalry') out.push({ icon: 'deploy', title: 'SENAPATI', body: 'When he is deployed, every other cavalry unit of yours gets +1 attack.' });
+  if (c.withdraw) out.push({ icon: 'charge', title: 'GANIMI KAVA', body: 'After the strike, your most wounded unit on the Yudhbhumi falls back to your Rajya line, if there is room.' });
+  if (c.empire === 'golconda') out.push({ icon: 'kosha', title: 'ALLY', body: 'Sent by Golconda, Shivaji\'s ally in the march south of 1677.' });
   if (c.surgeAll) out.push({ icon: 'charge', title: 'UP AND STRIKE', body: 'This turn any of your units may advance to the Yudhbhumi and strike in the same turn, as if it were cavalry.' });
   if (c.lull) out.push({ icon: 'dhuan', title: 'THE WATCH', body: `Lowers the guards' watch by ${c.lull}. When the watch is 0 they no longer search what leaves the house.` });
   if (c.watch) out.push({ icon: 'raksha', title: 'ON GUARD', body: `When it takes its post the watch rises by ${c.watch}. It keeps to its post and never leaves it.` });

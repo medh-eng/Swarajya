@@ -4,7 +4,7 @@
    worker for the AI, and in node for tests and balance runs.
    ============================================================ */
 
-export type EmpireId = 'maurya' | 'gupta' | 'chalukya' | 'chola' | 'rajput' | 'swarajya' | 'adilshahi' | 'jaoli' | 'mughal' | 'neutral';
+export type EmpireId = 'maurya' | 'gupta' | 'chalukya' | 'chola' | 'rajput' | 'swarajya' | 'adilshahi' | 'jaoli' | 'mughal' | 'golconda' | 'neutral';
 export type PlayerIndex = 0 | 1;
 /** 'ganim' (DESIGN 3.3, strike and fade / ganimi kava): Swarajya rules only. After this unit attacks,
     its owner may pull it back to the Rajya line at no Kosha cost (if there is room) — see the
@@ -19,7 +19,7 @@ export type GadEffect = 'kosha1' | 'drawEvery2' | 'rakshaHp' | 'durgWard' | 'shi
 export type Range = 'melee' | 'ranged';
 export type AiLevel = 'easy' | 'normal' | 'hard' | 'search';
 export type Line = 'support' | 'front';
-export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw' | 'gadDamageAll' | 'rallyAll';
+export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw' | 'gadDamageAll' | 'rallyAll' | 'buffAllBoth' | 'buffCavalry';
 export type YantraTrigger = 'onEnemyDeploy' | 'onHQAttack' | 'onUnitAttack' | 'onEnemyAdvance';
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary';
 
@@ -91,6 +91,8 @@ export interface CardDef {
   surgeAll?: boolean;
   /** Swarajya (orders, `raid`): extra plunder when your side holds the Yudhbhumi (the Chauth Letter) */
   plunderFront?: number;
+  /** Swarajya (orders): after the order, your most wounded unit on the Yudhbhumi falls back to your Rajya line (Ganimi Kava) */
+  withdraw?: number;
   /** Swarajya (orders, `escape`): lowers the guards' watch by this much (the baskets of sweets, Agra) */
   lull?: number;
   /** Swarajya (units, `escape`): raises the guards' watch by this much when it arrives (a new guard on the house) */

@@ -43,6 +43,7 @@ import { VANI } from './vani';
 import { SALHER } from './salher';
 import { PANHALA } from './panhala';
 import { UMRANI } from './umrani';
+import { TIRUVADI } from './tiruvadi';
 
 export interface CampaignNode {
   scenario: Scenario;
@@ -130,7 +131,8 @@ export const SWARAJYA_CAMPAIGN: CampaignNode[] = [
   { scenario: VANI, face: 'sw_chauth', blurb: 'Bring the plunder of Surat home past Daud Khan.' },
   { scenario: SALHER, face: 'sw_gad_salher', blurb: 'Break the siege of Salher in open battle.' },
   { scenario: PANHALA, face: 'sw_kondaji', blurb: 'Climb Panhala in the dark and take it back.' },
-  { scenario: UMRANI, face: 'as_bahlol_khan', blurb: 'Ring Bahlol Khan on the dry plain, far from water.' }
+  { scenario: UMRANI, face: 'as_bahlol_khan', blurb: 'Ring Bahlol Khan on the dry plain, far from water.' },
+  { scenario: TIRUVADI, face: 'as_sher_khan_lodi', blurb: 'Ride down Sher Khan Lodi before he slips away in the dark.' }
 ];
 export const SWARAJYA: Campaign = {
   id: 'swarajya', kicker: 'ACT I · THE REBEL', title: 'Hindavi Swarajya', ground: 'torna', nodes: SWARAJYA_CAMPAIGN,

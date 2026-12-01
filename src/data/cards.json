@@ -80,6 +80,14 @@
       "color": "#9b2c2c",
       "glyph": "मु",
       "passive": "The imperial army of the Deccan: rich, patient, heavy in guns. (no passive yet)"
+    },
+    "golconda": {
+      "id": "golconda",
+      "name": "Golconda",
+      "capital": "Hyderabad",
+      "color": "#3b4a8c",
+      "glyph": "गो",
+      "passive": "The Qutb Shahi kingdom, an ally in the south (1677). Ally cards only."
     }
   },
   "empireOrder": [
@@ -4674,6 +4682,142 @@
       ],
       "static": true,
       "watch": 1
+    },
+    {
+      "id": "sw_chhatrapati",
+      "name": "Chhatrapati Shivaji Maharaj",
+      "sub": "Chhatrapati",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 8,
+      "op": 2,
+      "atk": 6,
+      "hp": 8,
+      "range": "melee",
+      "kw": [
+        "veg",
+        "raksha"
+      ],
+      "deploy": "buffAllBoth",
+      "text": "Vega, Raksha. Deploy — your other units get +1/+1.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1674-CORONATION"
+      ]
+    },
+    {
+      "id": "sw_ashta_pradhan",
+      "name": "The Council of Eight",
+      "sub": "Ashta Pradhan",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 3,
+      "draw": 2,
+      "kosha": 1,
+      "text": "Draw 2 cards and gain 1 Kosha.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-X-ASHTAPRADHAN",
+        "C-1674-CORONATION"
+      ]
+    },
+    {
+      "id": "sw_hambirrao",
+      "name": "Hambirrao Mohite",
+      "sub": "Senapati",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 5,
+      "op": 2,
+      "atk": 4,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "deploy": "buffCavalry",
+      "text": "Vega. Deploy — your cavalry get +1 attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1674-NESARI",
+        "C-X-ASHTAPRADHAN"
+      ]
+    },
+    {
+      "id": "gk_madanna",
+      "name": "Madanna and Akkanna",
+      "sub": "Ministers of Golconda",
+      "empire": "golconda",
+      "type": "order",
+      "cost": 2,
+      "kosha": 2,
+      "draw": 1,
+      "text": "Ally from Golconda. Gain 2 Kosha and draw a card.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1677-GOLCONDA"
+      ]
+    },
+    {
+      "id": "gk_topkhana",
+      "name": "Golconda Guns",
+      "sub": "Allied Artillery",
+      "empire": "golconda",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 3,
+      "hp": 4,
+      "range": "ranged",
+      "static": true,
+      "text": "Ally from Golconda. Ranged. Guns: cannot move to the Yudhbhumi.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1677-GOLCONDA"
+      ]
+    },
+    {
+      "id": "as_sher_khan_lodi",
+      "name": "Sher Khan Lodi",
+      "sub": "Bijapur's Man in the South",
+      "empire": "adilshahi",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 4,
+      "hp": 6,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. Bijapur's governor in the south.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1677-TIRUVADI"
+      ]
+    },
+    {
+      "id": "sw_ganimi_kava",
+      "name": "Ganimi Kava",
+      "sub": "The Hill War",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "target": "enemyUnit",
+      "text": "Deal 2 damage to an enemy unit. Your most wounded unit on the Yudhbhumi falls back.",
+      "rarity": "common",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1661-UMBERKHIND"
+      ],
+      "power": 2,
+      "withdraw": 1
     }
   ],
   "pendingArt": []

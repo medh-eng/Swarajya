@@ -1212,3 +1212,45 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
 - Painted all 12 cards and the Raigad Darbar and Tiruvadi backdrops. Included the optional Golconda Guns card.
 - Generated the WebPs, registered the cards and removed the temporary Agra portrait alias. The two batches are ready for Pon’s art review.
 - Verified the 14 master and WebP dimensions. TypeScript and the production build passed. The test suite reported 228 passed and 18 skipped. A Chromium campaign playtest opened Agra, loaded its new portrait and reached the board without console or page errors.
+
+## 1 Dec 2026 · session 22 · Claude · batches 16 and 18 reviewed; ch18 Rajyabhishek and ch19 Tiruvadi built; art batch 19
+- **Art review** (Pon's commit 234597c on PR #11): batch 16 (`sw_chhatrapati`, `sw_ashta_pradhan`, `sw_hambirrao`,
+  `gk_madanna`, `as_sher_khan_lodi`, optional `gk_topkhana`; battlefields `raigad_darbar`, `tiruvadi`) and batch 18
+  (`sw_raje_agra`, `sw_daulat_khan`, `sw_gurab`, `sw_gad_sindhudurg` square, `sd_galiot`, `sw_ganimi_kava`). All fit their
+  sheets: Shivaji in cream, saffron and gold (no green), no halo; the council small, faces turned; Golconda in indigo,
+  ivory and rose; Sher Khan unhurt, in command; the hall empty with the throne under the parasol; red plain, palmyras and
+  boulders at Tiruvadi; no deaths, no captives. Sizes 720×1008 / 720² webp, 2560×1440 battlefields.
+- **Cards ported** to `src/data/cards.json` (removed from the draft): `sw_chhatrapati` (deploy `buffAllBoth`),
+  `sw_ashta_pradhan` (draw 2, Kosha 1), `sw_hambirrao` (deploy `buffCavalry`), `gk_madanna` and `gk_topkhana` (new empire
+  `golconda`, indigo frame in `theme.ts`), `as_sher_khan_lodi` (empire adilshahi), `sw_ganimi_kava` (`power` 2 + new
+  `withdraw`). The Chhatrapati's and Ganimi Kava's card text shortened after the playtest showed it overflowing the box.
+- **Engine (Swarajya-only content; golden untouched):** `buffAllBoth` (other units +1/+1, Gads excluded), `buffCavalry`
+  (other horsemen +1 attack; new `isCavalry`: a class naming cavalry, or a charging class), order `withdraw`
+  (`withdrawWounded`: the most wounded unit on the Yudhbhumi falls back if the Rajya line has room). AI: `unitPlayScore`
+  for both deploys, `orderValue` bonus for a withdraw that saves a badly hurt unit. Glossary CHHATRAPATI, SENAPATI,
+  GANIMI KAVA, ALLY. `tests/tiruvadi.test.ts` (11).
+- **Chapter 18, Rajyabhishek**: `src/game/scenes/rajyabhishek.ts`, built like the Nesari scene: backdrop `raigad_darbar`,
+  the three paintings, text only from C-1674-CORONATION, C-X-ASHTAPRADHAN, C-1674-NESARI, C-1674-JIJABAI; the rites told,
+  not shown; CONTESTED #12 not on screen. `Scenario.afterword` may be a list (`Afterword` type); `main.ts` chains them.
+  Umrani: `afterword: ['nesari', 'rajyabhishek']`, `nextId: 'ch19_tiruvadi'`.
+- **Chapter 19, Tiruvadi** (`src/campaign/tiruvadi.ts`, chapters.json id renamed `ch19_dakshin` → `ch19_tiruvadi`):
+  research first. Sarkar ch. XII pp. 341–343 (W-SARKAR-TIRUVADI, new in SOURCES.md, from two letters written in Shivaji's
+  camp, Fort St. George records): on the night of 26 June Sher Khan tried to slip away from Tiruvadi fort; the Maratha horse
+  gave chase; a body of his horse held them in a wood; he got away when the moon set; Shivaji came there in mid-July.
+  Added to C-1677-TIRUVADI. So the chapter is a **night pursuit**: `deadline` 12, Ratra (raider Swarajya), Grishma, Sher
+  Khan on the Bijapur Rajya line; player deck shiledars, bargirs, mavlas, havaldars, Ganimi Kava ×2, Madanna ×2, Golconda
+  Guns, the Council of Eight and the Chhatrapati (costly, so he tends to come late, as in July: said in the History note as
+  INVENTED). First try **64.3%** over 300 at Standard (median turn 11): in band, kept. Hambirrao kept out (CONTESTED #35,
+  new: Yelburga in the south vs the Gujarat raid). History note `ch19_tiruvadi` with `otherSide`.
+- **Art batch 19** (`art/PROMPTS-BATCH19.md`): the first eight Durg paintings (square; the game cuts an arch and darkens
+  the top fifth and bottom quarter): `durg_mughal_camp` (5 chapters), `durg_bijapur_camp` (4), `durg_rajgad`,
+  `durg_pratapgad`, `durg_panhala` (no flag: both sides hold it), `durg_purandar`, `durg_maratha_horse`,
+  `durg_tiruvadi_camp`. They load by name through the card art list: no code change needed.
+- Checks: `npm test` 240 passed / 19 skipped (golden included), `npx tsc --noEmit`, `npm run build`. Real playtests
+  (headless Chrome 1600×900, playwright-core + system Chrome, script `/tmp/pt/ch19.cjs`, save seeded through Panhala):
+  (1) Umrani from the map node → "Close the ring" → ended turns to a DEFEAT on turn 10 → "Nesari" → epilogue → the Nesari
+  memorial → Continue → **the coronation scene** (hall, three paintings, text) → Continue → the **Tiruvadi briefing**;
+  zero console errors. The first run showed the Chhatrapati's card over the date line: layout fixed, run again, clean.
+  (2) Tiruvadi with save seeded through Umrani → briefing → "Ride him down" → first-move bot: the Golconda Guns on the
+  Rajya line, the Chhatrapati deployed on turn 8 → **VICTORY on turn 10** (Durg 20 → 0); zero console errors. The
+  briefing screenshot showed the Chhatrapati's text overflowing its box: shortened.

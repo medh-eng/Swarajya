@@ -759,6 +759,23 @@
       "otherSide": "For Bijapur, Umrani was a narrow escape for its army; at Nesari its general came back and the Maratha commander who had let him go was killed.",
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, p. 249 (W-SARKAR-NESARI, citing Narayan Shenvi's letter of 4 April 1674); the encyclopedia accounts of Umrani, Nesari and Prataprao Gujar (W-UMRANI, W-NESARI, W-PRATAPRAO); a history blog account (W-SAHASA-UMRANI). Chronology C-1673-UMRANI, C-1674-NESARI.",
       "epilogue": "In February 1674 Bahlol Khan came back."
+    },
+    "ch19_tiruvadi": {
+      "kicker": "TIRUVADI · DAKSHIN DIGVIJAYA · 1677",
+      "happened": "In early 1677, with Bijapur divided after the death of Ali Adil Shah II, Shivaji agreed terms with Abul Hasan Qutb Shah of Golconda through his ministers Madanna and Akkanna, was received at Hyderabad, and marched south with Golconda's support; money and artillery are mentioned. Gingee was handed over in May, and from mid-May Vellore was under siege. On the night of 26 June the Bijapur commander in the south, Sher Khan Lodi, tried to slip away from the fort of Tiruvadi, west of Cuddalore. The Maratha horse found out and gave chase; a body of his horsemen held them up for a time in a wood on the road, and when the moon set he got away south with part of his cavalry and his elephants, still pursued. Tiruvadi fort held out under his father-in-law until Shivaji came there in person about the middle of July.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Gingee, taken in 1677, later became the Maratha capital under Rajaram; Vellore fell after a long siege in August 1678."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the night chase of 26 June and the Chhatrapati's coming in July are one battle, and his card can arrive while the chase is on. Golconda's support is shown as two ally cards. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For Bijapur this was the loss of its hold on the far south: a divided court could not support its governor there against the Marathas and Golconda together.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. XII, pp. 341–343, from letters written in Shivaji's camp in the Fort St. George records (W-SARKAR-TIRUVADI); the encyclopedia account of the southern campaign (W-SOUTH); a history blog account (W-SAHASA-SOUTH); for Golconda and Gingee, W-DNA-GINGEE and W-ESAM-SOUTH. Chronology C-1677-GOLCONDA, C-1677-GINGEE, C-1677-VELLORE, C-1677-TIRUVADI.",
+      "epilogue": "In July the Chhatrapati came to Tiruvadi himself."
     }
   }
 }

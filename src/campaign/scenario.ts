@@ -5,6 +5,10 @@ import type { GameState } from '../engine/types';
 import type { BhetOdds, BhetOutcome, BhetStance, BhetWords } from '../engine/bhet';
 import { pick } from '../i18n';
 
+/** DESIGN 3.7: the scenes that can follow a battle whatever its result. A list plays them in
+    order (chapter 17: the Nesari memorial, then the chapter 18 interlude, the coronation). */
+export type Afterword = 'treaty' | 'nesari' | 'rajyabhishek';
+
 export interface DuelSide { name: string; hero: string; durg: string }
 
 /** DESIGN 3.5: a scenario that opens with a Bhet (parley) before the battle. The resolution
@@ -56,8 +60,8 @@ export interface Scenario {
   /** DESIGN 3.5: play a Bhet scene before the battle. Absent on most chapters. */
   bhet?: BhetConfig;
   /** a short scene after the battle, whatever its result (DESIGN 3.7: the treaty of Purandar;
-      chapter 17: the Nesari memorial). The battle's end screen then offers it as the way on, won or lost. */
-  afterword?: 'treaty' | 'nesari';
+      chapter 17: the Nesari memorial, then chapter 18, the coronation). The battle's end screen then offers it as the way on, won or lost. */
+  afterword?: Afterword | Afterword[];
   /** the battle that follows in the campaign, and the label of the victory button that leads to it */
   nextId?: string;
   nextLabel?: string;

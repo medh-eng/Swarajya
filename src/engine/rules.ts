@@ -580,6 +580,8 @@ export const RANK_NAMES = RULES.ranks;
 
 /** unit classes fast enough to advance and strike in the same turn (Yuddh rules) */
 const CHARGE_CLASSES = RULES.chargeClasses;
+/** a horseman: any unit whose class names cavalry (Shiledar, Bargir, a Sarnaubat's horse...), or one that charges */
+export const isCavalry = (u: { cardId: string }): boolean => /cavalry/i.test(CARDS[u.cardId]?.sub ?? '') || canCharge(u);
 export const canCharge = (u: { cardId: string }): boolean => CHARGE_CLASSES.has(CARDS[u.cardId]?.sub ?? '');
 export const isElephant = (u: { cardId: string }): boolean => /Elephant/.test(CARDS[u.cardId]?.sub ?? '');
 
@@ -747,6 +749,14 @@ function applyDeploy(st: GameState, pIdx: PlayerIndex, unit: Unit, line: Line): 
       });
       break;
     }
+    case 'buffAllBoth':
+      // Chhatrapati Shivaji Maharaj (Swarajya, after the coronation): every unit of his side +1/+1
+      allUnits(st, pIdx).forEach(x => { if (x.unit.uid === unit.uid || isGadCard(x.unit.cardId)) return; x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; });
+      break;
+    case 'buffCavalry':
+      // Hambirrao Mohite (Swarajya): the senapati's horse
+      allUnits(st, pIdx).forEach(x => { if (x.unit.uid !== unit.uid && isCavalry(x.unit)) x.unit.atk += 1; });
+      break;
     case 'elephantBuff':
       allUnits(st, pIdx).forEach(x => { if (isElephant(x.unit)) { x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; } });
       break;
@@ -773,6 +783,19 @@ export function escapeBlock(st: GameState, pIdx: PlayerIndex, a: Unit): string |
   if ((st.watch ?? 0) > 0) return `The guards still search every basket (watch ${st.watch})`;
   if (!st.players[0].support.some(u => CARDS[u.cardId]?.decoy)) return 'The empty bed would be noticed: someone must lie in it';
   return null;
+}
+
+/** Ganimi Kava: your most wounded unit on the Yudhbhumi falls back to your Rajya line (room allowing) */
+function withdrawWounded(st: GameState, pIdx: PlayerIndex): void {
+  if (st.front.owner !== pIdx || !st.front.units.length) return;
+  const p = st.players[pIdx];
+  if (p.support.length >= 4) return;
+  const u = [...st.front.units].sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp) || a.hp - b.hp)[0];
+  st.front.units.splice(st.front.units.indexOf(u), 1);
+  p.support.push(u);
+  if (!st.front.units.length) st.front.owner = null;
+  log(st, `${u.name} falls back to the Rajya line.`, pIdx);
+  pushEvent(st, { t: 'fallback', owner: pIdx, uid: u.uid });
 }
 
 function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: Target | null): void {
@@ -835,6 +858,8 @@ function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: T
       if (c.draw) draw(st, pIdx, c.draw);
       if (c.dharma) shiftDharma(st, pIdx, c.dharma, 'an honest account');
       if (c.lull && pIdx === 0) shiftWatch(st, -c.lull);
+      // Ganimi Kava (Swarajya): strike, then pull the most wounded man off the Yudhbhumi
+      if (c.withdraw && isSwarajyaRules(st.rules)) withdrawWounded(st, pIdx);
       if (c.plunder && pIdx === 0) addPlunder(st, c.plunder + (c.plunderFront && st.front.owner === 0 ? c.plunderFront : 0));
     }
   }

@@ -166,6 +166,7 @@ How it is used (also in CLAUDE.md):
 | W-ESAM-SOUTH | eSamskriti, "Dakshin Digvijaya" (cites Sabhasad, Mehendale) — https://www.esamskriti.com/essays/textfile/13_8314_9415.txt | fair |
 | W-HERO-CHRONO | Blog, "Shivaji's Karnatak expedition: chronology and route" (follows Sarkar) — https://hero-for-modern-india.blogspot.com/2009/02/shivajis-karnatak-expedition.html | weak (blog; check Sarkar) |
 | W-SAHASA-SOUTH | Sahasa, "The Karnatak Campaign" — https://sahasa.in/2021/09/03/on-the-history-trail-the-karnatak-campaign-forts-of-gingee-and-vellore-captured-by-chhatrapati-shivaji-maharaj | weak (blog) |
+| W-SARKAR-TIRUVADI | Jadunath Sarkar, *Shivaji and His Times*, ch. XII §10, pp. 341–343 ("Contest with Sher Khan for Vellore and Tiruvadi"), citing Factory Records, Fort St. George vol. 27 (letters from Shivaji's camp, 27 June and 16 July 1677) — Wikisource transcription | good (scholarship on primary letters) |
 | W-ESAM-PART3 | eSamskriti, "Chhatrapati Shivaji: the king who cared for his people, part 3" — https://esamskriti.com/e/History/Indian-History/CHHATRAPATI-SHIVAJI-~-THE-KING-WHO-CARED-FOR-HIS-PEOPLE-Part-3-1.aspx | fair |
 | W-VEDANTU-SOUTH | Vedantu Q&A on the southern campaign — https://www.vedantu.com/question-answer/chhatrapati-shivaji-maharaj-launched-southern-class-10-social-science-cbse-5fe98c2fa729973d3f92738f | **weak** |
 | W-BHUPAL | Wikipedia, "Battle of Bhupalgarh" — https://en.wikipedia.org/wiki/Battle_of_Bhupalgarh | fair |

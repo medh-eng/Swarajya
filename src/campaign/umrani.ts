@@ -37,7 +37,9 @@ export const UMRANI: Scenario = {
   winText: turn => `By turn ${turn} Bahlol Khan's camp can hold no longer, and he asks for terms. Prataprao lets him go on his promise never to attack again. When the news reaches the Raje, he is displeased.`,
   loseText: 'The Bijapur army fights its way to the water and the ring is broken. Bahlol Khan marches away free.',
   goLabel: 'Close the ring',
-  afterword: 'nesari',
+  // chapter 17 part 2, then chapter 18 (the coronation interlude), then on to Tiruvadi
+  afterword: ['nesari', 'rajyabhishek'],
+  nextId: 'ch19_tiruvadi',
   nextLabel: 'Nesari',
   playerDeck, enemyDeck,
   // unreviewed Marathi, same status as the vertical slice's (Q-05) — see src/i18n.ts
