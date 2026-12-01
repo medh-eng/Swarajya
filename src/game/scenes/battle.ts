@@ -36,7 +36,7 @@ import { canFullscreen, toggleFullscreen } from '../fullscreen';
 import { DurgView, HandCard, TOKEN_DH, TOKEN_DW, TokenView, drawDiyas, stopTweens } from '../cards/views';
 import { makeButton } from '../ui/button';
 import { glossPanel, inspectOverlay, type InspectExtra } from '../ui/inspect';
-import { glossFor, khindText, raidText, ratraText } from '../ui/glossary';
+import { escapeText, glossFor, khindText, raidText, ratraText } from '../ui/glossary';
 import { epiloguePanel, historyPanel } from '../ui/historyPanel';
 import { historyOf } from '../../data';
 import { loadArt, loadBattlefield, orTimeout } from '../../assets/manifest';
@@ -515,7 +515,7 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
     const t3 = new Text({ text: sc.briefing, style: { fontFamily: fontFor(sc.briefing, FONT_STORY), fontWeight: '500', fontSize: Math.round(30 * k), fill: INK.creamBright, wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(42 * k) } });
     const t4 = new Text({ text: sc.objective, style: { fontFamily: fontFor(sc.objective, FONT_STORY), fontWeight: '500', fontSize: Math.round(27 * k), fontStyle: fontFor(sc.objective, FONT_STORY) === FONT_STORY ? 'italic' : 'normal', fill: INK.gold, wordWrap: true, wordWrapWidth: wrap } });
     const ss = SEASONS[st.season ?? 'sharad'];
-    const khindLine = (isKhind(st) ? `\nKHIND · THE PASS\n${khindText(frontCap(st))}` : '') + (isNight(st) ? `\nRATRA · NIGHT\n${ratraText(st.nightRaider)}` : '') + (st.objective.type === 'raid' ? `\nRAID · PLUNDER\n${raidText()}` : '');
+    const khindLine = (isKhind(st) ? `\nKHIND · THE PASS\n${khindText(frontCap(st))}` : '') + (isNight(st) ? `\nRATRA · NIGHT\n${ratraText(st.nightRaider)}` : '') + (st.objective.type === 'raid' ? `\nRAID · PLUNDER\n${raidText()}` : '') + (st.objective.type === 'escape' ? `\nESCAPE · THE WATCH\n${escapeText()}` : '');
     const t5 = new Text({ text: `${ss.name.toUpperCase()} · ${ss.english.toUpperCase()}\n${ss.rule}${khindLine}`, style: { fontFamily: FONT_BODY, fontSize: Math.round(24 * k), fontWeight: '700', fill: SEASON_TINT[st.season ?? 'sharad'], wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(32 * k) } });
     t2.style.fontSize = L.phone ? 76 : 86;
     while (t2.width > (L.phone ? W - tx - 24 : W - tx - 40) && +t2.style.fontSize > 48) t2.style.fontSize = +t2.style.fontSize - 2; // long titles step down to fit
@@ -642,6 +642,16 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
       const o = state.objective;
       const before = raidTag.text;
       raidTag.text = `PLUNDER ${Math.min(state.plunder ?? 0, o.plunder)} / ${o.plunder}  ·  TURN ${Math.min(state.turn, o.turns)} / ${o.turns}`;
+      raidTag.style.fontSize = fsz(21);
+      raidTag.position.set(seasonChip.x, seasonChip.y - (L.phone ? 40 : 46));
+      raidTag.visible = true;
+      if (!instant && before && before !== raidTag.text) { gsap.killTweensOf(raidTag.scale); raidTag.scale.set(1.25); gsap.to(raidTag.scale, { x: 1, y: 1, duration: 0.5, ease: 'back.out(2)' }); }
+    }
+    // DESIGN 3.6 `escape`: the guards' watch and the clock
+    if (!duel && state.objective.type === 'escape') {
+      const o = state.objective;
+      const before = raidTag.text;
+      raidTag.text = `WATCH ${state.watch ?? 0}  ·  TURN ${Math.min(state.turn, o.turns)} / ${o.turns}`;
       raidTag.style.fontSize = fsz(21);
       raidTag.position.set(seasonChip.x, seasonChip.y - (L.phone ? 40 : 46));
       raidTag.visible = true;
@@ -1170,6 +1180,15 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
           const t = durg[e.owner];
           if (a) await strike(a, t.x, t.y, CARDS[a.cardId].range === 'ranged');
           if (e.dmg > 0) { audio.play('fortHit'); shake(14); } else { audio.play('yantra'); }
+          break;
+        }
+        case 'escape': {
+          // DESIGN 3.6 `escape` (Agra): the Raje goes out past the gate, unseen; no blow, no shake
+          const v = tokens.get(e.uid), t = durg[1];
+          if (v) {
+            audio.play('march');
+            await gsap.to(v, { x: t.x, y: t.y, alpha: 0, duration: 0.9, ease: 'power1.inOut' });
+          }
           break;
         }
         case 'order': {

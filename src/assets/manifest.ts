@@ -10,9 +10,14 @@
 import { Assets, Texture } from 'pixi.js';
 
 import delivered from './card-art.json';
+import aliasJson from './card-art-alias.json';
 
 /** ids of paintings that have been delivered (written by scripts/convert-assets.mjs) */
 export const CARD_ART: string[] = delivered as string[];
+/** cards that borrow another card's painting until they have their own (card-art-alias.json) */
+const ALIAS = aliasJson as Record<string, string>;
+/** the painting a card shows: its own, or the one it borrows */
+export const paintOf = (id: string): string => (Object.prototype.hasOwnProperty.call(ALIAS, id) && id !== '_doc' ? ALIAS[id] : id);
 const HAS = new Set(CARD_ART);
 
 const BASE = import.meta.env.BASE_URL;
@@ -20,15 +25,16 @@ const images = new Map<string, HTMLImageElement>();
 const pending = new Map<string, Promise<void>>();
 const textures = new Map<string, Texture>();
 
-export const hasArt = (id: string): boolean => HAS.has(id);
+export const hasArt = (id: string): boolean => HAS.has(paintOf(id));
 
 /** the decoded painting, once loaded */
-export const artImage = (id: string): HTMLImageElement | undefined => images.get(id);
+export const artImage = (id: string): HTMLImageElement | undefined => images.get(paintOf(id));
 
 /** callbacks waiting for a painting that was not ready when a face was drawn */
 const waiting = new Map<string, Array<() => void>>();
 /** run `cb` once the painting for `id` has loaded (at once if it already has) */
 export function whenArt(id: string, cb: () => void): void {
+  id = paintOf(id);
   if (images.has(id)) { cb(); return; }
   const l = waiting.get(id) ?? [];
   l.push(cb); waiting.set(id, l);
@@ -87,7 +93,7 @@ export const orTimeout = (p: Promise<unknown>, ms: number): Promise<unknown> =>
 /** load these paintings (ids without a painting are skipped); resolves when all are ready */
 export function loadArt(ids: Iterable<string>): Promise<void> {
   const jobs: Promise<void>[] = [];
-  for (const id of new Set(ids)) {
+  for (const id of new Set([...ids].map(paintOf))) {
     if (!HAS.has(id) || images.has(id)) continue;
     let p = pending.get(id);
     if (!p) { p = limited(id); pending.set(id, p); }
@@ -98,6 +104,7 @@ export function loadArt(ids: Iterable<string>): Promise<void> {
 
 /** the painting as a Pixi texture, or null until it has loaded */
 export function cardArt(id: string): Texture | null {
+  id = paintOf(id);
   const img = images.get(id);
   if (!img) return null;
   let t = textures.get(id);

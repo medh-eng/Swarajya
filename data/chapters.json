@@ -366,7 +366,7 @@
       "act": "act3",
       "order": 12,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Agra",
       "titleMr": "आग्रा",
       "date": "12 May – 17 August 1666",
@@ -374,8 +374,8 @@
       "kind": "escape puzzle",
       "objective": {
         "type": "escape",
-        "turns": 8,
-        "_engine": "NEW"
+        "turns": 6,
+        "watch": 4
       },
       "conditions": {
         "puzzle": true,
@@ -387,7 +387,7 @@
         "C-1666-AGRA",
         "C-1666-ESCAPE"
       ],
-      "invented": "The puzzle. Hiroji Farzand and Madari Mehtar appear as TRADITION cards."
+      "invented": "The puzzle (the guards' watch, the new guards, the turns). Hiroji Farzand and Madari Mehtar appear as TRADITION cards."
     },
     {
       "id": "ch13_kondhana",

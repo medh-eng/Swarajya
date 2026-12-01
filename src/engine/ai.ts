@@ -52,6 +52,8 @@ function attackScore(st: GameState, pIdx: PlayerIndex, a: Unit, target: Target, 
     // DESIGN 3.6 `raid`: a blow on the Durg is plunder; the one that fills the saddles wins
     const o = st.objective;
     if (o.type === 'raid' && pIdx === 0 && (st.plunder ?? 0) + a.atk >= o.plunder) return 5000;
+    // DESIGN 3.6 `escape`: leaving by the gate is the whole game (canAttack has already checked the watch and the bed)
+    if (o.type === 'escape') return 5000;
     return a.atk >= hp ? 5000 : a.atk * (o.type === 'raid' && pIdx === 0 ? 2.2 : 1.6) * k;
   }
   const f = findUnit(st, enemy, target.uid);
@@ -161,6 +163,8 @@ function orderValue(st: GameState, pIdx: PlayerIndex, entry: PlayOption): number
     const gain = entry.c.plunder + (entry.c.plunderFront && st.front.owner === 0 ? entry.c.plunderFront : 0);
     return 6 + gain - entry.c.plunder + ((st.plunder ?? 0) + gain >= st.objective.plunder ? 20 : 0);
   }
+  // the baskets (escape): every one brings the gate nearer while the guards still search
+  if (entry.c.lull) return pIdx === 0 && st.objective.type === 'escape' && (st.watch ?? 0) > 0 ? 9 : 0;
   // Rope Ladders (Ratra): worth it when two or more men are waiting on the Rajya line to go up and strike
   if (entry.c.surgeAll) {
     const ready = p.support.filter(u => !isGadCard(u.cardId) && u.canAct && !u.moved && !u.attacked && !CARDS[u.cardId]?.static).length;
@@ -235,7 +239,11 @@ function advance(st: GameState, pIdx: PlayerIndex, level: AiLevel): void {
     const p = st.players[pIdx];
     if (st.front.owner !== null && st.front.owner !== pIdx) break;
     if (st.front.units.length >= frontCap(st)) break;
-    const movable = p.support.filter(u => canMove(st, pIdx, u.uid).ok);
+    // escape: the Raje stays in the house until the watch is down and someone lies in his bed
+    const o = st.objective;
+    const holdBack = (u: Unit) => o.type === 'escape' && u.cardId === o.unit
+      && ((st.watch ?? 0) > 0 || !p.support.some(x => CARDS[x.cardId]?.decoy));
+    const movable = p.support.filter(u => canMove(st, pIdx, u.uid).ok && !holdBack(u));
     if (!movable.length) break;
     movable.sort((a, b) => (b.atk + b.hp) - (a.atk + a.hp));
     const candidate = movable[0];

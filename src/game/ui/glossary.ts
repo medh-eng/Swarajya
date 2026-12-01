@@ -81,6 +81,9 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
   if (c.deploy === 'disarmDraw') out.push({ icon: 'yantra', title: 'SCOUT', body: 'When he is deployed, every hidden enemy Yantra is found out and spent without effect. Then you draw a card.' });
   if (c.deploy === 'rallyAll') out.push({ icon: 'deploy', title: 'RALLY', body: 'When he is deployed, every unit of yours that has broken and fled rallies at once and may fight this turn.' });
   if (c.surgeAll) out.push({ icon: 'charge', title: 'UP AND STRIKE', body: 'This turn any of your units may advance to the Yudhbhumi and strike in the same turn, as if it were cavalry.' });
+  if (c.lull) out.push({ icon: 'dhuan', title: 'THE WATCH', body: `Lowers the guards' watch by ${c.lull}. When the watch is 0 they no longer search what leaves the house.` });
+  if (c.watch) out.push({ icon: 'raksha', title: 'ON GUARD', body: `When it takes its post the watch rises by ${c.watch}. It keeps to its post and never leaves it.` });
+  if (c.decoy) out.push({ icon: 'dhuan', title: 'DECOY', body: 'While he lies on your Rajya line, the Raje\'s empty bed is not noticed. The Raje cannot leave without him there.' });
   if (c.plunderFront) out.push({ icon: 'kosha', title: 'CHAUTH', body: `Worth ${c.plunderFront} more plunder if your side holds the Yudhbhumi when you play it.` });
   if (c.deploy === 'gadDamageAll') out.push({ icon: 'gad', title: 'BATTERIES', body: 'When he is deployed, every enemy Gad takes 2 damage. A fort beaten to 0 this way is captured by his side.' });
   return out;
@@ -89,6 +92,10 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
 /** DESIGN 3.2: the plain-language rule for a Khind (mountain pass) battle, for the glossary and the briefing */
 export const khindText = (n: number): string =>
   `A mountain pass: only ${n} unit${n === 1 ? '' : 's'} can stand on the Yudhbhumi at once. A few defenders can hold back many.`;
+
+/** DESIGN 3.6: the plain-language rule for the escape puzzle (Agra), for the glossary and the briefing */
+export const escapeText = (): string =>
+  'An escape: no blade is drawn and no card is drawn; you have only the cards you hold. Lower the guards\' watch to 0, have someone lie in the bed, and bring the Raje to the Yudhbhumi; next turn he can leave by the gate (strike the enemy Durg). If he falls, or the turns run out, the escape fails.';
 
 /** DESIGN 3.6 (D-28): the plain-language rule for a raid, for the glossary and the briefing */
 export const raidText = (): string =>

@@ -98,7 +98,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | Treaty scene (23 forts go dark) | n/a | n/a | [x] | [x] | built (session 17): `src/game/scenes/treaty.ts`, `Scenario.afterword = 'treaty'`; shown after ch11 won or lost. The painted map (DESIGN 3.7) is still to come |
 | Batteries (deploy `gadDamageAll`) | [x] | [x] | [x] | [x] | built (session 17): Jai Singh, 2 damage to every enemy Gad; capture applies |
 | Bhet in a chapter's own words | [x] | n/a | [x] | [x] | built (session 17): `BhetConfig.title/stances/words/sideText`; Purandar's envoy / walls / sortie |
-| Escape puzzle mode | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
+| Escape puzzle mode | [x] | [x] | [x] | [x] | built (session 21, D-33): `escape` objective, `lull`/`watch`/`decoy`; ch12 Agra; solutions proved in `tests/agra.test.ts` |
 | Scripted reinforcements | [x] | [x] | [x] | [x] | built (session 18; several waves and `wait`, session 20) |
 | Ashta Pradhan / Rajmandal | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
 | Ships and sea forts | [ ] | [ ] | [ ] | [ ] | planned (Phase 4) |
@@ -118,7 +118,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
 | 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
 | 11 | Purandar | [x] | [x] | [x] (batch 10, PR #5 merged) | [x] 51.0% | built (session 17) |
-| 12 | Agra | [ ] | [ ] | [x] (batch 11 painted, PR #6 open) | n/a | planned |
+| 12 | Agra | [x] | [x] | [x] (batch 11, merged; `sw_raje_agra` in batch 18) | n/a (puzzle) | built (session 21; out on turn 5 or 6) |
 | 13 | Kondhana | [x] | [x] | [x] (batch 12, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 14 | Surat and Vani | [x] | [x] | [x] (batch 13, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 15 | Salher | [x] | [x] | [x] (batch 14, reviewed session 20) | [x] 66.3% | built (session 20) |

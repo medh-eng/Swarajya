@@ -880,6 +880,17 @@
 "mg_toradar*1"
 ]
 },
+"ch12_agra": {
+"player": [
+"sw_shivaji_darbar*1",
+"sw_mithai_petara*6",
+"sw_hiroji*1",
+"sw_madari_mehtar*1"
+],
+"enemy": [
+"mg_agra_pahara*1"
+]
+},
 "ch16_panhala": {
 "player": [
 "sw_annaji*1",

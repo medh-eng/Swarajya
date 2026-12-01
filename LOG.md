@@ -1170,3 +1170,39 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   lost on turn 12 → DEFEAT with "Fight again"; Panhala → "Over the wall" → won on turn 10 → "Umrani" offered; Umrani →
   "Close the ring" → won on turn 6 → epilogue → Nesari memorial. Zero console errors in all runs. The epilogue line of
   Umrani first jumped to the coronation; now "In February 1674 Bahlol Khan came back."
+
+## 1 Dec 2026 · session 21 · Claude · PR #11 conflict resolved; chapter 12 Agra (escape puzzle); art batch 18
+- **Merge:** main (PR #6, batch 11 Agra art) merged into PR #11's branch; conflicts in LOG.md (main's Agra art review
+  entry placed first) and `src/assets/card-art.json` (both sides kept, sorted). PR #11 reported mergeable (clean).
+- **History first:** CONTESTED #20 settled: Sarkar, *Shivaji and His Times* pp. 166–167 (new source W-SARKAR-AGRA; he
+  edited the Rajasthani letters) gives the feigned illness and the baskets, with Britannica that is two sources.
+  CONTESTED #10 now notes Sarkar's 19 August (the game keeps 17 August; the note says only August). C-1666-ESCAPE
+  rewritten: Sarkar's single-source details (men sent home first, baskets searched for some days then let pass, escape
+  found next afternoon, Hiroji in the bed) kept out of game text or labelled TRADITION. Two web fetches of Sarkar's next
+  pages were not approved (Pon away); the search snippets were enough for what is used.
+- **Engine (Swarajya rules only, `escape` objective, DESIGN 3.6, D-33):** `isEscape`, `st.watch` (from the objective),
+  card fields `lull` (order: watch −n), `watch` (unit: +n on arrival, by deploy or reinforcement), `decoy`; nobody draws
+  (no attrition); player 0 cannot attack units; nobody routs; no promotion or Dharma from blows; a unit lost on the
+  Yudhbhumi "is seized by the guards". The escaper striking the enemy Durg wins at once if the watch is 0 and a decoy lies
+  on the Rajya line (Raksha does not bar it); it loses if the escaper is lost or the turns run out. `objectiveStatus`
+  reports `{ type: 'escape', watch, remaining, total }`. AI: escaper's gate strike 5000, `lull` worth 9 while the watch
+  is up, the escaper is held back until the watch is 0 and the bed is filled. Glossary: THE WATCH, ON GUARD, DECOY and
+  the briefing's ESCAPE line; battle HUD "WATCH n · TURN t / T"; an `escape` event animates the Raje out past the gate.
+  Golden test untouched (classic rules never reach any of this).
+- **Cards ported** (draft removed): `sw_hiroji` (decoy, TRADITION), `sw_madari_mehtar` (Raksha, TRADITION),
+  `sw_mithai_petara` (lull 1), `sw_shivaji_darbar` (Dharma +1; the node face's companion), `mg_agra_pahara` (Raksha,
+  static, watch 1). New `sw_raje_agra` (0/3, legendary). **Art alias:** `src/assets/card-art-alias.json` +
+  `paintOf()` in the manifest let a card borrow another's painting; `sw_raje_agra` → `sw_shivaji` until batch 18.
+- **Chapter 12, Agra** (`src/campaign/agra.ts`): monsoon; hand = Pride at the Darbar, six Baskets, Hiroji, Madari; the
+  Raje on the Rajya line; two House Guards; watch 4; a new guard (wait) on enemy turns 3 and 5; 6 turns. Briefing tells
+  the interlude (C-1666-PANHALA-FAIL) and the darbar. Kosha makes turn 4 impossible; out on turn 5 (five baskets) or 6
+  (six); stepping out early gets the Raje seized. `tests/agra.test.ts` (25 tests: both solutions on 8 seeds each against
+  the Standard guard AI, also passes against Hard; failures; no draws; no blade; the AI plays it). Purandar → Agra →
+  Kondhana; chapters.json ch12 built; history note `ch12_agra` (HISTORY / TRADITION / CONTESTED / INVENTED items).
+- **Art batch 18** (`art/PROMPTS-BATCH18.md`): `sw_raje_agra`, and the navy's unpainted draft cards `sw_daulat_khan`,
+  `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`, `sw_ganimi_kava` (`_art` tags in the draft).
+- Checks: `npm test` (golden included, 228 passed), `npx tsc --noEmit`, `npm run build`. Real playtest (headless Chrome
+  1600×900, save seeded through Purandar, scripted `/tmp/pt/agra.cjs`): map → briefing → "Send the baskets" → the
+  solution played by dragging cards (watch 3, 2, 1, 0; guard arrives; watch 1 → 0; Hiroji; Madari and the Raje step out)
+  → turn 5 the Raje strikes the gate → VICTORY → "Kondhana" offered. Zero console errors. Fixed after it: the Raje's
+  card text overflowed its box (shortened).

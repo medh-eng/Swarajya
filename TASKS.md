@@ -129,17 +129,28 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
       `sangamner`, `raigad`).
 - [ ] Research: the English frigate's name at Khanderi (the draft called it "The Revenge"; not in the chronology).
       Until two sources agree, `ei_revenge` is named "Company Frigate".
-- [ ] Claude next: chapter 12 Agra (art already painted, PR #6), then ch18 Rajyabhishek interlude once batch 16 is in.
+- [x] Chapter 12 Agra built (session 21).
+- [ ] Claude next: ch18 Rajyabhishek interlude once batch 16 is in.
 - [ ] Salher's beginner rate is 9%, Umrani 38%, Panhala 30%; recheck with the Easy foe at the Gate.
+
+## Session 21 (1 Dec 2026): Agra and art batch 18
+- [x] PR #11 merge conflict with main resolved (LOG.md, `card-art.json`).
+- [x] Chapter 12 Agra (escape puzzle) built and wired between Purandar and Kondhana; won in the real browser.
+- [x] `art/PROMPTS-BATCH18.md` written (`sw_raje_agra`; navy: `sw_daulat_khan`, `sw_gurab`, `sw_gad_sindhudurg`,
+      `sd_galiot`, `sw_ganimi_kava`).
+- [ ] **Pon: play Agra** (Campaign → after Purandar's treaty). It is a puzzle: if it is too easy or too hard, say so.
+- [ ] **Pon: paint `art/PROMPTS-BATCH18.md`.** Then Claude removes the `sw_raje_agra` stand-in line from
+      `src/assets/card-art-alias.json`.
+- [ ] Durg tokens `durg_agra_house` and `durg_agra_gate` draw the plain frame (no Durg is painted yet in any chapter).
 
 ## Session 18 (30 Nov 2026): chapters 13 and 14 built
 - [x] Batch 14 (Salher) and 15 (Panhala, Umrani, Nesari) art reviewed by Claude, session 20: all fourteen fit.
 - [x] Art batches 12 (Kondhana) and 13 (Surat and Vani) reviewed and merged into branch `ch13-14-kondhana-vani`.
 - [x] Chapter 13 Kondhana (60.7%) and chapter 14 Surat and Vani (60.7%) built; `rallyAll`, `surgeAll`, `plunderFront`,
       scripted reinforcements (DESIGN 3.12). **Pon: please play both** (Campaign → after Purandar's treaty).
-- [ ] Pon: merge PR #6 (batch 11 Agra art; found 30 Nov, earlier reported missing) and this session's PR.
+- [x] PR #6 (batch 11 Agra art) merged; PR #11's conflict with it resolved (session 21).
 - [ ] Pon: decide Q-09, campaign packs and rewarded video during downloads (DESIGN §9b, D-31). Claude builds it in Phase 5.
-- [ ] Claude: chapter 12 Agra, slotted between Purandar and Kondhana.
+- [x] Claude: chapter 12 Agra, slotted between Purandar and Kondhana (session 21).
 - [x] `reinforce` takes a list of waves, with `wait` (session 20).
 - [ ] Kondhana's beginner rate is 1% (Easy foe is the remedy, as for Surat); recheck at the Gate.
 - [x] `sw_prataprao` arrives at Salher (wave 2) and leads at Umrani (session 20).
@@ -165,7 +176,9 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
       is cleared to paint; added to `art/PROMPTS-BATCH3.md`.
 - [x] Vellore's fall: August 1678 (Sarkar; Indian Culture portal gives 21 Aug).
 - [ ] The Venkoji battle (Nov 1677?).
-- [ ] Agra baskets: check Mehendale / the Rajasthani letters against the ChatGPT report's doubt (CONTESTED #20).
+- [x] Agra baskets: Sarkar pp. 166–167 (W-SARKAR-AGRA) gives them; CONTESTED #20 settled (session 21).
+- [ ] Hiroji Farzand in the bed: Sarkar tells it; a second independent source would make it HISTORY (now TRADITION).
+- [ ] Agra, single-source details kept out of game text (C-1666-ESCAPE): the men sent home first, the searched-then-passed baskets, the escape found next afternoon.
 
 ## Phase 1 — vertical slice "The Rebel" (next; do in this order) → Gate 1
 Read `docs/DESIGN.md` §3.1 (Gad), §3 (Bhet), §5 (chapters 0, 1, 4) and `data/cards.draft.json` first.

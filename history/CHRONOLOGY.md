@@ -354,21 +354,21 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Event:** Under the treaty Shivaji served with Jai Singh's campaign against Bijapur, which failed. He left Jai Singh about 11 January 1666, reached Panhala about five days later, and failed to take it; the news reached Jai Singh on 20 January. At the end of January Netaji Palkar deserted to Bijapur (he was later won over by Jai Singh into Mughal service).
 - **Basis:** HISTORY
 - **Refs:** W-SARKAR-1666, W-AURANGZIB-IV, W-NETAJI
-- **Game:** interlude text between `ch11_purandar` and `ch12_agra`; Netaji's card text must not contradict this
+- **Game:** told in the `ch12_agra` briefing (interlude after `ch11_purandar`); Netaji's card text must not contradict this
 
 ### C-1666-AGRA · At Aurangzeb's court
 - **Date:** 12 May 1666 (the darbar for Aurangzeb's 50th lunar birthday)
 - **Event:** Shivaji and his nine-year-old son Sambhaji were presented at the Mughal court in Agra. Made to stand among nobles of lower rank, he took offence, left the hall, and was placed under house arrest in the custody of Ram Singh, Jai Singh's son. The court debated whether to kill him or send him away to service; Jai Singh, who had promised his safety, tried to influence the emperor.
 - **Basis:** HISTORY
 - **Refs:** W-RAMSINGH, W-BRIT
-- **Game:** `ch12_agra` (escape puzzle) briefing
+- **Game:** `ch12_agra` (escape puzzle) briefing; cards `sw_shivaji_darbar`, `mg_agra_pahara`
 
 ### C-1666-ESCAPE · The escape from Agra
-- **Date:** 17 August 1666 (the Sambhaji article on Wikipedia gives 22 July; see CONTESTED.md #10)
-- **Event:** After feigning illness and sending out large baskets of sweets as charity for weeks, Shivaji and Sambhaji were carried out past the guards in the baskets. How long the journey home took, and how Sambhaji was brought back, are told differently: VERIFY before using.
-- **Basis:** HISTORY (escape) · CONTESTED (the mechanism: Britannica and the standard accounts give the baskets; the ChatGPT report calls the baskets a traditional reconstruction without citing a source. Check Mehendale and the Rajasthani letters: CONTESTED.md #20). TRADITION: Hiroji Farzand lay in Shivaji's bed as a decoy; Madari Mehtar stayed behind to cover the escape.
-- **Refs:** W-BRIT, W-RAMSINGH, W-TAWARIKH (Madari Mehtar: tradition)
-- **Game:** `ch12_agra`; cards `sw_madari_mehtar`, `sw_hiroji` (both marked TRADITION)
+- **Date:** 17 August 1666 (Britannica and most references; Sarkar's *Shivaji and His Times* gives 19 August, the Sambhaji article on Wikipedia 22 July; see CONTESTED.md #10)
+- **Event:** After feigning illness and sending out large baskets of sweets as charity for weeks, Shivaji and Sambhaji were carried out past the guards in the baskets. (Single-source details, VERIFY, not to print: Sarkar adds that his followers had gone home in small parties first, that the guards searched the baskets for some days and then let them pass, and that the escape was found out the next afternoon.) How long the journey home took, and how Sambhaji was brought back, are told differently: VERIFY before using.
+- **Basis:** HISTORY (the escape, the feigned illness and the baskets: Britannica and Sarkar, who worked from the Rajasthani letters; the ChatGPT report's doubt cites nothing, CONTESTED.md #20 settled 1 Dec 2026). TRADITION: Hiroji Farzand lay in Shivaji's bed as a decoy (Sarkar tells it; kept TRADITION until a second independent source); Madari Mehtar stayed behind to cover the escape.
+- **Refs:** W-BRIT, W-SARKAR-AGRA, W-RAMSINGH, W-TAWARIKH (Madari Mehtar: tradition)
+- **Game:** `ch12_agra` (built session 21); cards `sw_mithai_petara`, `sw_raje_agra`, `sw_madari_mehtar`, `sw_hiroji` (the last two marked TRADITION)
 
 ### C-1666-PEACE · An uneasy peace
 - **Date:** 1666–1669

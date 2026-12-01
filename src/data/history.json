@@ -634,6 +634,31 @@
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. V (W-SARKAR-PURANDAR, from Jai Singh's letters and the Alamgirnama); the encyclopedia accounts of the siege and the treaty (W-PURANDAR, W-TREATY).",
       "epilogue": "A year later, keeping the treaty's promise, Shivaji travelled north with Sambhaji to the emperor's court at Agra."
     },
+    "ch12_agra": {
+      "kicker": "AGRA · 1666",
+      "happened": "After the treaty of Purandar the Raje served in Jai Singh's war on Bijapur, which failed, and his own attempt on Panhala failed too. On 12 May 1666 he and his nine-year-old son Sambhaji were presented at Aurangzeb's court in Agra, at the darbar for the emperor's fiftieth lunar birthday. Made to stand among nobles of lower rank, he took offence and left the hall, and was put under guard in the charge of Ram Singh, Jai Singh's son. Feigning illness, he sent out large baskets of sweets as charity for weeks, and in August he and Sambhaji were carried out past the guards in the baskets.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "The Raje was free again and on his way home. The emperor had lost the man Jai Singh had brought to him."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Hiroji Farzand lying in the Raje's bed as a decoy, and Madari Mehtar staying behind to cover the escape, are told in the traditional accounts; Sarkar repeats the first."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The day is given differently: most references say 17 August, Sarkar 19 August, and one account 22 July. How long the journey home took, and how Sambhaji was brought back, are told in different ways."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "The puzzle: the guards' watch that the baskets wear down, the new guards that tighten it, and the turns. No fight was fought in Agra, so in the game no blade is drawn."
+        }
+      ],
+      "otherSide": "At the court the question had been whether to put him to death or send him away to serve elsewhere; Jai Singh, who had promised his safety, pleaded with the emperor.",
+      "source": "Sources: Sarkar, Shivaji and His Times, ch. VI (W-SARKAR-AGRA); Britannica, \"Shivaji\" (W-BRIT); the encyclopedia article on Ram Singh I (W-RAMSINGH). Chronology C-1666-PANHALA-FAIL, C-1666-AGRA, C-1666-ESCAPE.",
+      "epilogue": "An uneasy peace with the emperor followed. It lasted until 1670, when Tanaji Malusare went up the rock of Kondhana by night."
+    },
     "ch13_kondhana": {
       "kicker": "KONDHANA · 1670",
       "happened": "Kondhana, the hill fort above Pune, had been given up to the Mughals by the Treaty of Purandar, and the Rajput killedar Udaybhan Rathod held it for the emperor. On the night of 4 February 1670, a dark night of Magh when the moon rose only after midnight, Tanaji Malusare, a subhedar of the Mavla infantry, led an assault on it. He divided his men: half climbed with him, the rest waited under his brother Suryaji. The climbers went up a rope ladder made fast on the rock and lay flat on the rampart as each one reached the top. In the fighting inside, Tanaji and Udaybhan were both killed. Suryaji brought up the rest of the men, took command, and the fort was taken.",

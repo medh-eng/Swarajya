@@ -4562,6 +4562,118 @@
         "C-1673-UMRANI"
       ],
       "damageFront": 1
+    },
+    {
+      "id": "sw_raje_agra",
+      "name": "Shivaji Raje",
+      "sub": "Under Watch at Agra",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 0,
+      "op": 1,
+      "atk": 0,
+      "hp": 3,
+      "range": "melee",
+      "text": "To leave, strike the enemy Durg: watch 0, someone in his bed.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA",
+        "C-1666-ESCAPE"
+      ]
+    },
+    {
+      "id": "sw_hiroji",
+      "name": "Hiroji Farzand",
+      "sub": "The Sleeper in the Bed",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 1,
+      "op": 1,
+      "atk": 0,
+      "hp": 1,
+      "range": "melee",
+      "text": "Decoy. TRADITION: he lay in the Raje's bed while the guards looked in.",
+      "rarity": "rare",
+      "basis": "TRADITION",
+      "refs": [
+        "C-1666-ESCAPE"
+      ],
+      "decoy": true
+    },
+    {
+      "id": "sw_madari_mehtar",
+      "name": "Madari Mehtar",
+      "sub": "The Faithful Attendant",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 1,
+      "op": 1,
+      "atk": 0,
+      "hp": 2,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. TRADITION: he stayed behind so the baskets could leave.",
+      "rarity": "rare",
+      "basis": "TRADITION",
+      "refs": [
+        "C-1666-ESCAPE"
+      ]
+    },
+    {
+      "id": "sw_mithai_petara",
+      "name": "Baskets of Sweets",
+      "sub": "The Charity of a Sick Man",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "text": "The watch falls by 1: the guards search the baskets less closely.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-ESCAPE"
+      ],
+      "lull": 1
+    },
+    {
+      "id": "sw_shivaji_darbar",
+      "name": "Pride at the Darbar",
+      "sub": "12 May 1666",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 0,
+      "text": "Dharma +1: he would not stand among lesser nobles.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA"
+      ],
+      "dharma": 1
+    },
+    {
+      "id": "mg_agra_pahara",
+      "name": "House Guard",
+      "sub": "The Watch on the Door",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 2,
+      "op": 1,
+      "atk": 1,
+      "hp": 3,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. On guard: the watch rises by 1 when it takes its post. It never leaves it.",
+      "rarity": "common",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA"
+      ],
+      "static": true,
+      "watch": 1
     }
   ],
   "pendingArt": []

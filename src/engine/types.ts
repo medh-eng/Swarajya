@@ -91,6 +91,12 @@ export interface CardDef {
   surgeAll?: boolean;
   /** Swarajya (orders, `raid`): extra plunder when your side holds the Yudhbhumi (the Chauth Letter) */
   plunderFront?: number;
+  /** Swarajya (orders, `escape`): lowers the guards' watch by this much (the baskets of sweets, Agra) */
+  lull?: number;
+  /** Swarajya (units, `escape`): raises the guards' watch by this much when it arrives (a new guard on the house) */
+  watch?: number;
+  /** Swarajya (units, `escape`): while it lies on its owner's Rajya line, the escaper's absence is not noticed */
+  decoy?: boolean;
   /** Swarajya rules, type 'gad' only: the standing benefit this fort gives while it stands */
   gad?: GadEffect;
 }
@@ -155,9 +161,14 @@ export type Objective =
   | { type: 'capture'; forts: string[]; turns?: number }
   /** DESIGN 3.6 (D-28): gather `plunder` (a counter fed by orders such as Lut and by every blow
       on the enemy Durg) before `turns` run out. Reaching it wins at once; the Durg need not fall. */
-  | { type: 'raid'; plunder: number; turns: number };
+  | { type: 'raid'; plunder: number; turns: number }
+  /** DESIGN 3.6 `escape` (Agra, Swarajya rules only): a puzzle. The house is closed (nobody draws), no blade is
+      drawn by player 0, and the guards' `watch` starts at `watch`. Orders with `lull` lower it; a unit with `watch`
+      that arrives raises it. Player 0 wins when its `unit` strikes the enemy Durg (leaves by the gate) while the
+      watch is 0 and a `decoy` unit lies on its Rajya line. It loses if that unit falls or the turns run out. */
+  | { type: 'escape'; unit: string; watch: number; turns: number };
 
-export type WinReason = 'destroy' | 'both' | 'survive' | 'deadline' | 'capture' | 'raid' | null;
+export type WinReason = 'destroy' | 'both' | 'survive' | 'deadline' | 'capture' | 'raid' | 'escape' | null;
 
 export interface LogEntry { turn: number; msg: string; side: number }
 
@@ -177,6 +188,7 @@ export type GameEvent =
   | { t: 'rally'; owner: PlayerIndex; uid: number }
   /** DESIGN 3.1: a Gad is beaten down but does not fall — it flips to the attacker's side */
   | { t: 'capture'; owner: PlayerIndex; uid: number; cardId: string; from: PlayerIndex }
+  | { t: 'escape'; owner: PlayerIndex; uid: number }
   /** DESIGN 3.3: a Ganim unit strikes and fades back to the Rajya line after attacking */
   | { t: 'fallback'; owner: PlayerIndex; uid: number }
   | { t: 'dharma'; owner: PlayerIndex; value: number; delta: number; why: string }
@@ -208,6 +220,8 @@ export interface GameState {
   nightRaider?: PlayerIndex;
   /** DESIGN 3.6 `raid` (Swarajya rules only): plunder gathered so far by player 0 */
   plunder?: number;
+  /** DESIGN 3.6 `escape` (Swarajya rules only): how closely the guards still search what leaves the house */
+  watch?: number;
   /** Swarajya rules: scripted reinforcements (DESIGN 3.12) — waves of units, each joining its `side`'s Rajya
       line at the start of that side's turn `turn`, as far as there is room; `done` once it has come */
   reinforce?: Reinforcement[];

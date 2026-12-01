@@ -102,8 +102,12 @@ Added to the engine's `Objective` type:
   Durg) before turn T ends (Surat, Vani). Reaching N wins at once; the Durg need not fall (D-28). A
   neutral structure (`neutralStructure`, Surat's factories) sits on a side's Rajya line, belongs to no
   side, never acts or guards the Durg, and strikes back at any attacker, ranged or not.
-- `escape`: a puzzle objective: move the Shivaji token off the far edge (through the enemy Rajya
-  line) before turn T, with a fixed hand (Agra). Puzzle chapters run with a scripted AI.
+- `escape` (built, session 21, D-33): a puzzle objective (Agra). Nobody draws: the hand dealt is the puzzle. The
+  player draws no blade (cannot attack units; no fight is played, D-07) and nobody routs. The guards' `watch`
+  starts at the objective's value; an order with `lull` lowers it, a unit with `watch` raises it when it arrives
+  (scripted reinforcements). The escaper unit leaves by the gate (strikes the enemy Durg, past any Raksha) when the
+  watch is 0 and a `decoy` unit lies on the player's Rajya line: an instant win. It loses if the escaper is seized
+  or the turns run out. Guards are `static` and only ever strike the Yudhbhumi. The enemy is the ordinary AI.
 - `survive` (exists): Chakan (hold the turns that stand for the 56 days), Pavan Khind (hold until
   the signal from Vishalgad, labelled TRADITION), Khanderi.
 
@@ -301,3 +305,7 @@ finishes the earlier ones, and a video ad offered around each download.
   Card effects mapped onto existing mechanics so no new keyword was needed: Prataprao `buffLine` (was a planned
   `buffCavalry`), Kondaji Ganim + Vega (the planned night-only Vega hook dropped), Cut Off the Water `damageFront`
   (the planned attack debuff dropped), Two Armies Meet `draw` + `buffAtk`, the Siege Lines `vsGad`.
+- 1 Dec 2026 (session 21): chapter 12 Agra built as the `escape` puzzle (DESIGN 3.6), between Purandar and Kondhana
+  (D-33): watch 4, two scripted guards (enemy turns 3 and 5), six baskets, Hiroji (`decoy`) and Madari (Raksha) in the
+  hand; monsoon, so the Raje steps out one turn and leaves the next; out on turn 5 or 6. A card may borrow another's
+  painting (`src/assets/card-art-alias.json`): `sw_raje_agra` shows `sw_shivaji` until batch 18 is painted.

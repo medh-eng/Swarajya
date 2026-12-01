@@ -17,6 +17,7 @@ import { LALMAHAL } from '../src/campaign/lalmahal';
 import { SURAT } from '../src/campaign/surat';
 import { PURANDAR } from '../src/campaign/purandar';
 import { KONDHANA } from '../src/campaign/kondhana';
+import { AGRA } from '../src/campaign/agra';
 import { VANI } from '../src/campaign/vani';
 import { SALHER } from '../src/campaign/salher';
 import { PANHALA } from '../src/campaign/panhala';
@@ -27,7 +28,7 @@ import { scenarioById, SWARAJYA_CAMPAIGN } from '../src/campaign/campaign';
 
 describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   it('every scenario builds a game from a non-empty deck on both sides', () => {
-    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND, LALMAHAL, SURAT, PURANDAR, KONDHANA, VANI, SALHER, PANHALA, UMRANI]) {
+    for (const sc of [MAVAL_TUTORIAL, TORNA, JAOLI, PRATAPGAD, KOLHAPUR, PAVANKHIND, CHAKAN, UMBERKHIND, LALMAHAL, SURAT, PURANDAR, AGRA, KONDHANA, VANI, SALHER, PANHALA, UMRANI]) {
       expect(sc.playerDeck.length).toBeGreaterThan(0);
       expect(sc.enemyDeck.length).toBeGreaterThan(0);
       const st = sc.game(1);
@@ -36,7 +37,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     }
   });
 
-  it('chains ch00_maval → ch01_torna → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind → ch09_lalmahal → ch10_surat → ch11_purandar → ch13_kondhana → ch14_vani → ch15_salher → ch16_panhala → ch17_umrani_nesari by nextId', () => {
+  it('chains ch00_maval → ch01_torna → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind → ch09_lalmahal → ch10_surat → ch11_purandar → ch12_agra → ch13_kondhana → ch14_vani → ch15_salher → ch16_panhala → ch17_umrani_nesari by nextId', () => {
     expect(MAVAL_TUTORIAL.nextId).toBe('ch01_torna');
     expect(TORNA.nextId).toBe('ch03_jaoli');
     expect(JAOLI.nextId).toBe('ch04_pratapgad');
@@ -48,7 +49,9 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     expect(UMBERKHIND.nextId).toBe('ch09_lalmahal');
     expect(LALMAHAL.nextId).toBe('ch10_surat');
     expect(SURAT.nextId).toBe('ch11_purandar');
-    expect(PURANDAR.nextId).toBe('ch13_kondhana');
+    expect(PURANDAR.nextId).toBe('ch12_agra');
+    expect(AGRA.nextId).toBe('ch13_kondhana');
+    expect(scenarioById('ch12_agra')).toBe(AGRA);
     expect(KONDHANA.nextId).toBe('ch14_vani');
     expect(VANI.nextId).toBe('ch15_salher');
     expect(SALHER.nextId).toBe('ch16_panhala');
@@ -73,7 +76,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   });
 
   it('is reachable as its own campaign, in chapter order', () => {
-    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat', 'ch11_purandar', 'ch13_kondhana', 'ch14_vani', 'ch15_salher', 'ch16_panhala', 'ch17_umrani_nesari']);
+    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat', 'ch11_purandar', 'ch12_agra', 'ch13_kondhana', 'ch14_vani', 'ch15_salher', 'ch16_panhala', 'ch17_umrani_nesari']);
   });
 
   it('ch01_torna starts with Bijapur’s fort already on the board, waiting to be captured', () => {
