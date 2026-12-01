@@ -128,16 +128,17 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [x] Batch 19 tiles reviewed (session 23): all eight fit the sheet.
 
 ## Session 23 (1 Dec 2026): batch 19 reviewed; art batches 20 and 21 written
-- [ ] **Pon: paint `art/PROMPTS-BATCH20.md`** (11 Durgs, Acts I–II: tutorial, Torna, Jaoli, Vishalgad, Chakan,
+- [x] **Painted `art/PROMPTS-BATCH20.md`** (11 Durgs, Acts I–II: tutorial, Torna, Jaoli, Vishalgad, Chakan,
       Umberkhind, Lal Mahal, Surat) **and `art/PROMPTS-BATCH21.md`** (8 Durgs, Acts III–IV: Agra, Kondhana, Vani,
-      Salher, Panhala, Umrani). After both, every built chapter has its two Durgs painted.
+      Salher, Panhala, Umrani).
+- [ ] Pon: review the nineteen Durg paintings from batches 20 and 21.
 - [ ] Pon: paint batch 17 (Khanderi, Sangamner, Raigad) so ch20 Khanderi can be built.
 - [ ] Claude (later): Durgs for Khanderi and Sangamner when those chapters are built.
 - [ ] **Pon: paint `art/PROMPTS-BATCH17.md`** (still open: Khanderi, Sangamner, Raigad).
 - [ ] Claude, next: **chapter 20 Khanderi** once batch 17 is in (the navy cards of batch 18 are painted: `sw_daulat_khan`,
       `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`; ships need the planned `ship` rules and `buffShips`/`shipsAtk`).
 - [ ] Claude: CONTESTED #35 (Hambirrao in June 1677: Mehendale or Sarkar on the Gujarat raid); Sher Khan's surrender
-      on 5 July (W-SOUTH only, VERIFY); a Durg batch 20 for the other nineteen Durgs (or aliases for near-duplicates).
+      on 5 July (W-SOUTH only, VERIFY).
 
 ## Session 20 (1 Dec 2026): chapters 15, 16, 17 built; art batches 16 and 17 written
 - [ ] **Pon: merge PR #11** (now carries the batch 14/15 art and chapters 15–17).

@@ -179,17 +179,17 @@ bank, a pale hazy sky. No flags. Shut tight.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/durg_pune_jagir` | [ ] |
-| 2 | `cards/durg_border_post` | [ ] |
-| 3 | `cards/durg_bijapur` | [ ] |
-| 4 | `cards/durg_jaoli` | [ ] |
-| 5 | `cards/durg_vishalgad` | [ ] |
-| 6 | `cards/durg_chakan` | [ ] |
-| 7 | `cards/durg_umberkhind` | [ ] |
-| 8 | `cards/durg_pune_lanes` | [ ] |
-| 9 | `cards/durg_lalmahal` | [ ] |
-| 10 | `cards/durg_surat_camp` | [ ] |
-| 11 | `cards/durg_surat_castle` | [ ] |
+| 1 | `cards/durg_pune_jagir` | [x] |
+| 2 | `cards/durg_border_post` | [x] |
+| 3 | `cards/durg_bijapur` | [x] |
+| 4 | `cards/durg_jaoli` | [x] |
+| 5 | `cards/durg_vishalgad` | [x] |
+| 6 | `cards/durg_chakan` | [x] |
+| 7 | `cards/durg_umberkhind` | [x] |
+| 8 | `cards/durg_pune_lanes` | [x] |
+| 9 | `cards/durg_lalmahal` | [x] |
+| 10 | `cards/durg_surat_camp` | [x] |
+| 11 | `cards/durg_surat_castle` | [x] |
 
 *Names to keep exactly as written (they are the ids the game looks for; a typo creates a dead entry):
 `durg_pune_jagir`, `durg_border_post`, `durg_bijapur`, `durg_jaoli`, `durg_vishalgad`, `durg_chakan`,
