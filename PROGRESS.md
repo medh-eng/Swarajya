@@ -3,6 +3,8 @@
 *Tick boxes as work is done; never delete a line (strike it through and say why if dropped).
 Status words: planned · in progress · built · balanced · approved (by Pon at a Gate).*
 
+- [x] Batch 19 artwork delivered for review in PR #11 (eight square Durg tiles).
+
 ## Phase 0 · Foundation
 - [x] Study YUDDH: engine, data, scenario format, History notes, working conventions (23 Nov 2026)
 - [x] Research Shivaji's life; sourced chronology of 53 entries (23 Nov 2026)

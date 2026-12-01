@@ -143,14 +143,14 @@ heavy clouds. No flags with emblems. A camp about to slip away in the dark.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/durg_mughal_camp` | [ ] |
-| 2 | `cards/durg_bijapur_camp` | [ ] |
-| 3 | `cards/durg_rajgad` | [ ] |
-| 4 | `cards/durg_pratapgad` | [ ] |
-| 5 | `cards/durg_panhala` | [ ] |
-| 6 | `cards/durg_purandar` | [ ] |
-| 7 | `cards/durg_maratha_horse` | [ ] |
-| 8 | `cards/durg_tiruvadi_camp` | [ ] |
+| 1 | `cards/durg_mughal_camp` | [x] |
+| 2 | `cards/durg_bijapur_camp` | [x] |
+| 3 | `cards/durg_rajgad` | [x] |
+| 4 | `cards/durg_pratapgad` | [x] |
+| 5 | `cards/durg_panhala` | [x] |
+| 6 | `cards/durg_purandar` | [x] |
+| 7 | `cards/durg_maratha_horse` | [x] |
+| 8 | `cards/durg_tiruvadi_camp` | [x] |
 
 *Names to keep exactly as written (they are the ids the game looks for; a typo creates a dead entry):
 `durg_mughal_camp`, `durg_bijapur_camp`, `durg_rajgad`, `durg_pratapgad`, `durg_panhala`, `durg_purandar`,

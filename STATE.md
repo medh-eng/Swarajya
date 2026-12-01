@@ -17,9 +17,8 @@ on to **chapter 19 Tiruvadi**, a **night pursuit** (`deadline` 12, Ratra, Sher K
 from Sarkar's account (W-SARKAR-TIRUVADI, new: the night of 26 June 1677, the chase, his flight when the moon set; Shivaji
 there in mid-July). New empire **`golconda`** (ally cards: Madanna and Akkanna, the Golconda Guns; indigo frame); deploys
 `buffAllBoth` (the Chhatrapati) and `buffCavalry` (Hambirrao, `isCavalry`); order `withdraw` (Ganimi Kava). Balance
-**64.3%**. Hambirrao is kept out of Tiruvadi (CONTESTED #35: Gujarat raid or the south?). **Art batch 19** written: the
-first eight **Durg** paintings (no Durg is painted in any chapter yet). Needs Pon: merge PR #11; play Umrani → Nesari →
-coronation → Tiruvadi; paint batches 19 and 17; decide D-31; Gate 1 phone playtest.
+**64.3%**. Hambirrao is kept out of Tiruvadi (CONTESTED #35: Gujarat raid or the south?). **Art batch 19** supplies the first eight **Durg** paintings. Needs Pon: merge PR #11; play Umrani → Nesari →
+coronation → Tiruvadi; review Batch 19 and paint Batch 17; decide D-31; Gate 1 phone playtest.
 
 Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal →
 Surat → Purandar (→ treaty) → Agra → Kondhana → Surat and Vani → Salher → Panhala by Night → Umrani (→ Nesari →
@@ -33,7 +32,7 @@ simulated (DESIGN 9).
 2. `npm ci`, then `npm test`, `npx tsc --noEmit`, `npm run build`: all must pass before you change anything.
 3. Next Claude work: **ch20 Khanderi** once batch 17 is painted (the batch 18 navy is painted; ships need the planned
    `ship` rules, `buffShips` and the Gad `shipsAtk`). Without new art: the VERIFY research pass (TASKS.md, Research) and
-   CONTESTED #35. When batch 19 arrives, the Durgs fill in by name: no code change.
+   CONTESTED #35.
 4. Before adding a scenario: `heroCard`, `defeatCard` and a campaign node's `face` must be ids in
    `src/data/cards.json` (not only the draft), or `cardFace()` throws when the screen opens. A card ported from the
    draft must be removed from `data/cards.draft.json` (check-refs fails on a duplicate id).
@@ -67,7 +66,7 @@ simulated (DESIGN 9).
 | Main / wiring | `src/main.ts` | title → campaign (Swarajya-only pool) → [Bhet scene when `sc.bhet` is set] → battle → next chapter, fully wired (session 8; was a placeholder) |
 | Tests | `tests/` | golden, rules, morale, search, duel, net, standing, rewards, seleucid, duelBalance, `swarajya.test.ts`, `gad.test.ts`, `scenarios.test.ts`, `bhet.test.ts`, `ganim.test.ts`, `khind.test.ts`, `survive-attrition.test.ts`, `balance.harness.test.ts` (BALANCE=1); `tests/e2e/swarajyaPlaytest.cjs` for the mandatory real playtest |
 | Deploy | `.github/workflows/deploy.yml` | test + build + publish to `gh-pages` on every push to main; live at https://medh-eng.github.io/Swarajya/ (was 7 commits stale — pushed and confirmed live, session 8) |
-| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH19.md` (16 coronation + Tiruvadi, 17 Khanderi, Sangamner, Raigad: session 20; 18 Agra Raje + navy: session 21; 19 the first eight Durgs: session 22) | Batches 1–16 and 18 painted (14–16 and 18 reviewed, in PR #11). Batches 17 and 19 await painting |
+| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH19.md` (16 coronation + Tiruvadi, 17 Khanderi, Sangamner, Raigad: session 20; 18 Agra Raje + navy: session 21; 19 the first eight Durgs: session 22) | Batches 1–16 and 18 painted (14–16 and 18 reviewed, in PR #11). Batch 19 painted and awaiting review. Batch 17 awaits painting |
 | Art (painted) | `art/source/cards/`, `art/source/battlefields/` | Batch 1 complete: 20 of 20 cards, 3 of 3 battlefields (`torna`, `pratapgad`, `maval` — Pon painted `maval` 25 Nov 2026, same session) |
 | Sound | — | none yet (icons and favicon drawn in code) |
 
@@ -218,7 +217,7 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 ## Next three things
 1. Pon: merge PR #11 (art batches 14–16 and 18, chapters 12 and 15–19, prompt sheets 16–19); play Umrani → Nesari →
    the coronation → Tiruvadi from the campaign map; answer Q-09 (campaign packs and ads).
-2. Pon: paint batch 19 (the eight Durgs) and batch 17 (Khanderi, Sangamner, Raigad); then Claude builds ch20 Khanderi
+2. Pon: review the eight Batch 19 Durgs and paint batch 17 (Khanderi, Sangamner, Raigad); then Claude builds ch20 Khanderi
    and ch21 Raigad.
 3. Claude: the VERIFY research pass (Prataprao at Vani; Suryaji and the Kalyan gate; Purandar 1648; CONTESTED #27-#29,
    #35; a second source for Hiroji in the bed; Sher Khan's surrender date).

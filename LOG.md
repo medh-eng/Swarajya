@@ -1254,3 +1254,9 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   (2) Tiruvadi with save seeded through Umrani → briefing → "Ride him down" → first-move bot: the Golconda Guns on the
   Rajya line, the Chhatrapati deployed on turn 8 → **VICTORY on turn 10** (Durg 20 → 0); zero console errors. The
   briefing screenshot showed the Chhatrapati's text overflowing its box: shortened.
+
+## 1 December 2026 · Batch 19 headquarters artwork
+
+- Added eight Durg paintings for the Mughal and Bijapur camps, Rajgad, Pratapgad, Panhala, Purandar and the two camps at Tiruvadi. Panhala carries no flag across its two campaign roles.
+- Exported 1536 × 1536 sRGB PNG masters and 720 × 720 WebPs. Verified the dimensions and all eight manifest entries.
+- TypeScript and the production build passed. The test suite reported 240 passed and 19 skipped.
