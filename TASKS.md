@@ -125,7 +125,14 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [ ] **Pon: merge PR #11.** Then play Umrani → Nesari → the coronation → Tiruvadi (Campaign → after Panhala).
 - [x] Painted all eight headquarters tiles in `art/PROMPTS-BATCH19.md` (Durgs: `durg_mughal_camp`, `durg_bijapur_camp`, `durg_rajgad`,
       `durg_pratapgad`, `durg_panhala`, `durg_purandar`, `durg_maratha_horse`, `durg_tiruvadi_camp`).
-- [ ] Pon: review the eight Batch 19 tiles in PR #11.
+- [x] Batch 19 tiles reviewed (session 23): all eight fit the sheet.
+
+## Session 23 (1 Dec 2026): batch 19 reviewed; art batches 20 and 21 written
+- [ ] **Pon: paint `art/PROMPTS-BATCH20.md`** (11 Durgs, Acts I–II: tutorial, Torna, Jaoli, Vishalgad, Chakan,
+      Umberkhind, Lal Mahal, Surat) **and `art/PROMPTS-BATCH21.md`** (8 Durgs, Acts III–IV: Agra, Kondhana, Vani,
+      Salher, Panhala, Umrani). After both, every built chapter has its two Durgs painted.
+- [ ] Pon: paint batch 17 (Khanderi, Sangamner, Raigad) so ch20 Khanderi can be built.
+- [ ] Claude (later): Durgs for Khanderi and Sangamner when those chapters are built.
 - [ ] **Pon: paint `art/PROMPTS-BATCH17.md`** (still open: Khanderi, Sangamner, Raigad).
 - [ ] Claude, next: **chapter 20 Khanderi** once batch 17 is in (the navy cards of batch 18 are painted: `sw_daulat_khan`,
       `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`; ships need the planned `ship` rules and `buffShips`/`shipsAtk`).

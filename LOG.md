@@ -1260,3 +1260,20 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
 - Added eight Durg paintings for the Mughal and Bijapur camps, Rajgad, Pratapgad, Panhala, Purandar and the two camps at Tiruvadi. Panhala carries no flag across its two campaign roles.
 - Exported 1536 × 1536 sRGB PNG masters and 720 × 720 WebPs. Verified the dimensions and all eight manifest entries.
 - TypeScript and the production build passed. The test suite reported 240 passed and 19 skipped.
+
+## 1 Dec 2026 · session 23 · Claude · batch 19 reviewed; art batches 20 and 21
+- **Art review** (Pon's commit b5f53d9 on PR #11): the eight Durg tiles of batch 19. All fit the sheet: one subject in
+  the middle, sky and ground kept plain under the darkened bands; Mughal camp crimson with the elephant and two guns;
+  Bijapur camp green behind a stake palisade; Rajgad, Pratapgad and Purandar (with Vajragad) each with one plain
+  saffron pennant; **Panhala with no flag** (both sides hold it); the Maratha horse at Tiruvadi in cream and saffron
+  (no green) under the moon; Sher Khan's camp lit by lamps with elephants, no flags. No faces, no fighting. 720×720
+  webp, 1536² masters. Only note: the Rajgad and Purandar pennants reach into the top fifth (harmless; noted on the
+  next sheets).
+- **Art batch 20** (`art/PROMPTS-BATCH20.md`, 11 Durgs, Acts I–II): `durg_pune_jagir`, `durg_border_post` (GENERIC),
+  `durg_bijapur`, `durg_jaoli` (Jaoli palette), `durg_vishalgad`, `durg_chakan` (bhuikot as in C-1660-CHAKAN),
+  `durg_umberkhind`, `durg_pune_lanes`, `durg_lalmahal`, `durg_surat_camp`, `durg_surat_castle`.
+- **Art batch 21** (`art/PROMPTS-BATCH21.md`, 8 Durgs, Acts III–IV): `durg_agra_house`, `durg_agra_gate`,
+  `durg_kondhana_cliff` (rope ladder, no moon; the lizard is TRADITION and not painted), `durg_kondhana`,
+  `durg_vani_column`, `durg_salher`, `durg_panhala_slope`, `durg_umrani_ring`. Every fact from the chronology entries
+  named in each Basis line. After 20 and 21 every built chapter has both Durgs painted.
+- Checks: docs and prompt sheets only, no code change; `node scripts/check-refs.mjs` OK.

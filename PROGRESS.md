@@ -137,3 +137,4 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 - [ ] Gate 3 — through the coronation
 - [ ] Gate 4 — Act V, Duel, challenges
 - [ ] Release — Google Play
+- [x] Batch 19 Durg tiles reviewed (session 23); prompt sheets 20 and 21 written (the last nineteen Durgs).
