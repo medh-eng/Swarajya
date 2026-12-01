@@ -1110,3 +1110,7 @@ Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth
   on turn 10 (Durg destroyed) → VICTORY with the win text and "Surat and Vani" offered; zero console errors. Vani →
   "Hold the road" → won on turn 4 (plunder 12/12) before the reinforcement; second run with a passive player: on the enemy's
   turn 4 Daud Khan and the Topkhana arrive (painted, after the preload fix), zero errors.
+
+## 30 Nov 2026 · Agra art review
+
+Added the five Batch 11 cards and the monsoon courtyard. The Darbar card follows the established Shivaji Maharaj portrait. The Hiroji and Madari scenes retain their tradition labels in the prompt sheet. The Agra scenario remains planned.
