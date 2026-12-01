@@ -1361,3 +1361,8 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   optional `durg_fateh_khan_camp`. The chapter uses the 1665 `purandar` battlefield and `durg_bijapur_camp` until then.
 - **Note:** with no season set, the screens show the engine default "Sharad · Autumn" (no special rule). The month of the
   fight is not in the chronology; the label is the default, not a claim. Remove it if a season-less display is added.
+- **Playtest** (playwright-core, system Chrome, `vite preview`, save seeded through Torna): campaign map → Purandar 1648
+  node → briefing (title, place, objective) → "Man the walls" → the fort on the line, a Hasham on the Yudhbhumi → the
+  first-move bot lost on turn 9 (the fort fell) → DEFEAT with Fateh Khan's card (drawn placeholder until batch 23), the
+  lose text, "Fight again" / "Title screen"; zero console errors. Checks: `npm test` 252 passed (golden, check-refs),
+  `tsc`, build.
