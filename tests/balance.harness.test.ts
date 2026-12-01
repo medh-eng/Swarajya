@@ -44,6 +44,7 @@ import { UMRANI } from '../src/campaign/umrani';
 import { TIRUVADI } from '../src/campaign/tiruvadi';
 import { KHANDERI } from '../src/campaign/khanderi';
 import { SANGAMNER } from '../src/campaign/sangamner';
+import { PURANDAR_1648 } from '../src/campaign/purandar1648';
 import { BHET_STANCES, resolveBhet } from '../src/engine/bhet';
 
 const BAND: [number, number] = [45, 70]; // Gate 1 band, CLAUDE.md
@@ -88,7 +89,7 @@ function winPct(mk: (seed: number) => GameState, lvl: 'easy' | 'normal' | 'searc
 describe.skipIf(!process.env.BALANCE)('balance harness (run with BALANCE=1)', () => {
   it('skill ladder (beginner / standard / careful player) per chapter', () => {
     const chapters: [string, (s: number) => GameState][] = [
-      ['Torna', s => TORNA.game(s)], ['Jaoli', s => JAOLI.game(s)], ['Pratapgad', s => PRATAPGAD.game(s)],
+      ['Torna', s => TORNA.game(s)], ['Purandar 1648', s => PURANDAR_1648.game(s)], ['Jaoli', s => JAOLI.game(s)], ['Pratapgad', s => PRATAPGAD.game(s)],
       ['Kolhapur', s => KOLHAPUR.game(s)], ['Pavan Khind', s => PAVANKHIND.game(s)], ['Chakan', s => CHAKAN.game(s)],
       ['Umberkhind', s => UMBERKHIND.game(s)], ['Lal Mahal', s => LALMAHAL.game(s)], ['Surat', s => SURAT.game(s)],
       ['Purandar', s => PURANDAR.game(s)],
@@ -125,6 +126,7 @@ describe.skipIf(!process.env.BALANCE)('balance harness (run with BALANCE=1)', ()
   it('Tiruvadi', () => { report('Tiruvadi', s => TIRUVADI.game(s)); });
   it('Khanderi', () => { report('Khanderi', s => KHANDERI.game(s)); });
   it('Sangamner', () => { report('Sangamner', s => SANGAMNER.game(s)); });
+  it('Purandar 1648', () => { report('Purandar 1648', s => PURANDAR_1648.game(s)); });
   it('Purandar by Bhet outcome', () => {
     let sum = 0;
     for (const p of BHET_STANCES) {

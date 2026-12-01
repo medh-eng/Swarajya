@@ -121,13 +121,19 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 ## Session 24 (1 Dec 2026): art batches 17, 20, 21 reviewed; chapters 20, 20b, 21 built
 - [ ] **Pon: merge PR #11** (now also carries batches 17, 20 and 21 and chapters 20, 20b, 21; PRs #12 and #13 are merged into it).
 - [ ] **Pon: play Tiruvadi → Khanderi → Sangamner → Raigad** (Campaign → after Tiruvadi).
-- [ ] **Pon: paint `art/PROMPTS-BATCH22.md`** (three Durgs: `durg_khanderi`, `durg_company_squadron`, `durg_sangamner_road`).
+- [x] **Pon painted `art/PROMPTS-BATCH22.md`** (PR #14, reviewed and merged into PR #11, session 25; aliases removed).
       Until then they borrow paintings through `src/assets/card-art-alias.json`; remove those three aliases when painted.
 - [ ] Optional art touch (not blocking): Umrani's ring (`durg_umrani_ring`) reads soft at card size; a crisper repaint is welcome.
 - [ ] Sangamner's and Khanderi's beginner rates: recheck with the Easy foe at the Gate.
 - [ ] Research: Sarkar pp. 316 and 318 (Khanderi, the 18 October fight) were not fetched (needed approval); the exact
       date stays unprinted until two sources give it.
-- [ ] Claude next: `ch02_purandar1648` (unblocked, session 23); the rest of Phase 1 step 9.
+- [x] `ch02_purandar1648` built (session 25).
+
+## Session 25 (1 Dec 2026): batch 22 merged; chapter 2 Purandar 1648 built; art batch 23 written
+- [ ] **Pon: paint `art/PROMPTS-BATCH23.md`**: `as_fateh_khan` (portrait), battlefield `purandar1648`, optional `durg_fateh_khan_camp`.
+- [ ] Claude, when batch 23 is in: set `battlefield: 'purandar1648'` in `src/campaign/purandar1648.ts` (and `durgArt` if the optional tile is painted).
+- [ ] Pon: play Torna → **Purandar, 1648** → Jaoli from the campaign map.
+- [ ] Claude next: the rest of Phase 1 step 9 (YUDDH scaffolding removal); CONTESTED #35; Acts II–IV VERIFY research pass.
 
 ## Session 22 (1 Dec 2026): batches 16 and 18 reviewed; chapters 18 and 19 built; art batch 19 written
 - [x] Batches 16 and 18 reviewed: all 12 cards and both battlefields fit their sheets and the dignity rules.

@@ -95,7 +95,7 @@
       "act": "act1",
       "order": 2,
       "phase": 2,
-      "status": "planned",
+      "status": "built",
       "title": "Purandar, 1648",
       "titleMr": "पुरंदर, १६४८",
       "date": "1648",
@@ -103,7 +103,7 @@
       "kind": "defend",
       "objective": {
         "type": "survive",
-        "turns": 12
+        "turns": 10
       },
       "conditions": {},
       "enemy": "adilshahi",

@@ -3,34 +3,34 @@
 *Read this first in every session. It is a snapshot, rewritten (not appended) at the end of each
 session. History of changes lives in `LOG.md`.*
 
-**Last updated:** 1 Dec 2026 (session 24) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done** → **Phase 3 done (chapters 12–18 built)** → **Phase 4 content done (chapters 19, 20, 20b, 21 built)** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
+**Last updated:** 1 Dec 2026 (session 25) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done** → **Phase 3 done (chapters 12–18 built)** → **Phase 4 content done (chapters 19, 20, 20b, 21 built)** · **every chapter of the campaign is now built** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
 
 ## In one paragraph
 Swarajya is a KARDS-style card game of Chhatrapati Shivaji Maharaj's life and wars, built on the YUDDH engine
-(ruleset `'swarajya'`). **Session 24 (1 Dec 2026):** Pon's art PRs #12 (batch 17: Khanderi, Sangamner, Raigad) and #13
-(batches 20–21: nineteen Durgs) reviewed against their sheets and merged into the PR #11 branch. All fit: Mai Nayak and
-the island, the Company frigate and Siddi galliots, Sidhoji and Ranmast Khan with dignity and no deaths, Raigad an empty
-dawn. One soft note: `durg_umrani_ring` reads soft at card size (optional repaint). **The campaign now runs to the end:**
-Tiruvadi → **ch20 Khanderi** (a sea battle: new DESIGN 3.13 `sea`, `ship`, `buffShips`, Gad `shipsAtk`; survive 9
-turns, Daulat Khan's fleet on turn 4; 62.3%) → **ch20b Sangamner** (rearguard, survive 8, Sidhoji against Ranmast Khan;
-51.3%) → **ch21 Raigad** epilogue scene (`raigad`: 3 April 1680, 5 April noted; Rajaram installed; Sambhaji at Raigad in
-June; the shahir's closing song). The frigate is now named **The Revenge** (Sarkar p. 317 W-SARKAR-KHANDERI + Apte via
-The Week). Khanderi's and Sangamner's three Durgs borrow paintings (`card-art-alias.json`) until Pon paints
-`art/PROMPTS-BATCH22.md`. Needs Pon: merge PR #11; play Tiruvadi → Raigad; paint batch 22; decide D-31/Q-09; Gate 1
-phone playtest.
+(ruleset `'swarajya'`). **Session 25 (1 Dec 2026):** Pon's batch 22 (PR #14: `durg_khanderi`, `durg_company_squadron`,
+`durg_sangamner_road`) reviewed against `art/PROMPTS-BATCH22.md`, all three fit, merged into the PR #11 branch; the
+three Durg aliases are removed (`card-art-alias.json` is now empty). **Chapter 2, Purandar 1648, built**
+(`src/campaign/purandar1648.ts`), between Torna and Jaoli: Shahaji is Bijapur's prisoner; Fateh Khan besieges Purandar;
+hold 10 turns with `sw_gad_purandar` on the line and one Hasham already below it. New card **`as_fateh_khan`** (epic,
+5 cost, Vega, buffLine; refs C-1648-SHAHAJI); History note with the release date CONTESTED (#36) and the fallen officer
+unnamed (#37); Baji Pasalkar, Kavji, Belsar and Shirwal not used (VERIFY). Balance **58.0%** (300 games), ladder
+8 / 51 / 100. It uses the 1665 `purandar` battlefield until Pon paints **`art/PROMPTS-BATCH23.md`** (Fateh Khan,
+battlefield `purandar1648`, optional `durg_fateh_khan_camp`). With this, every chapter in `data/chapters.json` is built.
+Needs Pon: merge PR #11; play Torna → Purandar 1648 → Jaoli and Tiruvadi → Raigad; paint batch 23; decide D-31/Q-09;
+Gate 1 phone playtest.
 
-Map order: Maval → Torna → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal →
+Map order: Maval → Torna → **Purandar 1648** → Jaoli → Pratapgad → Kolhapur → Pavan Khind → Chakan → Umberkhind → The Lal Mahal →
 Surat → Purandar (→ treaty) → Agra → Kondhana → Surat and Vani → Salher → Panhala by Night → Umrani (→ Nesari →
-Rajyabhishek) → Tiruvadi → Khanderi → Sangamner (→ Raigad). All battles in band at Standard (Torna 58.3, Jaoli 50.0,
-Pratapgad 58.7, Kolhapur 54.0, Pavan Khind 57.3, Chakan 56.7, Umberkhind 56.7, Lal Mahal 55.0, Surat 57.7, Purandar 51.0
-in its 40–60 lost-chapter band, Kondhana 60.7, Surat and Vani 60.7, Salher 66.3, Panhala 50.0, Umrani 57.3, Tiruvadi
-64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (DESIGN 9).
+Rajyabhishek) → Tiruvadi → Khanderi → Sangamner (→ Raigad). All battles in band at Standard (Torna 58.3, Purandar 1648
+58.0, Jaoli 50.0, Pratapgad 58.7, Kolhapur 54.0, Pavan Khind 57.3, Chakan 56.7, Umberkhind 56.7, Lal Mahal 55.0, Surat 57.7,
+Purandar 51.0 in its 40–60 lost-chapter band, Kondhana 60.7, Surat and Vani 60.7, Salher 66.3, Panhala 50.0, Umrani 57.3,
+Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (DESIGN 9).
 
 ## Start here (next session)
 1. Read this file, `TASKS.md` ("Phase 2" and "Phase 3"), the last three `LOG.md` entries, then `CLAUDE.md`.
 2. `npm ci`, then `npm test`, `npx tsc --noEmit`, `npm run build`: all must pass before you change anything.
-3. Next Claude work: when batch 22 is painted, remove the three Durg aliases in `src/assets/card-art-alias.json`.
-   Then `ch02_purandar1648` (unblocked), the rest of Phase 1 step 9, CONTESTED #35.
+3. Next Claude work: when batch 23 is painted, set `battlefield: 'purandar1648'` in `src/campaign/purandar1648.ts`.
+   Then the rest of Phase 1 step 9 (YUDDH scaffolding removal), CONTESTED #35, the Acts II–IV VERIFY research pass.
 4. Before adding a scenario: `heroCard`, `defeatCard` and a campaign node's `face` must be ids in
    `src/data/cards.json` (not only the draft), or `cardFace()` throws when the screen opens. A card ported from the
    draft must be removed from `data/cards.draft.json` (check-refs fails on a duplicate id).
@@ -53,7 +53,7 @@ in its 40–60 lost-chapter band, Kondhana 60.7, Surat and Vani 60.7, Salher 66.
 | People and spellings | `history/PEOPLE.md` | v1 |
 | AI reports review | `history/AI-REPORTS-REVIEW.md` | ChatGPT and Gemini reports checked claim by claim |
 | Purandare check list | `history/PURANDARE-CHECK.md` | Rows checked from the pages Pon sent (not a gate, D-22); no more pages needed unless a point is disputed |
-| Chapters (design data) | `data/chapters.json` | 23 (`ch02_purandar1648` planned, unblocked session 23; ch20, ch20b, ch21 built session 24) |
+| Chapters (design data) | `data/chapters.json` | 23, all built (`ch02_purandar1648` built session 25) |
 | Cards (design data) | `data/cards.draft.json` | draft roster (ported cards removed; session 22 ported seven: `sw_chhatrapati`, `sw_ashta_pradhan`, `sw_hambirrao`, `gk_madanna`, `gk_topkhana`, `as_sher_khan_lodi`, `sw_ganimi_kava`), unbalanced, not loaded |
 | Ref checker | `scripts/check-refs.mjs` | in `npm test`; passes (1 warning: `jm_hanmantrao` VERIFY) |
 | Engine (rules, AI, search) | `src/engine/` | YUDDH baseline + `ruleset.ts` (`isYuddhRules`, `isSwarajyaRules`); **Gad card type + `capture` objective** (DESIGN 3.1, 3.6; session 8); **Bhet mechanic** (`bhet.ts`: `chooseBhetStance`, `resolveBhet`; DESIGN 3.5; session 8); **Ganim keyword** (`canFallback` + `fallback` Action, `ganimFallback` AI heuristic; DESIGN 3.3; Phase 2 step 1, session 8) |
@@ -64,8 +64,7 @@ in its 40–60 lost-chapter band, Kondhana 60.7, Surat and Vani 60.7, Salher 66.
 | Main / wiring | `src/main.ts` | title → campaign (Swarajya-only pool) → [Bhet scene when `sc.bhet` is set] → battle → next chapter, fully wired (session 8; was a placeholder) |
 | Tests | `tests/` | golden, rules, morale, search, duel, net, standing, rewards, seleucid, duelBalance, `swarajya.test.ts`, `gad.test.ts`, `scenarios.test.ts`, `bhet.test.ts`, `ganim.test.ts`, `khind.test.ts`, `survive-attrition.test.ts`, `balance.harness.test.ts` (BALANCE=1); `tests/e2e/swarajyaPlaytest.cjs` for the mandatory real playtest |
 | Deploy | `.github/workflows/deploy.yml` | test + build + publish to `gh-pages` on every push to main; live at https://medh-eng.github.io/Swarajya/ (was 7 commits stale — pushed and confirmed live, session 8) |
-| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH21.md` (20 and 21 the last nineteen Durgs: session 23; 16 coronation + Tiruvadi, 17 Khanderi, Sangamner, Raigad: session 20; 18 Agra Raje + navy: session 21; 19 the first eight Durgs: session 22) | Batches 1–16 and 18 painted (14–16 and 18 reviewed, in PR #11). Batch 19 painted and reviewed (session 23). Batches 20 and 21 painted and registered, awaiting review. Batch 17 awaits painting |
-| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH21.md` (20 and 21 the last nineteen Durgs: session 23; 16 coronation + Tiruvadi, 17 Khanderi, Sangamner, Raigad: session 20; 18 Agra Raje + navy: session 21; 19 the first eight Durgs: session 22) | Batches 1–16 and 18 painted (14–16 and 18 reviewed, in PR #11). Batch 19 painted and reviewed (session 23). Batch 17 has seven cards and three landscapes ready for review. Batches 20 and 21 await painting |
+| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH23.md` (23 Purandar 1648: session 25; 22 the Khanderi/Sangamner Durgs: session 24) | **Batches 1–22 all painted and reviewed** (14–22 in PR #11). **Batch 23 awaits painting** |
 | Art (painted) | `art/source/cards/`, `art/source/battlefields/` | Batch 1 complete: 20 of 20 cards, 3 of 3 battlefields (`torna`, `pratapgad`, `maval` — Pon painted `maval` 25 Nov 2026, same session) |
 | Sound | — | none yet (icons and favicon drawn in code) |
 
@@ -203,7 +202,7 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 (Q-01 and Q-02 resolved: D-14, D-13; the old Q-07 and Q-08 became D-15 and D-16.)
 
 ## Known gaps (VERIFY before use)
-- C-1648-SHAHAJI: the Fateh Khan battle at Purandar (blocks `ch02_purandar1648`).
+- C-1648-SHAHAJI: Baji Pasalkar's death, Kavji at Shirwal, Fateh Khan's camp at Belsar (not used in ch02).
 - C-1647-EXPANSION: order and dates of individual forts.
 - C-1670-RECAPTURE: which forts, when.
 - C-1677-VENKOJI (battle).
@@ -216,5 +215,6 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 ## Next three things
 1. Pon: merge PR #11 (art batches 14–21, chapters 12 and 15–21, prompt sheets 16–22); play Tiruvadi → Khanderi →
    Sangamner → Raigad from the campaign map; answer Q-09 (campaign packs and ads).
-2. Pon: paint batch 22 (three Durgs for Khanderi and Sangamner); optionally repaint `durg_umrani_ring` crisper.
-3. Claude: `ch02_purandar1648`; Phase 1 step 9 (YUDDH scaffolding removal); the Gate 1 checklist.
+2. Pon: paint batch 23 (Fateh Khan, the 1648 Purandar battlefield, optional camp tile); play Purandar 1648;
+   optionally repaint `durg_umrani_ring` crisper.
+3. Claude: Phase 1 step 9 (YUDDH scaffolding removal); the Gate 1 checklist; Acts II–IV VERIFY research.

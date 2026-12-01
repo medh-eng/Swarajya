@@ -3412,6 +3412,7 @@
       "refs": [
         "C-1630-BIRTH",
         "C-1646-TORNA",
+        "C-1648-SHAHAJI",
         "C-1659-PRATAPGAD"
       ]
     },
@@ -3540,6 +3541,28 @@
       "rarity": "common",
       "basis": "GENERIC",
       "refs": []
+    },
+    {
+      "id": "as_fateh_khan",
+      "name": "Fateh Khan",
+      "sub": "Sent by Bijapur, 1648",
+      "empire": "adilshahi",
+      "type": "unit",
+      "cost": 5,
+      "op": 2,
+      "atk": 3,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "deploy": "buffLine",
+      "text": "Vega. Deploy — his other units in this line get +1 attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1648-SHAHAJI"
+      ]
     },
     {
       "id": "as_rustam_zaman",
@@ -4126,6 +4149,7 @@
       "rarity": "epic",
       "basis": "HISTORY",
       "refs": [
+        "C-1648-SHAHAJI",
         "C-1665-PURANDAR",
         "C-1665-TREATY"
       ]

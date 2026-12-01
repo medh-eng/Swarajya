@@ -658,6 +658,22 @@
 "as_hasham*8"
 ]
 },
+"ch02_purandar1648": {
+"player": [
+"sw_mavla*4",
+"sw_hetkari*4",
+"sw_havaldar*3",
+"sw_bargir*3",
+"sw_shiledar*2",
+"sw_jijau_counsel*2",
+"sw_shivaji*1"
+],
+"enemy": [
+"as_fateh_khan*1",
+"as_hasham*9",
+"as_gaja*2"
+]
+},
 "ch01_torna": {
 "player": [
 "sw_bargir*5",

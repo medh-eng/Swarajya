@@ -8,6 +8,7 @@ import { findUnit } from '../src/engine';
 import { MAVAL_TUTORIAL } from '../src/campaign/mavalTutorial';
 import { TORNA } from '../src/campaign/torna';
 import { JAOLI } from '../src/campaign/jaoli';
+import { PURANDAR_1648 } from '../src/campaign/purandar1648';
 import { PRATAPGAD } from '../src/campaign/pratapgad';
 import { KOLHAPUR } from '../src/campaign/kolhapur';
 import { PAVANKHIND } from '../src/campaign/pavankhind';
@@ -40,9 +41,11 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     }
   });
 
-  it('chains ch00_maval → ch01_torna → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind → ch09_lalmahal → ch10_surat → ch11_purandar → ch12_agra → ch13_kondhana → ch14_vani → ch15_salher → ch16_panhala → ch17_umrani_nesari by nextId', () => {
+  it('chains ch00_maval → ch01_torna → ch02_purandar1648 → ch03_jaoli → ch04_pratapgad → ch05_kolhapur → ch06_pavankhind → ch07_chakan → ch08_umberkhind → ch09_lalmahal → ch10_surat → ch11_purandar → ch12_agra → ch13_kondhana → ch14_vani → ch15_salher → ch16_panhala → ch17_umrani_nesari by nextId', () => {
     expect(MAVAL_TUTORIAL.nextId).toBe('ch01_torna');
-    expect(TORNA.nextId).toBe('ch03_jaoli');
+    expect(TORNA.nextId).toBe('ch02_purandar1648');
+    expect(PURANDAR_1648.nextId).toBe('ch03_jaoli');
+    expect(scenarioById('ch02_purandar1648')).toBe(PURANDAR_1648);
     expect(JAOLI.nextId).toBe('ch04_pratapgad');
     expect(scenarioById('ch03_jaoli')).toBe(JAOLI);
     expect(PRATAPGAD.nextId).toBe('ch05_kolhapur');
@@ -86,7 +89,7 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
   });
 
   it('is reachable as its own campaign, in chapter order', () => {
-    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat', 'ch11_purandar', 'ch12_agra', 'ch13_kondhana', 'ch14_vani', 'ch15_salher', 'ch16_panhala', 'ch17_umrani_nesari', 'ch19_tiruvadi', 'ch20_khanderi', 'ch20b_sangamner']);
+    expect(SWARAJYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['ch00_maval', 'ch01_torna', 'ch02_purandar1648', 'ch03_jaoli', 'ch04_pratapgad', 'ch05_kolhapur', 'ch06_pavankhind', 'ch07_chakan', 'ch08_umberkhind', 'ch09_lalmahal', 'ch10_surat', 'ch11_purandar', 'ch12_agra', 'ch13_kondhana', 'ch14_vani', 'ch15_salher', 'ch16_panhala', 'ch17_umrani_nesari', 'ch19_tiruvadi', 'ch20_khanderi', 'ch20b_sangamner']);
   });
 
   it('ch01_torna starts with Bijapur’s fort already on the board, waiting to be captured', () => {
@@ -100,6 +103,16 @@ describe('the Swarajya vertical slice (Phase 1 step 5)', () => {
     const st = PRATAPGAD.game(1);
     expect(st.front.owner).toBe(1);
     expect(st.front.units.some(u => u.cardId === 'as_afzal_khan')).toBe(true);
+  });
+
+  it('ch02_purandar1648: hold Purandar against Fateh Khan; the fort is on the line and every id the screens draw is a loaded card', () => {
+    const st = PURANDAR_1648.game(1);
+    expect(st.players[1].empire).toBe('adilshahi');
+    expect(st.objective).toEqual({ type: 'survive', turns: 10 });
+    expect(st.players[0].support.some(u => u.cardId === 'sw_gad_purandar')).toBe(true);
+    const node = SWARAJYA_CAMPAIGN.find(n => n.scenario.id === 'ch02_purandar1648')!;
+    for (const id of [PURANDAR_1648.heroCard, PURANDAR_1648.defeatCard, node.face, ...PURANDAR_1648.playerDeck, ...PURANDAR_1648.enemyDeck]) expect(CARDS[id], id).toBeDefined();
+    expect(PURANDAR_1648.enemyDeck).toContain('as_fateh_khan');
   });
 
   it('ch03_jaoli: the Mores fight as their own faction, and every id the screens draw is a loaded card', () => {

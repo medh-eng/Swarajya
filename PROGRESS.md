@@ -112,7 +112,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 |---|---|---|---|---|---|---|
 | 0 | The Mavlas of the Maval (tutorial) | [x] | [x] | [x] (placeholder ground) | n/a | built, unbalanced |
 | 1 | Torna | [x] | [x] | [x] (painted) | [ ] | built, unbalanced |
-| 2 | Purandar 1648 | — | — | — | — | blocked (VERIFY) |
+| 2 | Purandar 1648 | [x] | [x] | [~] (1665 Purandar ground until batch 23) | [x] 58.0% | built (session 25) |
 | 3 | Jaoli | [x] | [x] | [x] | [x] 50.0% | built |
 | 4 | Pratapgad | [x] | [x] | [x] (painted) | [ ] | built, unbalanced (battle only — Bhet minigame not yet built, step 6) |
 | 5 | Kolhapur | [x] | [x] | [x] | [x] 54.0% | built |

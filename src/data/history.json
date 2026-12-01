@@ -421,6 +421,31 @@
       "source": "Sources: standard accounts of Shivaji's early campaigns (W-SHIVAJI, W-TORNA); Babasaheb Purandare, Raja Shivachhatrapati, Vol. I.",
       "epilogue": "Torna was the first stone of Swarajya. Thirteen years later, at the foot of another fort built with its treasure, Shivaji would face the Bijapur general sent to end his rebellion."
     },
+    "ch02_purandar1648": {
+      "kicker": "PURANDAR · BIJAPUR STRIKES BACK · 1648",
+      "happened": "Alarmed by the young Raje's forts, the Bijapur government moved against his father first: on 25 July 1648 Shahaji was arrested in the Karnatak, by the hand of the Maratha sardar Baji Ghorpade. At the same time Bijapur sent an army under Fateh Khan against Shivaji. It besieged Purandar; the defenders sallied out and beat it, an officer of Fateh Khan's was killed, and Fateh Khan fell back routed. Shahaji was released in 1649, on condition that his sons gave up Kondhana and Bangalore.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Shahaji's arrest and release, and the defeat of Fateh Khan's force near Purandar, rest on two independent scholarly accounts (Vaidya and Sardesai), and a Bijapur letter of August 1649 to the Shirwal deshmukh confirms the campaign."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The date of Shahaji's release: Vaidya and Sardesai give 16 May 1649, from the Jedhe chronology; Sarkar thinks he was held until Jinji fell at the end of 1649. Which Bijapur officer fell at Purandar is also disputed, so the game does not name him."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Popular retellings add names and details to the fight (who fell on Shivaji's side, where Fateh Khan camped, a second skirmish at Shirwal). They rest on one source or none, so the game leaves them out. The Shivabharat, the earliest poem to tell the battle, adds epic colour of its own."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the siege is one battle of a few turns, fought by the Raje himself. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For Bijapur this was a border rising to be put down quickly while the father was held as surety; the answer that worked was Shahaji's arrest, not the army sent to Purandar.",
+      "source": "Sources: C. V. Vaidya, Shivaji the Founder of Maratha Swaraj, ch. IX (W-VAIDYA-1931); G. S. Sardesai, New History of the Marathas, vol. I (W-SARDESAI-NH1); Jadunath Sarkar, Shivaji and His Times, ch. II (W-SARKAR-CH2); Babasaheb Purandare, Raja Shivachhatrapati, Vol. I, pp. 167-169 (the run-up). Chronology C-1648-SHAHAJI.",
+      "epilogue": "For the next few years Shivaji took no new forts and strengthened what he held, while his father's safety hung on Bijapur's goodwill."
+    },
     "ch03_jaoli": {
       "kicker": "JAOLI · 1656",
       "happened": "The Mores of Jaoli, Maratha lords who held a forested valley for Bijapur under the title Chandrarao, quarrelled with Shivaji over land in the Maval, sheltered a fugitive from his justice and raided Rohidkhore. After warnings went unanswered, Shivaji moved against them with the Deshmukhs of the Maval. Following Purandare's dates, Jaoli was taken in January 1656; Chandrarao fled to the fort of Rairi and surrendered there after about a month's siege, in April–May. Rairi was repaired and renamed Raigad, and the Jaoli forts passed to Swarajya.",

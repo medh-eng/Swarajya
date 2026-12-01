@@ -29,6 +29,7 @@ import { VIKRAM_RETURN_SCENARIO } from './vikramReturn';
 import { MAVAL_TUTORIAL } from './mavalTutorial';
 import { TORNA } from './torna';
 import { JAOLI } from './jaoli';
+import { PURANDAR_1648 } from './purandar1648';
 import { PRATAPGAD } from './pratapgad';
 import { KOLHAPUR } from './kolhapur';
 import { PAVANKHIND } from './pavankhind';
@@ -119,6 +120,7 @@ export const CHOLA_CAMPAIGN: CampaignNode[] = [
 export const SWARAJYA_CAMPAIGN: CampaignNode[] = [
   { scenario: MAVAL_TUTORIAL, face: 'sw_jijau_counsel', blurb: "Jijabai's counsel and a mavla's first lessons." },
   { scenario: TORNA, face: 'sw_gad_torna', blurb: 'Take Torna before Bijapur reacts.' },
+  { scenario: PURANDAR_1648, face: 'sw_gad_purandar', blurb: 'Hold Purandar against Fateh Khan while Shahaji is a prisoner.' },
   { scenario: JAOLI, face: 'jm_chandrarao', blurb: 'Break the Mores in their forest valley.' },
   { scenario: PRATAPGAD, face: 'as_afzal_khan', blurb: 'Meet Afzal Khan below Pratapgad.' },
   { scenario: KOLHAPUR, face: 'as_rustam_zaman', blurb: 'Strike Rustam Zaman before he is ready.' },

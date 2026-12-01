@@ -1339,3 +1339,25 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   its plate (faction label now "Company & Siddi"); the Revenge's card text overran its box (now "Ranged. A ship. The
   Company frigate, 1679."). The playtest script now clicks the topmost of two same-named buttons.
 - Checks: `npm test` 251 passed / 21 skipped (golden and check-refs included), `npx tsc --noEmit`, `npm run build`.
+
+## 1 Dec 2026 · session 25 · Claude · batch 22 reviewed; chapter 2 Purandar 1648 built; art batch 23 written
+- **Art:** PR #14 (batch 22: `durg_khanderi`, `durg_company_squadron`, `durg_sangamner_road`, all 1536²) checked against
+  `art/PROMPTS-BATCH22.md`: unfinished island walls with scaffolding and a plain saffron pennant; the frigate broadside with
+  two galliots, plain pennants; the rearguard across the road with the army's dust beyond, no fighting. All fit. Merged
+  (fast-forward) into `art/prompts-14-15`; the three aliases removed from `src/assets/card-art-alias.json`.
+- **Chapter 2, Purandar 1648** (`src/campaign/purandar1648.ts`, `PURANDAR_1648`): `survive` 10 turns, Adilshahi foe,
+  no season (the month is unknown). Preset: `sw_gad_purandar` on the player's line, one `as_hasham` on the Yudhbhumi.
+  Deck `ch02_purandar1648` in `src/data/decks.json` (early Swarajya roster + Shivaji; Fateh Khan, Hasham, Gaja).
+  New card `as_fateh_khan` (epic, 5, 3/5, Vega, buffLine; C-1648-SHAHAJI); `sw_gad_purandar` and `sw_shivaji` gain the
+  ref. History note `ch02_purandar1648` (HISTORY: arrest, release in 1649, Fateh Khan beaten at Purandar; CONTESTED:
+  release date #36, the fallen officer #37; TRADITION: the names and places popular retellings add; INVENTED).
+  Torna's `nextId` → ch02 → Jaoli; campaign node face `sw_gad_purandar`. `data/chapters.json` status `built`, turns 10.
+  PEOPLE.md: Fateh Khan row. CHRONOLOGY C-1648-SHAHAJI Game line updated. DESIGN §5 row 2 filled in.
+- **Balance** (300 AI games): two Hasham preset 37.0%; one Hasham 58.0% (kept); player hq 20 would be 67.3%.
+  Ladder easy / standard / careful: 8 / 51 / 100 (the same shape as Kondhana's 1 / 54 / 100).
+- **Tests:** `tests/scenarios.test.ts` (chain, campaign order, a ch02 case: objective, fort on the line, every drawn id
+  loaded); `tests/balance.harness.test.ts` lists the chapter.
+- **New sheet** `art/PROMPTS-BATCH23.md`: `as_fateh_khan` (5:7), battlefield `purandar1648` (16:9, monsoon, Bijapur camp),
+  optional `durg_fateh_khan_camp`. The chapter uses the 1665 `purandar` battlefield and `durg_bijapur_camp` until then.
+- **Note:** with no season set, the screens show the engine default "Sharad · Autumn" (no special rule). The month of the
+  fight is not in the chronology; the label is the default, not a claim. Remove it if a season-less display is added.

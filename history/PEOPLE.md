@@ -56,6 +56,7 @@ Basis column: what we may show about them. `TRADITION` people (or deeds) are lab
 | Siddi Jauhar | Abyssinian general; besieged Panhala 1660 | C-1660-PANHALA-SIEGE | `as_siddi_jauhar` | HISTORY |
 | Siddi Masud | Led the pursuit to Ghod Khind | C-1660-PAVANKHIND | `as_siddi_masud` | HISTORY |
 | Baji Ghorpade | Maratha sardar who arrested Shahaji, 1648 | C-1648-SHAHAJI | none | HISTORY |
+| Fateh Khan | Bijapur commander sent against Shivaji; beaten at Purandar, 1648 | C-1648-SHAHAJI | `as_fateh_khan` | HISTORY (Vaidya, Sardesai) |
 | Abdullah Khan | Commandant of Vellore; surrendered Aug 1678 | C-1677-VELLORE | none | HISTORY |
 | Bahlol Khan (Abdul Karim) | General at Umrani and Nesari, 1673–74 | C-1673-UMRANI, C-1674-NESARI | `as_bahlol_khan` | HISTORY |
 | Sher Khan Lodi | Bijapur commander in the south; Tiruvadi 1677 | C-1677-TIRUVADI | `as_sher_khan_lodi` | HISTORY |

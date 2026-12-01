@@ -181,7 +181,7 @@ Machine-readable list: `data/chapters.json` (each with `refs` to the chronology)
 |---|---|---|---|---|
 | 0 | The Mavlas of the Maval (tutorial) | c. 1640s | coached | basics; Jijabai's counsel |
 | 1 | Torna | 1646 | `capture` a Gad | Gad cards |
-| 2 | *(Purandar, 1648 — blocked: VERIFY)* | 1648 | defend | — |
+| 2 | Purandar, 1648 | 1648 | defend (`survive` 10) | holding a Gad under siege; Fateh Khan |
 | 3 | Jaoli | 1656 | forest assault | Raksha walls in woods |
 | 4 | Pratapgad | 10 Nov 1659 | **Bhet** + battle | parley, Wagh Nakh |
 | 5 | Kolhapur | 28 Dec 1659 | open field | flanking cavalry |
