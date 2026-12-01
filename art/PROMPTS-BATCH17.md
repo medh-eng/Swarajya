@@ -183,16 +183,16 @@ images.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_mainayak` | [ ] |
-| 2 | `cards/sw_gad_khanderi` (square) | [ ] |
-| 3 | `cards/ei_revenge` | [ ] |
-| 4 | `cards/sd_siddi_admiral` | [ ] |
-| 5 | `cards/sw_sidhoji` | [ ] |
-| 6 | `cards/sw_galbat` (optional) | [ ] |
-| 7 | `cards/mg_ranmast_khan` (optional) | [ ] |
-| B20 | `battlefields/khanderi` | [ ] |
-| B20b | `battlefields/sangamner` | [ ] |
-| B21 | `battlefields/raigad` | [ ] |
+| 1 | `cards/sw_mainayak` | [x] |
+| 2 | `cards/sw_gad_khanderi` (square) | [x] |
+| 3 | `cards/ei_revenge` | [x] |
+| 4 | `cards/sd_siddi_admiral` | [x] |
+| 5 | `cards/sw_sidhoji` | [x] |
+| 6 | `cards/sw_galbat` (optional) | [x] |
+| 7 | `cards/mg_ranmast_khan` (optional) | [x] |
+| B20 | `battlefields/khanderi` | [x] |
+| B20b | `battlefields/sangamner` | [x] |
+| B21 | `battlefields/raigad` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_mainayak`,
 `sw_gad_khanderi`, `ei_revenge`, `sd_siddi_admiral`, `sw_sidhoji`, `sw_galbat`, `mg_ranmast_khan`, `khanderi`,

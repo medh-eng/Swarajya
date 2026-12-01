@@ -3,6 +3,7 @@
 *Tick boxes as work is done; never delete a line (strike it through and say why if dropped).
 Status words: planned · in progress · built · balanced · approved (by Pon at a Gate).*
 
+- [x] Batch 17 artwork prepared for review (seven cards and three landscapes).
 - [x] Batch 19 artwork delivered for review in PR #11 (eight square Durg tiles).
 
 ## Phase 0 · Foundation

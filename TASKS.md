@@ -131,9 +131,8 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [ ] **Pon: paint `art/PROMPTS-BATCH20.md`** (11 Durgs, Acts I–II: tutorial, Torna, Jaoli, Vishalgad, Chakan,
       Umberkhind, Lal Mahal, Surat) **and `art/PROMPTS-BATCH21.md`** (8 Durgs, Acts III–IV: Agra, Kondhana, Vani,
       Salher, Panhala, Umrani). After both, every built chapter has its two Durgs painted.
-- [ ] Pon: paint batch 17 (Khanderi, Sangamner, Raigad) so ch20 Khanderi can be built.
+- [ ] Pon: review the seven Batch 17 cards and the Khanderi, Sangamner and Raigad landscapes.
 - [ ] Claude (later): Durgs for Khanderi and Sangamner when those chapters are built.
-- [ ] **Pon: paint `art/PROMPTS-BATCH17.md`** (still open: Khanderi, Sangamner, Raigad).
 - [ ] Claude, next: **chapter 20 Khanderi** once batch 17 is in (the navy cards of batch 18 are painted: `sw_daulat_khan`,
       `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`; ships need the planned `ship` rules and `buffShips`/`shipsAtk`).
 - [ ] Claude: CONTESTED #35 (Hambirrao in June 1677: Mehendale or Sarkar on the Gujarat raid); Sher Khan's surrender
@@ -145,7 +144,7 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
       lose, the Nesari memorial follows.
 - [x] Painted `art/PROMPTS-BATCH16.md` (coronation + Tiruvadi: `sw_chhatrapati`, `sw_ashta_pradhan`,
       `sw_hambirrao`, `gk_madanna`, `as_sher_khan_lodi`, optional `gk_topkhana`; battlefields `raigad_darbar`, `tiruvadi`).
-- [ ] **Pon: paint `art/PROMPTS-BATCH17.md`** (Khanderi, Sangamner, Raigad: `sw_mainayak`, `sw_gad_khanderi`,
+- [x] **Paint `art/PROMPTS-BATCH17.md`** (Khanderi, Sangamner, Raigad: `sw_mainayak`, `sw_gad_khanderi`,
       `ei_revenge`, `sd_siddi_admiral`, `sw_sidhoji`, optional `sw_galbat`, `mg_ranmast_khan`; battlefields `khanderi`,
       `sangamner`, `raigad`).
 - [ ] Research: the English frigate's name at Khanderi (the draft called it "The Revenge"; not in the chronology).
