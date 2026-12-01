@@ -4,6 +4,7 @@
 Status words: planned · in progress · built · balanced · approved (by Pon at a Gate).*
 
 - [x] Generated and registered the nineteen square Durg tiles from Batches 20 and 21 for review.
+- [x] Batch 17 artwork prepared for review (seven cards and three landscapes).
 - [x] Batch 19 artwork delivered for review in PR #11 (eight square Durg tiles).
 
 ## Phase 0 · Foundation

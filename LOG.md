@@ -1301,3 +1301,8 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
 - Added the eleven Batch 20 and eight Batch 21 paintings at their prompt IDs. The square PNG masters retain their native 1254 × 1254 resolution. The asset converter produced all nineteen 720 × 720 WebPs.
 - Verified all nineteen campaign IDs and manifest entries. The tutorial loaded Pune Jagir and Border Post into their Durg frames in Chromium.
 - TypeScript and the production build passed. The test suite reported 240 passed and 19 skipped.
+## 1 December 2026 · Batch 17 artwork for review
+
+- Painted all seven cards from the Khanderi and Sangamner sheet, including Galbat and Ranmast Khan, and the Khanderi, Sangamner and Raigad landscapes. Raigad is an empty dawn memorial.
+- Exported opaque sRGB PNG masters and game WebPs. Checked all twenty image dimensions and all seven card manifest entries.
+- TypeScript and the production build passed. The suite reported 240 tests passed and 19 skipped. Chromium entered the Maval tutorial and decoded all ten Batch 17 WebPs from the built game without a page error.
