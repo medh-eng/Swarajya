@@ -1295,3 +1295,9 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   W-SAMBHAJI-ELDER, W-JAVLI-CAMPAIGN.
 - Checks: `npm test` 240 passed / 19 skipped (golden and check-refs included), `npx tsc --noEmit`, `npm run build`.
   No game code or card text changed (history files, chapters.json status only), so no playtest needed.
+
+## 1 December 2026 · Durg paintings for batches 20 and 21
+
+- Added the eleven Batch 20 and eight Batch 21 paintings at their prompt IDs. The square PNG masters retain their native 1254 × 1254 resolution. The asset converter produced all nineteen 720 × 720 WebPs.
+- Verified all nineteen campaign IDs and manifest entries. The tutorial loaded Pune Jagir and Border Post into their Durg frames in Chromium.
+- TypeScript and the production build passed. The test suite reported 240 passed and 19 skipped.

@@ -143,14 +143,14 @@ in by tiny lines of horsemen. Pale hot sky. The ring is closed.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/durg_agra_house` | [ ] |
-| 2 | `cards/durg_agra_gate` | [ ] |
-| 3 | `cards/durg_kondhana_cliff` | [ ] |
-| 4 | `cards/durg_kondhana` | [ ] |
-| 5 | `cards/durg_vani_column` | [ ] |
-| 6 | `cards/durg_salher` | [ ] |
-| 7 | `cards/durg_panhala_slope` | [ ] |
-| 8 | `cards/durg_umrani_ring` | [ ] |
+| 1 | `cards/durg_agra_house` | [x] |
+| 2 | `cards/durg_agra_gate` | [x] |
+| 3 | `cards/durg_kondhana_cliff` | [x] |
+| 4 | `cards/durg_kondhana` | [x] |
+| 5 | `cards/durg_vani_column` | [x] |
+| 6 | `cards/durg_salher` | [x] |
+| 7 | `cards/durg_panhala_slope` | [x] |
+| 8 | `cards/durg_umrani_ring` | [x] |
 
 *Names to keep exactly as written (they are the ids the game looks for; a typo creates a dead entry):
 `durg_agra_house`, `durg_agra_gate`, `durg_kondhana_cliff`, `durg_kondhana`, `durg_vani_column`, `durg_salher`,
