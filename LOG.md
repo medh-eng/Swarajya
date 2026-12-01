@@ -1111,6 +1111,10 @@ Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth
   "Hold the road" → won on turn 4 (plunder 12/12) before the reinforcement; second run with a passive player: on the enemy's
   turn 4 Daud Khan and the Topkhana arrive (painted, after the preload fix), zero errors.
 
+## 30 Nov 2026 · Agra art review
+
+Added the five Batch 11 cards and the monsoon courtyard. The Darbar card follows the established Shivaji Maharaj portrait. The Hiroji and Madari scenes retain their tradition labels in the prompt sheet. The Agra scenario remains planned.
+
 ## 1 Dec 2026 · session 19 · Claude · PR #6 conflicts resolved; art batches 14 and 15 prompt sheets
 - **PR #6 (batch 11 Agra art):** merged main into `art/batch-11-agra-review`. LOG.md and `src/assets/card-art.json` keep both
   sides (71 painted ids); STATE, TASKS and PROGRESS take main's. The Agra paintings were checked against batch 11 and are fine.
