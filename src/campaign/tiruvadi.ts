@@ -41,6 +41,8 @@ export const TIRUVADI: Scenario = {
   winText: turn => `By turn ${turn} Sher Khan's camp is broken in the dark. His horsemen hold the pursuit for a while in a wood on the road, then he gets away south with what is left, still pursued. In July the Chhatrapati comes to Tiruvadi himself to finish it.`,
   loseText: 'The moon sets with Sher Khan\'s camp still standing, and in the dark he slips away to the coast.',
   goLabel: 'Ride him down',
+  nextId: 'ch20_khanderi',
+  nextLabel: 'Khanderi',
   playerDeck, enemyDeck,
   // unreviewed Marathi, same status as the vertical slice's (Q-05) — see src/i18n.ts
   mr: {
@@ -49,6 +51,7 @@ export const TIRUVADI: Scenario = {
     briefing: 'रायगडावर अभिषेक झाल्यावर छत्रपती गोवळकोंड्याला मित्र करून दक्षिणेत उतरले आहेत: तेथील मंत्री मादण्णा आणि आकण्णा यांनी पैसा आणि तोफा पाठवल्या आहेत. जिंजी हाती आली आहे, आणि वेलोरला वेढा पडला आहे. विजापूरचा दक्षिणेतील सुभेदार शेरखान लोदी तिरुवडीचा किल्ला धरून आहे. आज रात्री तो किनाऱ्याकडे निसटून जाणार आहे. तुमच्या घोडदळाला खबर लागली आहे. चंद्र मावळण्याआधी त्याला गाठा, नाहीतर तो हातचा जाईल.',
     objective: `${TIRUVADI_TURNS} डावांच्या आत, तो निसटण्यापूर्वी शेरखानाची छावणी मोडा. रात्री तुमची पथके घाव घालेपर्यंत लपलेली राहतात.`,
     goLabel: 'पाठलाग करा',
+    nextLabel: 'खांदेरी',
     winText: turn => `${turn} व्या डावापर्यंत अंधारात शेरखानाची छावणी मोडली आहे. वाटेतल्या एका रानात त्याचे स्वार काही काळ पाठलाग अडवतात, मग उरलेल्यांसह तो दक्षिणेकडे निसटतो, पाठलाग चालूच राहतो. जुलैमध्ये ते काम संपवायला छत्रपती स्वतः तिरुवडीला येतात.`,
     loseText: 'शेरखानाची छावणी उभी असतानाच चंद्र मावळतो, आणि अंधारात तो किनाऱ्याकडे निसटतो.'
   },

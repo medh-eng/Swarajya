@@ -13,13 +13,13 @@ export type Keyword = 'veg' | 'raksha' | 'dhuan' | 'ganim';
 export type CardType = 'unit' | 'order' | 'yantra' | 'gad';
 /** DESIGN 3.1: the standing benefit a Gad gives the side that holds it, while it stands.
     'none' = no standing benefit (a bare fort, e.g. an enemy-held Torna waiting to be taken).
-    durgWard is wired (session 13, Chakan); shipsAtk is recorded for later chapters (Sindhudurg, Khanderi)
+    durgWard is wired (session 13, Chakan); shipsAtk (your ships +1 attack) is wired (session 24) for Sindhudurg
     and is not yet applied by the engine. */
 export type GadEffect = 'kosha1' | 'drawEvery2' | 'rakshaHp' | 'durgWard' | 'shipsAtk' | 'none';
 export type Range = 'melee' | 'ranged';
 export type AiLevel = 'easy' | 'normal' | 'hard' | 'search';
 export type Line = 'support' | 'front';
-export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw' | 'gadDamageAll' | 'rallyAll' | 'buffAllBoth' | 'buffCavalry';
+export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw' | 'gadDamageAll' | 'rallyAll' | 'buffAllBoth' | 'buffCavalry' | 'buffShips';
 export type YantraTrigger = 'onEnemyDeploy' | 'onHQAttack' | 'onUnitAttack' | 'onEnemyAdvance';
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary';
 
@@ -74,6 +74,8 @@ export interface CardDef {
   rarity?: Rarity;
   /** Swarajya: siege guns. Cannot leave the Rajya line (no move to the Yudhbhumi) */
   static?: boolean;
+  /** Swarajya (units): a ship. At sea (DESIGN 3.13) only ships may advance to the Yudhbhumi; `buffShips` and a `shipsAtk` Gad strengthen them */
+  ship?: boolean;
   /** Swarajya: an order that adds this much plunder for a `raid` objective (Lut) */
   plunder?: number;
   /** Swarajya: belongs to no side (Surat's factories): never acts, never guards, and strikes
@@ -218,6 +220,8 @@ export interface GameState {
   frontSize?: number;
   /** DESIGN 3.4 Ratra (Swarajya rules only): the battle is fought at night */
   night?: boolean;
+  /** DESIGN 3.13 (Swarajya rules only): a sea battle; only ships may advance to the Yudhbhumi */
+  sea?: boolean;
   /** Ratra: the side moving under cover of dark; only its deployed units get Dhuan (unset = both sides, D-27) */
   nightRaider?: PlayerIndex;
   /** DESIGN 3.6 `raid` (Swarajya rules only): plunder gathered so far by player 0 */
@@ -289,6 +293,8 @@ export interface NewGameOptions {
   night?: boolean;
   /** Ratra: the raider, whose deployed units alone get Dhuan (unset = both sides, D-27) */
   nightRaider?: PlayerIndex;
+  /** DESIGN 3.13 At sea: only ships may advance to the Yudhbhumi (Swarajya rules only) */
+  sea?: boolean;
   /** Scripted reinforcements (Swarajya rules only; DESIGN 3.12): one wave or a list of waves */
   reinforce?: Reinforcement | Reinforcement[];
 }

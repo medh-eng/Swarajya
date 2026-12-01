@@ -604,7 +604,7 @@
       "act": "act5",
       "order": 20,
       "phase": 4,
-      "status": "planned",
+      "status": "built",
       "title": "Khanderi",
       "titleMr": "खांदेरी",
       "date": "September – October 1679",
@@ -615,25 +615,25 @@
         "turns": 9
       },
       "conditions": {
-        "naval": true,
-        "playerGad": "sw_gad_khanderi"
+        "sea": true,
+        "playerUnit": "sw_mainayak",
+        "reinforce": "turn 4: sw_daulat_khan + 2 sw_galbat"
       },
       "enemy": "english + siddi",
       "heroCard": "sw_mainayak",
       "enemyHero": "ei_revenge",
       "refs": [
         "C-1679-KHANDERI",
-        "C-1654-NAVY",
-        "C-1664-SINDHUDURG"
+        "C-1654-NAVY"
       ],
-      "invented": "Card effects; the English and Siddi as one enemy deck."
+      "invented": "Card effects; the English and Siddi as one enemy deck; the blockade and the sea fight as one battle (Daulat Khan's fleet arrives on turn 4)."
     },
     {
       "id": "ch20b_sangamner",
       "act": "act5",
       "order": 20.5,
       "phase": 4,
-      "status": "planned",
+      "status": "built",
       "title": "Sangamner",
       "titleMr": "संगमनेर",
       "date": "November 1679",
@@ -647,8 +647,8 @@
         "frontSize": 3
       },
       "enemy": "mughal",
-      "heroCard": "sw_chhatrapati",
-      "enemyHero": null,
+      "heroCard": "sw_sidhoji",
+      "enemyHero": "mg_ranmast_khan",
       "refs": [
         "C-1679-JALNA"
       ],
@@ -659,7 +659,7 @@
       "act": "act5",
       "order": 21,
       "phase": 4,
-      "status": "planned",
+      "status": "built",
       "title": "Raigad",
       "titleMr": "रायगड",
       "date": "April 1680",

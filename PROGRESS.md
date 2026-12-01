@@ -130,8 +130,9 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 17 | Umrani and Nesari | [x] | [x] | [x] (batch 15, reviewed session 20) | [x] 57.3% | built (session 20; Nesari = memorial afterword) |
 | 18 | Rajyabhishek (interlude) | [x] | n/a | [x] (batch 16, reviewed session 22) | n/a | built (session 22; scene after Nesari) |
 | 19 | Dakshin Digvijaya: Tiruvadi | [x] | [x] | [x] (batch 16, reviewed session 22) | [x] 64.3% | built (session 22; night pursuit) |
-| 20 | Khanderi | [ ] | [ ] | [ ] | [ ] | planned |
-| 21 | Raigad (epilogue) | [ ] | n/a | [ ] | n/a | planned |
+| 20 | Khanderi | [x] | [x] | [x] (batch 17, reviewed session 24; Durgs borrowed) | [x] 62.3% | built (session 24; sea battle) |
+| 20b | Sangamner | [x] | [x] | [x] (batch 17, reviewed session 24; Durg borrowed) | [x] 51.3% | built (session 24; rearguard) |
+| 21 | Raigad (epilogue) | n/a | n/a | [x] (batch 17) | n/a | built (session 24; scene after Sangamner) |
 
 ## Gates
 - [ ] Gate 1 — vertical slice (tutorial, Torna, Pratapgad)
@@ -141,3 +142,4 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 - [ ] Release — Google Play
 - [x] Batch 19 Durg tiles reviewed (session 23); prompt sheets 20 and 21 written (the last nineteen Durgs).
 - [x] Online research pass, Act I VERIFY items (session 23): Purandar 1648 unblocked; 6 dates upgraded; CONTESTED #36–#38 added, #27–#28 updated.
+- [x] Art batches 17, 20, 21 reviewed and merged (session 24); chapters 20, 20b, 21 built: the campaign now runs to Raigad.

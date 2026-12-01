@@ -1306,3 +1306,36 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
 - Painted all seven cards from the Khanderi and Sangamner sheet, including Galbat and Ranmast Khan, and the Khanderi, Sangamner and Raigad landscapes. Raigad is an empty dawn memorial.
 - Exported opaque sRGB PNG masters and game WebPs. Checked all twenty image dimensions and all seven card manifest entries.
 - TypeScript and the production build passed. The suite reported 240 tests passed and 19 skipped. Chromium entered the Maval tutorial and decoded all ten Batch 17 WebPs from the built game without a page error.
+
+## 1 Dec 2026 · session 24 · Claude · art batches 17, 20, 21 reviewed; chapters 20 Khanderi, 20b Sangamner, 21 Raigad built
+- **Art review.** PR #12 (batch 17) and PR #13 (batches 20–21) checked painting by painting against
+  `art/PROMPTS-BATCH17/20/21.md` and merged into `art/prompts-14-15` (PR #11). Batch 17: Mai Nayak, the island walls,
+  the Company frigate, the Siddi admiral, Sidhoji, Ranmast Khan, the galbat; Khanderi, Sangamner and Raigad
+  battlefields (Raigad an empty dawn, no deathbed). Nineteen Durgs: every subject as written, no faces, Swarajya never in
+  green. One soft note: `durg_umrani_ring` reads soft at card size (optional repaint, TASKS).
+- **New mechanic, DESIGN 3.13 At sea** (`isSea`, `CardDef.ship`, `GameState.sea`): at sea only ships may move to the
+  Yudhbhumi and ships may advance and strike in one turn; deploy `buffShips` (other ships +1 attack); the Gad effect
+  `shipsAtk` is now wired into `strikeDamage`. Swarajya-only; golden test untouched. AI value for `buffShips`; glossary
+  ADMIRAL, SHIP, SEA FORT; tests in `tests/khanderi.test.ts`.
+- **Cards ported** from the draft: `sw_mainayak`, `sw_gad_khanderi`, `ei_revenge` (now "The Revenge"), `sd_siddi_admiral`,
+  `sd_galiot`, `sw_galbat`, `sw_gurab`, `sw_daulat_khan`, `sw_sidhoji`, `mg_ranmast_khan`, `sw_gad_sindhudurg`.
+- **Chapters.** `src/campaign/khanderi.ts` (survive 9, `sea`, Daulat Khan's galbats on turn 4, `wait`),
+  `src/campaign/sangamner.ts` (survive 8, frontSize 3; afterword `raigad`), `src/game/scenes/raigad.ts` (3 April 1680,
+  "some give 5 April" as a note; Rajaram installed; Sambhaji at Raigad in June; the shahir's four lines). Tiruvadi now
+  leads to Khanderi. History notes for both battles in `src/data/history.json`.
+- **Balance** (Standard, harness): Khanderi first 100% (the AI spends all its Kosha deploying and moving, and moved
+  ships could not strike); after the sea rule, enemy startKosha 6, preset enemy ships and player hq 11: **62.3%**.
+  Sangamner first 100%; after a thin rearguard deck, preset Mughal force and enemy startKosha 4: **51.3%**.
+- **Research.** The frigate's name: Sarkar, *History of Aurangzib* IV p. 317 (W-SARKAR-KHANDERI, new; following Orme and
+  the Bombay Gazetteer) names the Revenge and Daulat Khan's sortie from north of Chaul, and the ghurab Dover taken; with
+  Apte via The Week this makes two sources → HISTORY. Sarkar pp. 316 and 318 were not fetched (approval needed); the
+  18 October date stays unprinted.
+- **Art stopgap.** `card-art-alias.json`: `durg_khanderi` → `sw_gad_khanderi`, `durg_company_squadron` → `sd_galiot`,
+  `durg_sangamner_road` → `durg_vani_column`. New sheet `art/PROMPTS-BATCH22.md` for the three real Durgs.
+- **Playtest** (playwright-core, system Chrome, `vite preview`, from the campaign map with a seeded save): Khanderi won
+  on turn 10 (survive) in the first run and lost in the second (Durg destroyed, turn 7), so both result screens were seen;
+  Sangamner won (survive) twice, and its History panel's Raigad button opens the Raigad scene (3 April 1680, the song,
+  then the note and Continue fade in). 0 console errors in all four runs. Fixed: Khanderi's enemy Durg subtitle overran
+  its plate (faction label now "Company & Siddi"); the Revenge's card text overran its box (now "Ranged. A ship. The
+  Company frigate, 1679."). The playtest script now clicks the topmost of two same-named buttons.
+- Checks: `npm test` 251 passed / 21 skipped (golden and check-refs included), `npx tsc --noEmit`, `npm run build`.

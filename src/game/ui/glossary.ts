@@ -81,6 +81,9 @@ export function glossFor(cardId: string, unit?: Unit, cost?: number, season?: Se
   if (c.deploy === 'disarmDraw') out.push({ icon: 'yantra', title: 'SCOUT', body: 'When he is deployed, every hidden enemy Yantra is found out and spent without effect. Then you draw a card.' });
   if (c.deploy === 'rallyAll') out.push({ icon: 'deploy', title: 'RALLY', body: 'When he is deployed, every unit of yours that has broken and fled rallies at once and may fight this turn.' });
   if (c.deploy === 'buffAllBoth') out.push({ icon: 'deploy', title: 'CHHATRAPATI', body: 'When he is deployed, every other unit of yours gets +1 attack and +1 health.' });
+  if (c.deploy === 'buffShips') out.push({ icon: 'deploy', title: 'ADMIRAL', body: 'When he is deployed, every other ship of yours gets +1 attack.' });
+  if (c.ship) out.push({ icon: 'charge', title: 'SHIP', body: 'At sea only ships can put out onto the open water of the Yudhbhumi; men and guns fight from the shore.' });
+  if (c.gad === 'shipsAtk') out.push({ icon: 'gad', title: 'SEA FORT', body: 'While it stands, your ships strike 1 harder.' });
   if (c.deploy === 'buffCavalry') out.push({ icon: 'deploy', title: 'SENAPATI', body: 'When he is deployed, every other cavalry unit of yours gets +1 attack.' });
   if (c.withdraw) out.push({ icon: 'charge', title: 'GANIMI KAVA', body: 'After the strike, your most wounded unit on the Yudhbhumi falls back to your Rajya line, if there is room.' });
   if (c.empire === 'golconda') out.push({ icon: 'kosha', title: 'ALLY', body: 'Sent by Golconda, Shivaji\'s ally in the march south of 1677.' });

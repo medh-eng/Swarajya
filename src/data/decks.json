@@ -938,5 +938,35 @@
 "as_gaja*2",
 "y_kavach*1"
 ]
+},
+"ch20_khanderi": {
+"player": [
+"sw_galbat*5",
+"sw_gurab*2",
+"sw_hetkari*4",
+"sw_gad_khanderi*1",
+"sw_ganimi_kava*2",
+"sw_ashta_pradhan*1"
+],
+"enemy": [
+"sd_galiot*7",
+"sd_siddi_admiral*3",
+"y_kavach*1"
+]
+},
+"ch20b_sangamner": {
+"player": [
+"sw_mavla*4",
+"sw_hetkari*3",
+"sw_havaldar*2",
+"sw_shiledar*1",
+"sw_ganimi_kava*2"
+],
+"enemy": [
+"mg_mansabdar_sawar*5",
+"mg_toradar*4",
+"mg_rajput_officer*2",
+"mg_topkhana*1"
+]
 }
 }

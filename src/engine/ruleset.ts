@@ -24,3 +24,7 @@ export const isKhind = (st: { rules?: Ruleset; frontSize?: number }): boolean =>
 /** DESIGN 3.4 Ratra: a night battle. Units deployed get Dhuan until they first strike, ranged
     units strike 1 weaker, Yantras cost 1 less. Swarajya rules only */
 export const isNight = (st: { rules?: Ruleset; night?: boolean }): boolean => isSwarajyaRules(st.rules) && !!st.night;
+
+/** DESIGN 3.13 At sea (Khanderi): the Yudhbhumi is open water. Only ships may put out onto it; the
+    men and guns on the island fight from the Rajya line. Swarajya rules only */
+export const isSea = (st: { rules?: Ruleset; sea?: boolean }): boolean => isSwarajyaRules(st.rules) && !!st.sea;

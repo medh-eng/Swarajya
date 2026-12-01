@@ -150,6 +150,14 @@ of waves (for either side), and a wave marked `wait` keeps the units that found 
 the start of the side's next turn (the session 20 playtest showed Salher's relief turned away by a full line).
 Salher: Moropant and Suryarao Kakade on turn 3, Prataprao Gujar on turn 5, both `wait`.
 
+### 3.13 At sea — S (built, session 24)
+A scenario may set `sea`. Then only cards marked `ship` may move onto the Yudhbhumi (the open water); soldiers and
+guns stay on their line, where the island's shore guns and Raksha guards still fight. A ship at sea may advance and
+strike in the same turn (galleys under oar). Swarajya rules only; on land and under YUDDH nothing changes.
+New deploy `buffShips` (Daulat Khan: your other ships +1 attack), and the Gad effect `shipsAtk` is now live (a
+fort such as Sindhudurg: while it stands, your ships strike 1 harder). First use: chapter 20 Khanderi, where Mai Nayak
+holds the island against the Company frigate and the Siddi's galliots until Daulat Khan's galbats come out on turn 4.
+
 ## 4. Factions
 
 | Faction id | Name | Frame (art) | Identity | Passive (draft) |
@@ -317,3 +325,10 @@ finishes the earlier ones, and a video ad offered around each download.
   (ally cards only, indigo frame); deploys `buffAllBoth` (the Chhatrapati: other units +1/+1) and `buffCavalry`
   (Hambirrao: other horsemen +1 attack, `isCavalry`); order `withdraw` (Ganimi Kava: the most wounded unit on the
   Yudhbhumi falls back). Hambirrao kept out of Tiruvadi (CONTESTED #35) (D-34).
+- 1 Dec 2026 (session 24): chapter 20 **Khanderi** built as a sea battle (DESIGN 3.13: `sea`, `ship`, `buffShips`,
+  `shipsAtk`; survive 9 turns; Daulat Khan's fleet arrives on turn 4), 62.3% at Standard. The frigate is named
+  **The Revenge** (two sources: Sarkar W-SARKAR-KHANDERI, and Apte/W-NAVY). Chapter **20b Sangamner** built as a
+  rearguard (survive 8, Sidhoji Nimbalkar holds the road against Ranmast Khan), 51.3%. Chapter **21 Raigad** built as
+  an epilogue scene (`raigad`) after Sangamner: his death on 3 April 1680 (some references give 5 April, printed as a
+  note), Rajaram installed, Sambhaji at Raigad in June. Until Pon paints their Durgs, Khanderi and Sangamner borrow
+  paintings through `card-art-alias.json` (D-35).

@@ -3,7 +3,7 @@
    Ported line-for-line from the prototype engine; the golden
    trace test proves the two produce identical games.
    ============================================================ */
-import { frontCap, isKhind, isNight, isSwarajyaRules, isYuddhRules } from './ruleset';
+import { frontCap, isKhind, isNight, isSea, isSwarajyaRules, isYuddhRules } from './ruleset';
 import { CARDS, CARD_LIST, EMPIRES } from './cards';
 import { RULES } from '../data';
 import type {
@@ -371,6 +371,7 @@ export function newGame(opts: NewGameOptions): GameState {
     ...(isSwarajyaRules(opts.rules) && opts.frontSize ? { frontSize: opts.frontSize } : {}),
     ...(isSwarajyaRules(opts.rules) && opts.reinforce ? { reinforce: (Array.isArray(opts.reinforce) ? opts.reinforce : [opts.reinforce]).map(w => ({ ...w, cards: w.cards.slice(), done: false })) } : {}),
     ...(isSwarajyaRules(opts.rules) && opts.objective?.type === 'escape' ? { watch: opts.objective.watch } : {}),
+    ...(isSwarajyaRules(opts.rules) && opts.sea ? { sea: true } : {}),
     ...(isSwarajyaRules(opts.rules) && opts.night ? { night: true, ...(opts.nightRaider !== undefined ? { nightRaider: opts.nightRaider } : {}) } : {}),
     rng: () => 0
   } as GameState;
@@ -567,6 +568,8 @@ export function strikeDamage(st: GameState, a: Unit, target?: { cardId: string; 
   // Ratra (DESIGN 3.4): you cannot see the target (one penalty only, not stacked on Grishma's haze)
   if (isNight(st) && st.season !== 'grishma' && a.range === 'ranged') d = Math.max(Math.min(1, d), d - 1);
   if (target && isElephant(target)) d += CARDS[a.cardId]?.vsElephant ?? 0;
+  // DESIGN 3.1 `shipsAtk` (a sea fort such as Sindhudurg): while it stands, its side's ships strike 1 harder
+  if (isSwarajyaRules(st.rules) && isShip(a)) d += gadsOf(st, a.owner, 'shipsAtk').length;
   // Swarajya: siege guns hit forts harder; a killedar on the walls blunts every blow on them
   if (target && isSwarajyaRules(st.rules) && isGadCard(target.cardId)) {
     d += CARDS[a.cardId]?.vsGad ?? 0;
@@ -584,6 +587,8 @@ const CHARGE_CLASSES = RULES.chargeClasses;
 export const isCavalry = (u: { cardId: string }): boolean => /cavalry/i.test(CARDS[u.cardId]?.sub ?? '') || canCharge(u);
 export const canCharge = (u: { cardId: string }): boolean => CHARGE_CLASSES.has(CARDS[u.cardId]?.sub ?? '');
 export const isElephant = (u: { cardId: string }): boolean => /Elephant/.test(CARDS[u.cardId]?.sub ?? '');
+/** a ship (DESIGN 3.13): galleys, warships, frigates */
+export const isShip = (u: { cardId: string }): boolean => !!CARDS[u.cardId]?.ship;
 
 export function canAttack(st: GameState, pIdx: PlayerIndex, attackerUid: number, target: Target): Check {
   if (st.over) return { ok: false, reason: 'Game over' };
@@ -596,7 +601,9 @@ export function canAttack(st: GameState, pIdx: PlayerIndex, attackerUid: number,
   if (CARDS[a.cardId]?.neutralStructure) return { ok: false, reason: 'It belongs to no side and only defends itself' };
   if (!a.canAct || a.attacked) return { ok: false, reason: 'Already acted' };
   const yuddh = isYuddhRules(st.rules);
-  if (yuddh && a.moved && !canCharge(a) && a.surge !== st.turn) return { ok: false, reason: 'It advanced this turn; only cavalry and chariots can charge straight in' };
+  // DESIGN 3.13 At sea: a ship under sail closes and fires in the same turn, as cavalry charge on land
+  const sails = isSea(st) && isShip(a);
+  if (yuddh && a.moved && !canCharge(a) && !sails && a.surge !== st.turn) return { ok: false, reason: 'It advanced this turn; only cavalry and chariots can charge straight in' };
   if (yuddh && a.moved && st.season === 'varsha') return { ok: false, reason: 'Monsoon mud: no unit can advance and charge in the same turn' };
   if (p.kosha < a.op) return { ok: false, reason: 'Not enough Kosha' };
   const fromSupport = found.line === 'support';
@@ -637,6 +644,7 @@ export function canMove(st: GameState, pIdx: PlayerIndex, uid: number): Check {
   const u = found.unit;
   if (isGadCard(u.cardId)) return { ok: false, reason: 'A Gad cannot leave the Rajya line' };
   if (isSwarajyaRules(st.rules) && CARDS[u.cardId]?.static) return { ok: false, reason: CARDS[u.cardId]?.watch ? 'A guard keeps to its post' : 'Siege guns cannot leave the Rajya line' };
+  if (isSea(st) && !isShip(u)) return { ok: false, reason: 'At sea: only ships can put out onto the open water' };
   if (!u.canAct || u.moved) return { ok: false, reason: 'Already acted' };
   if (isYuddhRules(st.rules) && u.attacked) return { ok: false, reason: 'It has already attacked this turn' };
   if (p.kosha < u.op) return { ok: false, reason: 'Not enough Kosha' };
@@ -690,7 +698,7 @@ export function canPlay(st: GameState, pIdx: PlayerIndex, handIdx: number, targe
 function ferryable(st: GameState, pIdx: PlayerIndex): Unit[] {
   if (st.front.owner !== null && st.front.owner !== pIdx) return [];
   const room = frontCap(st) - st.front.units.length;
-  return st.players[pIdx].support.filter(u => u.canAct && !u.moved && !u.attacked).sort((a, b) => b.atk - a.atk).slice(0, Math.max(0, room));
+  return st.players[pIdx].support.filter(u => u.canAct && !u.moved && !u.attacked && (!isSea(st) || isShip(u))).sort((a, b) => b.atk - a.atk).slice(0, Math.max(0, room));
 }
 
 /* ---------------- effects ---------------- */
@@ -752,6 +760,10 @@ function applyDeploy(st: GameState, pIdx: PlayerIndex, unit: Unit, line: Line): 
     case 'buffAllBoth':
       // Chhatrapati Shivaji Maharaj (Swarajya, after the coronation): every unit of his side +1/+1
       allUnits(st, pIdx).forEach(x => { if (x.unit.uid === unit.uid || isGadCard(x.unit.cardId)) return; x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; });
+      break;
+    case 'buffShips':
+      // Daulat Khan (Swarajya): the admiral's fleet, every other ship of his side +1 attack
+      allUnits(st, pIdx).forEach(x => { if (x.unit.uid !== unit.uid && isShip(x.unit)) x.unit.atk += 1; });
       break;
     case 'buffCavalry':
       // Hambirrao Mohite (Swarajya): the senapati's horse

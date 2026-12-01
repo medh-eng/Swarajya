@@ -207,6 +207,7 @@ How it is used (also in CLAUDE.md):
 | W-INDCULT-VELLORE | Indian Culture portal (Ministry of Culture), Vellore Fort (21 Aug 1678) — https://www.indianculture.gov.in/node/2790258 | fair (official) |
 | W-SAJRA | Wikipedia, "Sajra and Gojra Forts" — https://en.wikipedia.org/wiki/Sajra_and_Gojra_Forts | weak (article has issues) |
 | W-SANGAMNER | Wikipedia (2023 copy), "Battle of Sangamner" — https://kaweah.freedombox.rocks/kiwix/wikipedia_en_all_maxi_2023-10/Battle_of_Sangamner | fair |
+| W-SARKAR-KHANDERI | Sarkar, *Shivaji and His Times*, Wikisource p. 317 (the Maratha fleet under Daulat Khan against the English squadron off Khanderi, the *Revenge* frigate, the ghurab *Dover* taken; follows Orme and the Bombay Gazetteer) — https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3AShivaji_and_His_Times.djvu/337 | good (= S-SARKAR) |
 | W-SARKAR-JALNA | Sarkar, *Shivaji and His Times*, Wikisource pp. 378–379 (Jalna, Ranmast Khan, Sidhoji Nimbalkar; lists sources) — https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3AShivaji_and_His_Times.djvu/398 | good (= S-SARKAR) |
 | W-TAKAKHAV-1679 | Takakhav, ch. on 1678–79 (Jedhe vs other dating) — https://gathacognition.com/site/accesspdf/chapter/98/20/open_access | fair (= S-TAKAKHAV) |
 | W-JANJIRA | Wikipedia, "Shivaji's invasions of Janjira" — https://en.wikipedia.org/wiki/Shivaji%27s_invasions_of_Janjira | fair |

@@ -776,6 +776,40 @@
       "otherSide": "For Bijapur this was the loss of its hold on the far south: a divided court could not support its governor there against the Marathas and Golconda together.",
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. XII, pp. 341–343, from letters written in Shivaji's camp in the Fort St. George records (W-SARKAR-TIRUVADI); the encyclopedia account of the southern campaign (W-SOUTH); a history blog account (W-SAHASA-SOUTH); for Golconda and Gingee, W-DNA-GINGEE and W-ESAM-SOUTH. Chronology C-1677-GOLCONDA, C-1677-GINGEE, C-1677-VELLORE, C-1677-TIRUVADI.",
       "epilogue": "In July the Chhatrapati came to Tiruvadi himself."
+    },
+    "ch20_khanderi": {
+      "kicker": "KHANDERI · THE SEA · 1679",
+      "happened": "In August 1679 Shivaji's men landed on Khanderi, a small island off the entrance to Bombay harbour, and began to fortify it. His captain Mai Nayak (Maynak) Bhandari held the island with a few small guns while the walls went up. The English East India Company sent ships to dislodge them, the frigate Revenge among them, and the Siddi fleet of Janjira joined in. In the sea fight the Maratha fleet under Daulat Khan came out at daybreak from the shore north of Chaul and fell on the small English squadron at its anchorage near Khanderi; the English ghurab Dover was taken. The English and the Siddi could not dislodge the Marathas from the island, and the Siddi fortified the neighbouring island of Underi instead.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Khanderi stayed in Maratha hands. The navy Shivaji had begun in the 1650s to check the Siddis of Janjira could now hold its own against the Company's ships close to Bombay."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the weeks of the blockade and the day of the sea fight are one battle, Daulat Khan's fleet arriving on turn 4. Only ships can sail onto the open water; the men on the island fight from the shore. The English and the Siddi are one enemy deck. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For the Company the island lay at the mouth of its own harbour; with the Siddi it tried, and failed, to remove the Marathas from it.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, p. 317, following Orme and the Bombay Gazetteer (W-SARKAR-KHANDERI); the encyclopedia accounts of Mai Nayak Bhandari and the Maratha Navy (W-MAINAYAK, W-NAVY); Scroll.in on Khanderi (W-SCROLL-KHANDERI); The Week, citing B. K. Apte's history of the Maratha navy (W-WEEK-KHANDERI). Chronology C-1679-KHANDERI, C-1654-NAVY.",
+      "epilogue": "The Siddi fortified Underi, next door."
+    },
+    "ch20b_sangamner": {
+      "kicker": "SANGAMNER · THE LAST BATTLE · 1679",
+      "happened": "Late in 1679 Shivaji came to Bijapur's help against the Mughal general Diler Khan, then split his army and raided Mughal territory, sacking Jalna. On the way back a Mughal force under Ranmast Khan attacked him at Sangamner. A Maratha rearguard under Sidhoji Nimbalkar fought for about three days. Sidhoji was killed there with many of his men, and Shivaji narrowly escaped capture. He was back at Raigad early in December. It was the last battle in which he took part.",
+      "changed": [
+        {
+          "basis": "CONTESTED",
+          "text": "The result is described in two ways: as a Mughal victory (Sarkar heads his section with Shivaji's defeat by Ranmast Khan), or as indecisive, since Shivaji got away. The Jedhe chronology and the Persian accounts also order the events of 1679 differently. The game does not call the result: the escape is the win."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the three days are one battle on a narrow field. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For the Mughals, Sangamner was a hard blow against a raiding army on its way home: the raider's rearguard destroyed and the raider himself almost taken.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, pp. 378–379 (W-SARKAR-JALNA); Takakhav on the dating of 1678–79 (W-TAKAKHAV-1679); the encyclopedia account of the battle (W-SANGAMNER); Sarkar's History of Aurangzib, vol. IV (W-AURANGZIB-IV). Chronology C-1679-JALNA.",
+      "epilogue": "In April 1680 the Chhatrapati died at Raigad."
     }
   }
 }

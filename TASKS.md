@@ -118,6 +118,17 @@ Engine copied at YUDDH 6f1c852; ruleset `'swarajya'`; check-refs in `npm test`; 
 workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content kept as scaffolding (D-17).
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
+## Session 24 (1 Dec 2026): art batches 17, 20, 21 reviewed; chapters 20, 20b, 21 built
+- [ ] **Pon: merge PR #11** (now also carries batches 17, 20 and 21 and chapters 20, 20b, 21; PRs #12 and #13 are merged into it).
+- [ ] **Pon: play Tiruvadi → Khanderi → Sangamner → Raigad** (Campaign → after Tiruvadi).
+- [ ] **Pon: paint `art/PROMPTS-BATCH22.md`** (three Durgs: `durg_khanderi`, `durg_company_squadron`, `durg_sangamner_road`).
+      Until then they borrow paintings through `src/assets/card-art-alias.json`; remove those three aliases when painted.
+- [ ] Optional art touch (not blocking): Umrani's ring (`durg_umrani_ring`) reads soft at card size; a crisper repaint is welcome.
+- [ ] Sangamner's and Khanderi's beginner rates: recheck with the Easy foe at the Gate.
+- [ ] Research: Sarkar pp. 316 and 318 (Khanderi, the 18 October fight) were not fetched (needed approval); the exact
+      date stays unprinted until two sources give it.
+- [ ] Claude next: `ch02_purandar1648` (unblocked, session 23); the rest of Phase 1 step 9.
+
 ## Session 22 (1 Dec 2026): batches 16 and 18 reviewed; chapters 18 and 19 built; art batch 19 written
 - [x] Batches 16 and 18 reviewed: all 12 cards and both battlefields fit their sheets and the dignity rules.
 - [x] Chapter 18 Rajyabhishek (scene after Nesari) and chapter 19 Tiruvadi (night pursuit, 64.3%) built.
@@ -131,12 +142,12 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [x] **Painted `art/PROMPTS-BATCH20.md`** (11 Durgs, Acts I–II: tutorial, Torna, Jaoli, Vishalgad, Chakan,
       Umberkhind, Lal Mahal, Surat) **and `art/PROMPTS-BATCH21.md`** (8 Durgs, Acts III–IV: Agra, Kondhana, Vani,
       Salher, Panhala, Umrani).
-- [ ] Pon: review the nineteen Durg paintings from batches 20 and 21.
-- [ ] Pon: paint batch 17 (Khanderi, Sangamner, Raigad) so ch20 Khanderi can be built.
+- [x] Durg paintings from batches 20 and 21 reviewed and merged (session 24).
+- [x] Batch 17 painted (Khanderi, Sangamner, Raigad).
       Salher, Panhala, Umrani). After both, every built chapter has its two Durgs painted.
-- [ ] Pon: review the seven Batch 17 cards and the Khanderi, Sangamner and Raigad landscapes.
-- [ ] Claude (later): Durgs for Khanderi and Sangamner when those chapters are built.
-- [ ] Claude, next: **chapter 20 Khanderi** once batch 17 is in (the navy cards of batch 18 are painted: `sw_daulat_khan`,
+- [x] Batch 17 reviewed and merged (session 24).
+- [x] Durgs for Khanderi and Sangamner: prompt sheet `art/PROMPTS-BATCH22.md` (session 24).
+- [x] Claude: **chapter 20 Khanderi** (built session 24) once batch 17 is in (the navy cards of batch 18 are painted: `sw_daulat_khan`,
       `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`; ships need the planned `ship` rules and `buffShips`/`shipsAtk`).
 - [ ] Claude: CONTESTED #35 (Hambirrao in June 1677: Mehendale or Sarkar on the Gujarat raid); Sher Khan's surrender
       on 5 July (W-SOUTH only, VERIFY).
@@ -150,7 +161,7 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [x] **Paint `art/PROMPTS-BATCH17.md`** (Khanderi, Sangamner, Raigad: `sw_mainayak`, `sw_gad_khanderi`,
       `ei_revenge`, `sd_siddi_admiral`, `sw_sidhoji`, optional `sw_galbat`, `mg_ranmast_khan`; battlefields `khanderi`,
       `sangamner`, `raigad`).
-- [ ] Research: the English frigate's name at Khanderi (the draft called it "The Revenge"; not in the chronology).
+- [x] Research (session 24: "The Revenge", Sarkar + Apte/W-NAVY): the English frigate's name at Khanderi (the draft called it "The Revenge"; not in the chronology).
       Until two sources agree, `ei_revenge` is named "Company Frigate".
 - [x] Chapter 12 Agra built (session 21).
 - [ ] Claude next: ch18 Rajyabhishek interlude once batch 16 is in.

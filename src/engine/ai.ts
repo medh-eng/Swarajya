@@ -7,7 +7,7 @@
 import { frontCap, isYuddhRules } from './ruleset';
 import { CARDS } from './cards';
 import {
-  allUnits, applyAction, canAttack, canFallback, canMove, canPlay, findUnit, isCavalry, isGadCard, koshaCost, other, strikeDamage, wouldRout
+  allUnits, applyAction, canAttack, canFallback, canMove, canPlay, findUnit, isCavalry, isGadCard, isShip, koshaCost, other, strikeDamage, wouldRout
 } from './rules';
 import { searchTurn } from './search';
 import type { AiLevel, CardDef, GameState, PlayerIndex, Target, Unit } from './types';
@@ -195,6 +195,8 @@ function unitPlayScore(st: GameState, pIdx: PlayerIndex, entry: PlayOption): num
   // the Chhatrapati: +1/+1 to every unit of his side; Hambirrao: +1 attack to the cavalry
   if (c.deploy === 'buffAllBoth') s += 1.6 * allUnits(st, pIdx).filter(x => !isGadCard(x.unit.cardId)).length;
   if (c.deploy === 'buffCavalry') s += 1.1 * allUnits(st, pIdx).filter(x => isCavalry(x.unit)).length;
+  // Daulat Khan: +1 attack to the other ships of his fleet
+  if (c.deploy === 'buffShips') s += 1.1 * allUnits(st, pIdx).filter(x => isShip(x.unit)).length;
   if (st.players[other(pIdx)].support.length >= 3 && (c.hp ?? 0) <= 2) s -= 0.8;
   if (p.hand.length >= 8) s += 1;
   return s;

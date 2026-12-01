@@ -531,8 +531,9 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1679-KHANDERI · Khanderi
 - **Date:** August – October 1679 (Maratha landing; island held by 15 September; sea fight 18 October 1679)
 - **Event:** Shivaji began fortifying the island of Khanderi off the entrance to Bombay harbour. His captain Mai Nayak (Maynak) Bhandari held it with a few small guns against the English East India Company's ships and the Siddi fleet. The English and Siddi could not dislodge the Marathas; the Siddi then fortified the neighbouring island of Underi.
+- **The fleet and the frigate (session 24):** in the sea fight the Maratha fleet under **Daulat Khan** came out from the shore north of Chaul at daybreak against the small English squadron at anchor near Khanderi, which included the frigate **Revenge**; the English ghurab *Dover* was taken (Sarkar p. 317, following Orme and the Bombay Gazetteer: W-SARKAR-KHANDERI). The frigate's name is also in Apte as cited by The Week (W-WEEK-KHANDERI); Daulat Khan's command also in W-NAVY. Two sources each: HISTORY. Sarkar's page does not print the day; the 18 October date rests on W-MAINAYAK and is not printed in the game.
 - **Basis:** HISTORY
-- **Refs:** W-MAINAYAK, W-NAVY, W-SCROLL-KHANDERI, W-WEEK-KHANDERI
+- **Refs:** W-MAINAYAK, W-NAVY, W-SCROLL-KHANDERI, W-WEEK-KHANDERI, W-SARKAR-KHANDERI
 - **Game:** `ch20_khanderi` (naval, survive); cards `sw_mainayak`, `ei_revenge`, `sd_siddi_admiral`
 
 ### C-1679-JALNA · Jalna and the last battle at Sangamner
