@@ -137,12 +137,12 @@ raised hand. The moment before the ambush: no blow struck yet, no fallen men.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_raje_agra` | [ ] |
-| 2 | `cards/sw_daulat_khan` | [ ] |
-| 3 | `cards/sw_gurab` | [ ] |
-| 4 | `cards/sw_gad_sindhudurg` (square) | [ ] |
-| 5 | `cards/sd_galiot` | [ ] |
-| 6 | `cards/sw_ganimi_kava` | [ ] |
+| 1 | `cards/sw_raje_agra` | [x] |
+| 2 | `cards/sw_daulat_khan` | [x] |
+| 3 | `cards/sw_gurab` | [x] |
+| 4 | `cards/sw_gad_sindhudurg` (square) | [x] |
+| 5 | `cards/sd_galiot` | [x] |
+| 6 | `cards/sw_ganimi_kava` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_raje_agra`,
 `sw_daulat_khan`, `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`, `sw_ganimi_kava`.*

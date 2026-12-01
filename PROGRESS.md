@@ -118,14 +118,14 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
 | 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
 | 11 | Purandar | [x] | [x] | [x] (batch 10, PR #5 merged) | [x] 51.0% | built (session 17) |
-| 12 | Agra | [x] | [x] | [x] (batch 11, merged; `sw_raje_agra` in batch 18) | n/a (puzzle) | built (session 21; out on turn 5 or 6) |
+| 12 | Agra | [x] | [x] | [x] (batch 11 merged; Batch 18 Agra portrait in review) | n/a (puzzle) | built (session 21; out on turn 5 or 6) |
 | 13 | Kondhana | [x] | [x] | [x] (batch 12, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 14 | Surat and Vani | [x] | [x] | [x] (batch 13, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 15 | Salher | [x] | [x] | [x] (batch 14, reviewed session 20) | [x] 66.3% | built (session 20) |
 | 16 | Panhala by Night (bonus) | [x] | [x] | [x] (batch 15, reviewed session 20) | [x] 50.0% | built (session 20) |
 | 17 | Umrani and Nesari | [x] | [x] | [x] (batch 15, reviewed session 20) | [x] 57.3% | built (session 20; Nesari = memorial afterword) |
-| 18 | Rajyabhishek (interlude) | [ ] | n/a | [ ] (prompts: batch 16) | n/a | planned |
-| 19 | Dakshin Digvijaya: Tiruvadi | [ ] | [ ] | [ ] (prompts: batch 16) | [ ] | planned |
+| 18 | Rajyabhishek (interlude) | [ ] | n/a | [x] (batch 16 painted, in review) | n/a | planned |
+| 19 | Dakshin Digvijaya: Tiruvadi | [ ] | [ ] | [x] (batch 16 painted, in review) | [ ] | planned |
 | 20 | Khanderi | [ ] | [ ] | [ ] | [ ] | planned |
 | 21 | Raigad (epilogue) | [ ] | n/a | [ ] | n/a | planned |
 

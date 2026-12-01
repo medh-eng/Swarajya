@@ -122,7 +122,7 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [ ] **Pon: merge PR #11** (now carries the batch 14/15 art and chapters 15–17).
 - [ ] **Pon: please play Salher, Panhala by Night and Umrani** (Campaign → after Surat and Vani). After Umrani, win or
       lose, the Nesari memorial follows.
-- [ ] **Pon: paint `art/PROMPTS-BATCH16.md`** (coronation + Tiruvadi: `sw_chhatrapati`, `sw_ashta_pradhan`,
+- [x] Painted `art/PROMPTS-BATCH16.md` (coronation + Tiruvadi: `sw_chhatrapati`, `sw_ashta_pradhan`,
       `sw_hambirrao`, `gk_madanna`, `as_sher_khan_lodi`, optional `gk_topkhana`; battlefields `raigad_darbar`, `tiruvadi`).
 - [ ] **Pon: paint `art/PROMPTS-BATCH17.md`** (Khanderi, Sangamner, Raigad: `sw_mainayak`, `sw_gad_khanderi`,
       `ei_revenge`, `sd_siddi_admiral`, `sw_sidhoji`, optional `sw_galbat`, `mg_ranmast_khan`; battlefields `khanderi`,
@@ -139,8 +139,8 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [x] `art/PROMPTS-BATCH18.md` written (`sw_raje_agra`; navy: `sw_daulat_khan`, `sw_gurab`, `sw_gad_sindhudurg`,
       `sd_galiot`, `sw_ganimi_kava`).
 - [ ] **Pon: play Agra** (Campaign → after Purandar's treaty). It is a puzzle: if it is too easy or too hard, say so.
-- [ ] **Pon: paint `art/PROMPTS-BATCH18.md`.** Then Claude removes the `sw_raje_agra` stand-in line from
-      `src/assets/card-art-alias.json`.
+- [x] Painted all six Batch 18 cards and removed the Agra Raje art alias.
+- [ ] Pon: review the Batch 16 and 18 paintings in PR #11.
 - [ ] Durg tokens `durg_agra_house` and `durg_agra_gate` draw the plain frame (no Durg is painted yet in any chapter).
 
 ## Session 18 (30 Nov 2026): chapters 13 and 14 built

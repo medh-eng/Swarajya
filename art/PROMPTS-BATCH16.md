@@ -168,14 +168,14 @@ no flags with emblems, no temples or religious buildings.
 
 | # | File | Painted |
 |---|---|---|
-| 1 | `cards/sw_chhatrapati` | [ ] |
-| 2 | `cards/sw_ashta_pradhan` | [ ] |
-| 3 | `cards/sw_hambirrao` | [ ] |
-| 4 | `cards/gk_madanna` | [ ] |
-| 5 | `cards/as_sher_khan_lodi` | [ ] |
-| 6 | `cards/gk_topkhana` (optional) | [ ] |
-| B18 | `battlefields/raigad_darbar` | [ ] |
-| B19 | `battlefields/tiruvadi` | [ ] |
+| 1 | `cards/sw_chhatrapati` | [x] |
+| 2 | `cards/sw_ashta_pradhan` | [x] |
+| 3 | `cards/sw_hambirrao` | [x] |
+| 4 | `cards/gk_madanna` | [x] |
+| 5 | `cards/as_sher_khan_lodi` | [x] |
+| 6 | `cards/gk_topkhana` (optional) | [x] |
+| B18 | `battlefields/raigad_darbar` | [x] |
+| B19 | `battlefields/tiruvadi` | [x] |
 
 *Names to keep exactly as written (they are the card ids; a typo creates a dead entry): `sw_chhatrapati`,
 `sw_ashta_pradhan`, `sw_hambirrao`, `gk_madanna`, `as_sher_khan_lodi`, `gk_topkhana`, `raigad_darbar`,

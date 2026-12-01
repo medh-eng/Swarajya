@@ -1206,3 +1206,9 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   solution played by dragging cards (watch 3, 2, 1, 0; guard arrives; watch 1 → 0; Hiroji; Madari and the Raje step out)
   → turn 5 the Raje strikes the gate → VICTORY → "Kondhana" offered. Zero console errors. Fixed after it: the Raje's
   card text overflowed its box (shortened).
+
+## 1 December 2026 · Artwork for batches 16 and 18
+
+- Painted all 12 cards and the Raigad Darbar and Tiruvadi backdrops. Included the optional Golconda Guns card.
+- Generated the WebPs, registered the cards and removed the temporary Agra portrait alias. The two batches are ready for Pon’s art review.
+- Verified the 14 master and WebP dimensions. TypeScript and the production build passed. The test suite reported 228 passed and 18 skipped. A Chromium campaign playtest opened Agra, loaded its new portrait and reached the board without console or page errors.
