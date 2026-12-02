@@ -421,6 +421,31 @@
       "source": "Sources: standard accounts of Shivaji's early campaigns (W-SHIVAJI, W-TORNA); Babasaheb Purandare, Raja Shivachhatrapati, Vol. I.",
       "epilogue": "Torna was the first stone of Swarajya. Thirteen years later, at the foot of another fort built with its treasure, Shivaji would face the Bijapur general sent to end his rebellion."
     },
+    "ch02_purandar1648": {
+      "kicker": "PURANDAR · BIJAPUR STRIKES BACK · 1648",
+      "happened": "Alarmed by the young Raje's forts, the Bijapur government moved against his father first: on 25 July 1648 Shahaji was arrested in the Karnatak, by the hand of the Maratha sardar Baji Ghorpade. At the same time Bijapur sent an army under Fateh Khan against Shivaji. It besieged Purandar; the defenders sallied out and beat it, an officer of Fateh Khan's was killed, and Fateh Khan fell back routed. Shahaji was released in 1649, on condition that his sons gave up Kondhana and Bangalore.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Shahaji's arrest and release, and the defeat of Fateh Khan's force near Purandar, rest on two independent scholarly accounts (Vaidya and Sardesai), and a Bijapur letter of August 1649 to the Shirwal deshmukh confirms the campaign."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The date of Shahaji's release: Vaidya and Sardesai give 16 May 1649, from the Jedhe chronology; Sarkar thinks he was held until Jinji fell at the end of 1649. Which Bijapur officer fell at Purandar is also disputed, so the game does not name him."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Popular retellings add names and details to the fight (who fell on Shivaji's side, where Fateh Khan camped, a second skirmish at Shirwal). They rest on one source or none, so the game leaves them out. The Shivabharat, the earliest poem to tell the battle, adds epic colour of its own."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the siege is one battle of a few turns, fought by the Raje himself. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For Bijapur this was a border rising to be put down quickly while the father was held as surety; the answer that worked was Shahaji's arrest, not the army sent to Purandar.",
+      "source": "Sources: C. V. Vaidya, Shivaji the Founder of Maratha Swaraj, ch. IX (W-VAIDYA-1931); G. S. Sardesai, New History of the Marathas, vol. I (W-SARDESAI-NH1); Jadunath Sarkar, Shivaji and His Times, ch. II (W-SARKAR-CH2); Babasaheb Purandare, Raja Shivachhatrapati, Vol. I, pp. 167-169 (the run-up). Chronology C-1648-SHAHAJI.",
+      "epilogue": "For the next few years Shivaji took no new forts and strengthened what he held, while his father's safety hung on Bijapur's goodwill."
+    },
     "ch03_jaoli": {
       "kicker": "JAOLI · 1656",
       "happened": "The Mores of Jaoli, Maratha lords who held a forested valley for Bijapur under the title Chandrarao, quarrelled with Shivaji over land in the Maval, sheltered a fugitive from his justice and raided Rohidkhore. After warnings went unanswered, Shivaji moved against them with the Deshmukhs of the Maval. Following Purandare's dates, Jaoli was taken in January 1656; Chandrarao fled to the fort of Rairi and surrendered there after about a month's siege, in April–May. Rairi was repaired and renamed Raigad, and the Jaoli forts passed to Swarajya.",
@@ -634,6 +659,31 @@
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. V (W-SARKAR-PURANDAR, from Jai Singh's letters and the Alamgirnama); the encyclopedia accounts of the siege and the treaty (W-PURANDAR, W-TREATY).",
       "epilogue": "A year later, keeping the treaty's promise, Shivaji travelled north with Sambhaji to the emperor's court at Agra."
     },
+    "ch12_agra": {
+      "kicker": "AGRA · 1666",
+      "happened": "After the treaty of Purandar the Raje served in Jai Singh's war on Bijapur, which failed, and his own attempt on Panhala failed too. On 12 May 1666 he and his nine-year-old son Sambhaji were presented at Aurangzeb's court in Agra, at the darbar for the emperor's fiftieth lunar birthday. Made to stand among nobles of lower rank, he took offence and left the hall, and was put under guard in the charge of Ram Singh, Jai Singh's son. Feigning illness, he sent out large baskets of sweets as charity for weeks, and in August he and Sambhaji were carried out past the guards in the baskets.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "The Raje was free again and on his way home. The emperor had lost the man Jai Singh had brought to him."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Hiroji Farzand lying in the Raje's bed as a decoy, and Madari Mehtar staying behind to cover the escape, are told in the traditional accounts; Sarkar repeats the first."
+        },
+        {
+          "basis": "CONTESTED",
+          "text": "The day is given differently: most references say 17 August, Sarkar 19 August, and one account 22 July. How long the journey home took, and how Sambhaji was brought back, are told in different ways."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "The puzzle: the guards' watch that the baskets wear down, the new guards that tighten it, and the turns. No fight was fought in Agra, so in the game no blade is drawn."
+        }
+      ],
+      "otherSide": "At the court the question had been whether to put him to death or send him away to serve elsewhere; Jai Singh, who had promised his safety, pleaded with the emperor.",
+      "source": "Sources: Sarkar, Shivaji and His Times, ch. VI (W-SARKAR-AGRA); Britannica, \"Shivaji\" (W-BRIT); the encyclopedia article on Ram Singh I (W-RAMSINGH). Chronology C-1666-PANHALA-FAIL, C-1666-AGRA, C-1666-ESCAPE.",
+      "epilogue": "An uneasy peace with the emperor followed. It lasted until 1670, when Tanaji Malusare went up the rock of Kondhana by night."
+    },
     "ch13_kondhana": {
       "kicker": "KONDHANA · 1670",
       "happened": "Kondhana, the hill fort above Pune, had been given up to the Mughals by the Treaty of Purandar, and the Rajput killedar Udaybhan Rathod held it for the emperor. On the night of 4 February 1670, a dark night of Magh when the moon rose only after midnight, Tanaji Malusare, a subhedar of the Mavla infantry, led an assault on it. He divided his men: half climbed with him, the rest waited under his brother Suryaji. The climbers went up a rope ladder made fast on the rock and lay flat on the rampart as each one reached the top. In the fighting inside, Tanaji and Udaybhan were both killed. Suryaji brought up the rest of the men, took command, and the fort was taken.",
@@ -679,6 +729,112 @@
       "otherSide": "The fullest account is by Bhimsen, a Mughal officer who was there; in it Daud Khan's guns drive the Marathas back and save the wounded Ikhlas Khan.",
       "source": "Sources: Jadunath Sarkar, Shivaji and His Times, pp. 205-207 (W-SARKAR-VANI, W-SARKAR-VANI-207, based on Bhimsen's Dilkasha); the encyclopedia accounts of the second Surat raid and the battle (W-SURAT2, W-SAHASA-SURAT2, W-VANI).",
       "epilogue": "A year later the Mughals laid siege to Salher, and Shivaji sent Moropant Pingle and Prataprao Gujar to break it."
+    },
+    "ch15_salher": {
+      "kicker": "SALHER · 1672",
+      "happened": "In January 1671 Moropant Pingle took the Mughal forts of Aundha, Patta and Trimbak and attacked Salher and Mulher. From October 1671 a Mughal army under Ikhlas Khan and Bahlol Khan besieged Salher. Shivaji sent his Peshwa, Moropant Pingle, from the Konkan and his Sarnaubat, Prataprao Gujar, from Khandesh. The two armies came together and beat the Mughal field army in open battle in February 1672. Ikhlas Khan and Bahlol Khan were captured with many officers; Suryarao Kakade fell; Mulher was taken too.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "It was the first great victory of the Swarajya army in the open field, not from a fort, a forest pass or a night raid."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the garrison holds alone at first and the two relief armies arrive on set turns; Ikhlas Khan is on the field from the start. The Mughal Bahlol Khan who was captured here is not a card (he is not the Bijapur general of the same name in chapter 17). The cards' numbers are the game's own. Army sizes in the sources vary widely and none are given."
+        }
+      ],
+      "otherSide": "For the Mughals it was a heavy defeat in the field: the siege army lost its commanders as prisoners, and the forts of Baglan were lost with it.",
+      "source": "Sources: the encyclopedia accounts of the battle and of Prataprao Gujar (W-SALHER, W-PRATAPRAO). Chronology C-1672-SALHER.",
+      "epilogue": "A year later a small party climbed into Panhala by night."
+    },
+    "ch16_panhala": {
+      "kicker": "PANHALA · 1673",
+      "happened": "Panhala had been handed to Bijapur after the siege of 1660. On the night of 6 March 1673 a small party under Kondaji Farzand, sent by Annaji Datto, climbed the walls in the dark and took the fort. The Bijapur commander was killed.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Panhala, the great fort near Kolhapur, was the Raje's again, and Bijapur sent its general Bahlol Khan to answer the loss."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game you beat the walls down within a set number of turns, under the night rules. The party is often said to have been about sixty men; the game says only a few dozen. The cards' numbers are the game's own."
+        }
+      ],
+      "otherSide": "For Bijapur it was the loss of a key fort in a single night, which it answered by sending Bahlol Khan with an army.",
+      "source": "Sources: the encyclopedia accounts of Panhala Fort and its later siege (W-PANHALA-FORT, W-PANHALA1701); a history blog account of the retaking (W-SAHASA-PANHALA). Chronology C-1673-PANHALA.",
+      "epilogue": "Within weeks Bahlol Khan was on the march, and Prataprao Gujar rode to meet him."
+    },
+    "ch17_umrani_nesari": {
+      "kicker": "UMRANI AND NESARI · 1673–1674",
+      "happened": "In spring 1673 the Bijapur general Bahlol Khan (Abdul Karim) marched to check the Marathas after the loss of Panhala. Prataprao Gujar surrounded him at Umrani, west of Bijapur, and cut him off from water. Bahlol Khan asked for terms, and about 15 April Prataprao let him go on his promise not to attack again. Shivaji was displeased. In February 1674 Bahlol Khan came back. On 24 February, in a narrow pass at Nesari, Prataprao charged his army with only six horsemen, and all seven were killed. An English interpreter's letter written at Raigad that April records it. Hambirrao Mohite became senapati.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "The Swarajya lost its Sarnaubat a few months before the coronation at Raigad."
+        },
+        {
+          "basis": "TRADITION",
+          "text": "Tradition says it was Shivaji's rebuke for letting Bahlol Khan go that drove Prataprao to the charge, and it names the six who rode with him."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game Umrani is a battle against the clock, and Nesari is a short memorial scene, not a battle you can win. Nothing of the deaths is shown. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For Bijapur, Umrani was a narrow escape for its army; at Nesari its general came back and the Maratha commander who had let him go was killed.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, p. 249 (W-SARKAR-NESARI, citing Narayan Shenvi's letter of 4 April 1674); the encyclopedia accounts of Umrani, Nesari and Prataprao Gujar (W-UMRANI, W-NESARI, W-PRATAPRAO); a history blog account (W-SAHASA-UMRANI). Chronology C-1673-UMRANI, C-1674-NESARI.",
+      "epilogue": "In February 1674 Bahlol Khan came back."
+    },
+    "ch19_tiruvadi": {
+      "kicker": "TIRUVADI · DAKSHIN DIGVIJAYA · 1677",
+      "happened": "In early 1677, with Bijapur divided after the death of Ali Adil Shah II, Shivaji agreed terms with Abul Hasan Qutb Shah of Golconda through his ministers Madanna and Akkanna, was received at Hyderabad, and marched south with Golconda's support; money and artillery are mentioned. Gingee was handed over in May, and from mid-May Vellore was under siege. On the night of 26 June the Bijapur commander in the south, Sher Khan Lodi, tried to slip away from the fort of Tiruvadi, west of Cuddalore. The Maratha horse found out and gave chase; a body of his horsemen held them up for a time in a wood on the road, and when the moon set he got away south with part of his cavalry and his elephants, still pursued. Tiruvadi fort held out under his father-in-law until Shivaji came there in person about the middle of July.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Gingee, taken in 1677, later became the Maratha capital under Rajaram; Vellore fell after a long siege in August 1678."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the night chase of 26 June and the Chhatrapati's coming in July are one battle, and his card can arrive while the chase is on. Golconda's support is shown as two ally cards. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For Bijapur this was the loss of its hold on the far south: a divided court could not support its governor there against the Marathas and Golconda together.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, ch. XII, pp. 341–343, from letters written in Shivaji's camp in the Fort St. George records (W-SARKAR-TIRUVADI); the encyclopedia account of the southern campaign (W-SOUTH); a history blog account (W-SAHASA-SOUTH); for Golconda and Gingee, W-DNA-GINGEE and W-ESAM-SOUTH. Chronology C-1677-GOLCONDA, C-1677-GINGEE, C-1677-VELLORE, C-1677-TIRUVADI.",
+      "epilogue": "In July the Chhatrapati came to Tiruvadi himself."
+    },
+    "ch20_khanderi": {
+      "kicker": "KHANDERI · THE SEA · 1679",
+      "happened": "In August 1679 Shivaji's men landed on Khanderi, a small island off the entrance to Bombay harbour, and began to fortify it. His captain Mai Nayak (Maynak) Bhandari held the island with a few small guns while the walls went up. The English East India Company sent ships to dislodge them, the frigate Revenge among them, and the Siddi fleet of Janjira joined in. In the sea fight the Maratha fleet under Daulat Khan came out at daybreak from the shore north of Chaul and fell on the small English squadron at its anchorage near Khanderi; the English ghurab Dover was taken. The English and the Siddi could not dislodge the Marathas from the island, and the Siddi fortified the neighbouring island of Underi instead.",
+      "changed": [
+        {
+          "basis": "HISTORY",
+          "text": "Khanderi stayed in Maratha hands. The navy Shivaji had begun in the 1650s to check the Siddis of Janjira could now hold its own against the Company's ships close to Bombay."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the weeks of the blockade and the day of the sea fight are one battle, Daulat Khan's fleet arriving on turn 4. Only ships can sail onto the open water; the men on the island fight from the shore. The English and the Siddi are one enemy deck. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For the Company the island lay at the mouth of its own harbour; with the Siddi it tried, and failed, to remove the Marathas from it.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, p. 317, following Orme and the Bombay Gazetteer (W-SARKAR-KHANDERI); the encyclopedia accounts of Mai Nayak Bhandari and the Maratha Navy (W-MAINAYAK, W-NAVY); Scroll.in on Khanderi (W-SCROLL-KHANDERI); The Week, citing B. K. Apte's history of the Maratha navy (W-WEEK-KHANDERI). Chronology C-1679-KHANDERI, C-1654-NAVY.",
+      "epilogue": "The Siddi fortified Underi, next door."
+    },
+    "ch20b_sangamner": {
+      "kicker": "SANGAMNER · THE LAST BATTLE · 1679",
+      "happened": "Late in 1679 Shivaji came to Bijapur's help against the Mughal general Diler Khan, then split his army and raided Mughal territory, sacking Jalna. On the way back a Mughal force under Ranmast Khan attacked him at Sangamner. A Maratha rearguard under Sidhoji Nimbalkar fought for about three days. Sidhoji was killed there with many of his men, and Shivaji narrowly escaped capture. He was back at Raigad early in December. It was the last battle in which he took part.",
+      "changed": [
+        {
+          "basis": "CONTESTED",
+          "text": "The result is described in two ways: as a Mughal victory (Sarkar heads his section with Shivaji's defeat by Ranmast Khan), or as indecisive, since Shivaji got away. The Jedhe chronology and the Persian accounts also order the events of 1679 differently. The game does not call the result: the escape is the win."
+        },
+        {
+          "basis": "INVENTED",
+          "text": "In the game the three days are one battle on a narrow field. The cards' numbers are the game's own, and no figures are given."
+        }
+      ],
+      "otherSide": "For the Mughals, Sangamner was a hard blow against a raiding army on its way home: the raider's rearguard destroyed and the raider himself almost taken.",
+      "source": "Sources: Jadunath Sarkar, Shivaji and His Times, pp. 378–379 (W-SARKAR-JALNA); Takakhav on the dating of 1678–79 (W-TAKAKHAV-1679); the encyclopedia account of the battle (W-SANGAMNER); Sarkar's History of Aurangzib, vol. IV (W-AURANGZIB-IV). Chronology C-1679-JALNA.",
+      "epilogue": "In April 1680 the Chhatrapati died at Raigad."
     }
   }
 }

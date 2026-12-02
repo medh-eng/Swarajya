@@ -38,6 +38,13 @@ import { SURAT } from '../src/campaign/surat';
 import { PURANDAR } from '../src/campaign/purandar';
 import { KONDHANA } from '../src/campaign/kondhana';
 import { VANI } from '../src/campaign/vani';
+import { SALHER } from '../src/campaign/salher';
+import { PANHALA } from '../src/campaign/panhala';
+import { UMRANI } from '../src/campaign/umrani';
+import { TIRUVADI } from '../src/campaign/tiruvadi';
+import { KHANDERI } from '../src/campaign/khanderi';
+import { SANGAMNER } from '../src/campaign/sangamner';
+import { PURANDAR_1648 } from '../src/campaign/purandar1648';
 import { BHET_STANCES, resolveBhet } from '../src/engine/bhet';
 
 const BAND: [number, number] = [45, 70]; // Gate 1 band, CLAUDE.md
@@ -82,12 +89,13 @@ function winPct(mk: (seed: number) => GameState, lvl: 'easy' | 'normal' | 'searc
 describe.skipIf(!process.env.BALANCE)('balance harness (run with BALANCE=1)', () => {
   it('skill ladder (beginner / standard / careful player) per chapter', () => {
     const chapters: [string, (s: number) => GameState][] = [
-      ['Torna', s => TORNA.game(s)], ['Jaoli', s => JAOLI.game(s)], ['Pratapgad', s => PRATAPGAD.game(s)],
+      ['Torna', s => TORNA.game(s)], ['Purandar 1648', s => PURANDAR_1648.game(s)], ['Jaoli', s => JAOLI.game(s)], ['Pratapgad', s => PRATAPGAD.game(s)],
       ['Kolhapur', s => KOLHAPUR.game(s)], ['Pavan Khind', s => PAVANKHIND.game(s)], ['Chakan', s => CHAKAN.game(s)],
       ['Umberkhind', s => UMBERKHIND.game(s)], ['Lal Mahal', s => LALMAHAL.game(s)], ['Surat', s => SURAT.game(s)],
       ['Purandar', s => PURANDAR.game(s)],
       ['Kondhana', s => KONDHANA.game(s)],
-      ['Surat and Vani', s => VANI.game(s)]
+      ['Surat and Vani', s => VANI.game(s)],
+      ['Salher', s => SALHER.game(s)], ['Panhala', s => PANHALA.game(s)], ['Umrani', s => UMRANI.game(s)], ['Tiruvadi', s => TIRUVADI.game(s)], ['Khanderi', s => KHANDERI.game(s)], ['Sangamner', s => SANGAMNER.game(s)]
     ];
     for (const [name, mk] of chapters)
       console.log(`${name.padEnd(12)} beginner(easy) ${winPct(mk, 'easy')}% | standard ${winPct(mk, 'normal')}% | careful(search) ${winPct(mk, 'search', 30)}%`);
@@ -112,6 +120,13 @@ describe.skipIf(!process.env.BALANCE)('balance harness (run with BALANCE=1)', ()
   it('Purandar', () => { report('Purandar', s => PURANDAR.game(s)); });
   it('Kondhana', () => { report('Kondhana', s => KONDHANA.game(s)); });
   it('Surat and Vani', () => { report('Surat and Vani', s => VANI.game(s)); });
+  it('Salher', () => { report('Salher', s => SALHER.game(s)); });
+  it('Panhala by Night', () => { report('Panhala by Night', s => PANHALA.game(s)); });
+  it('Umrani', () => { report('Umrani', s => UMRANI.game(s)); });
+  it('Tiruvadi', () => { report('Tiruvadi', s => TIRUVADI.game(s)); });
+  it('Khanderi', () => { report('Khanderi', s => KHANDERI.game(s)); });
+  it('Sangamner', () => { report('Sangamner', s => SANGAMNER.game(s)); });
+  it('Purandar 1648', () => { report('Purandar 1648', s => PURANDAR_1648.game(s)); });
   it('Purandar by Bhet outcome', () => {
     let sum = 0;
     for (const p of BHET_STANCES) {

@@ -37,6 +37,8 @@ export const VANI: Scenario = {
   winText: turn => `By turn ${turn} the column is through and away into the hills with the plunder of Surat. Daud Khan's force falls back to Nashik.`,
   loseText: 'Daud Khan holds the road. The column turns back into the hills with what it can carry.',
   goLabel: 'Hold the road',
+  nextId: 'ch15_salher',
+  nextLabel: 'Salher',
   playerDeck, enemyDeck,
   // unreviewed Marathi, same status as the vertical slice's (Q-05) — see src/i18n.ts
   mr: {
@@ -45,6 +47,7 @@ export const VANI: Scenario = {
     briefing: 'पुन्हा सुरत: तीन दिवस शहर लुटले गेले आणि त्याचे रक्षक किल्ल्याच्या तोफांखाली बसून राहिले; व्यापाऱ्यांना पत्र गेले, महसुलाचा चौथा हिस्सा द्या, नाहीतर पुन्हा भेट. आता लादलेल्या जनावरांची लांब रांग वणी-दिंडोरीच्या डोंगरांतून घरी चढते आहे, आणि शहजादा मुअज्जमने रस्ता तोडायला दाऊदखानाला पाठवले आहे. इखलासखान त्याच्या पुढे धावून आधीच रणांगणावर आला आहे. दाऊदखान आपल्या तोफांसह लवकरच येईल. लूट पार न्या.',
     objective: `${VANI_TURNS} डावांच्या आत ${VANI_PLUNDER} लूट पार न्या. शत्रूच्या दुर्गावरचा प्रत्येक घाव आणि प्रत्येक चौथाईचे पत्र मोजले जाते. दाऊदखान ${VANI_REINFORCE_TURN} थ्या डावात येतो.`,
     goLabel: 'रस्ता धरा',
+    nextLabel: 'साल्हेर',
     winText: turn => `${turn} व्या डावापर्यंत रांग सुरतेची लूट घेऊन पार होऊन डोंगरांत निघून गेली आहे. दाऊदखानाची फौज नाशिककडे मागे सरते.`,
     loseText: 'दाऊदखान रस्ता धरून आहे. रांग जे वाहून नेता येईल ते घेऊन डोंगरांत परत वळते.'
   },

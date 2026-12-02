@@ -80,6 +80,14 @@
       "color": "#9b2c2c",
       "glyph": "मु",
       "passive": "The imperial army of the Deccan: rich, patient, heavy in guns. (no passive yet)"
+    },
+    "golconda": {
+      "id": "golconda",
+      "name": "Golconda",
+      "capital": "Hyderabad",
+      "color": "#3b4a8c",
+      "glyph": "गो",
+      "passive": "The Qutb Shahi kingdom, an ally in the south (1677). Ally cards only."
     }
   },
   "empireOrder": [
@@ -3404,6 +3412,7 @@
       "refs": [
         "C-1630-BIRTH",
         "C-1646-TORNA",
+        "C-1648-SHAHAJI",
         "C-1659-PRATAPGAD"
       ]
     },
@@ -3532,6 +3541,28 @@
       "rarity": "common",
       "basis": "GENERIC",
       "refs": []
+    },
+    {
+      "id": "as_fateh_khan",
+      "name": "Fateh Khan",
+      "sub": "Sent by Bijapur, 1648",
+      "empire": "adilshahi",
+      "type": "unit",
+      "cost": 5,
+      "op": 2,
+      "atk": 3,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "deploy": "buffLine",
+      "text": "Vega. Deploy — his other units in this line get +1 attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1648-SHAHAJI"
+      ]
     },
     {
       "id": "as_rustam_zaman",
@@ -4118,6 +4149,7 @@
       "rarity": "epic",
       "basis": "HISTORY",
       "refs": [
+        "C-1648-SHAHAJI",
         "C-1665-PURANDAR",
         "C-1665-TREATY"
       ]
@@ -4349,6 +4381,685 @@
       "basis": "HISTORY",
       "refs": [
         "C-1670-SURAT2"
+      ]
+    },
+    {
+      "id": "sw_moropant",
+      "name": "Moropant Pingle",
+      "sub": "Peshwa",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 2,
+      "hp": 4,
+      "range": "melee",
+      "deploy": "drawKosha",
+      "text": "Deploy — draw a card and gain 1 Kosha.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER",
+        "C-X-ASHTAPRADHAN"
+      ]
+    },
+    {
+      "id": "sw_suryarao_kakade",
+      "name": "Suryarao Kakade",
+      "sub": "Commander",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 3,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. He led the foot forward at Salher.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ]
+    },
+    {
+      "id": "sw_gad_salher",
+      "name": "Salher",
+      "sub": "Under Siege",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 0,
+      "hp": 12,
+      "gad": "durgWard",
+      "text": "Gad — while it stands, your Durg takes 1 less damage from each attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ]
+    },
+    {
+      "id": "mg_salher_morcha",
+      "name": "The Siege Lines",
+      "sub": "Morcha",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 2,
+      "hp": 3,
+      "range": "ranged",
+      "text": "Siege battery: 1 extra damage to a Gad, and may bombard an enemy Gad from the Rajya line.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": [
+        "C-1672-SALHER"
+      ],
+      "vsGad": 1
+    },
+    {
+      "id": "sw_do_fauja",
+      "name": "Two Armies Meet",
+      "sub": "From the Konkan and from Khandesh",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 3,
+      "draw": 1,
+      "text": "Draw a card. Your units gain +1 attack.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1672-SALHER"
+      ],
+      "buffAtk": 1
+    },
+    {
+      "id": "sw_prataprao",
+      "name": "Prataprao Gujar",
+      "sub": "Sarnaubat",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "deploy": "buffLine",
+      "text": "Vega. Deploy — your other units on his line gain +1 attack.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1670-VANI",
+        "C-1672-SALHER",
+        "C-1673-UMRANI",
+        "C-1674-NESARI"
+      ]
+    },
+    {
+      "id": "sw_kondaji",
+      "name": "Kondaji Farzand",
+      "sub": "Escalader",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 3,
+      "hp": 2,
+      "range": "melee",
+      "kw": [
+        "ganim",
+        "veg"
+      ],
+      "text": "Ganim. Vega. He led the climb up Panhala in the dark.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-PANHALA"
+      ]
+    },
+    {
+      "id": "sw_annaji",
+      "name": "Annaji Datto",
+      "sub": "The Planner",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 1,
+      "hp": 3,
+      "range": "melee",
+      "deploy": "drawKosha",
+      "text": "Deploy — draw a card and gain 1 Kosha.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-PANHALA",
+        "C-X-ASHTAPRADHAN"
+      ]
+    },
+    {
+      "id": "as_gad_panhala",
+      "name": "Panhala (held for Bijapur)",
+      "sub": "Hill Fort",
+      "empire": "adilshahi",
+      "type": "gad",
+      "cost": 0,
+      "hp": 10,
+      "gad": "durgWard",
+      "text": "Gad — while it stands, its owner's Durg takes 1 less damage from each attack.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-PANHALA"
+      ]
+    },
+    {
+      "id": "as_bahlol_khan",
+      "name": "Bahlol Khan",
+      "sub": "General of Bijapur",
+      "empire": "adilshahi",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. General of Bijapur.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-UMRANI",
+        "C-1674-NESARI"
+      ]
+    },
+    {
+      "id": "sw_pani_band",
+      "name": "Cut Off the Water",
+      "sub": "Umrani",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "text": "Every enemy unit on the Yudhbhumi takes 1 damage: no water.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1673-UMRANI"
+      ],
+      "damageFront": 1
+    },
+    {
+      "id": "sw_raje_agra",
+      "name": "Shivaji Raje",
+      "sub": "Under Watch at Agra",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 0,
+      "op": 1,
+      "atk": 0,
+      "hp": 3,
+      "range": "melee",
+      "text": "To leave, strike the enemy Durg: watch 0, someone in his bed.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA",
+        "C-1666-ESCAPE"
+      ]
+    },
+    {
+      "id": "sw_hiroji",
+      "name": "Hiroji Farzand",
+      "sub": "The Sleeper in the Bed",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 1,
+      "op": 1,
+      "atk": 0,
+      "hp": 1,
+      "range": "melee",
+      "text": "Decoy. TRADITION: he lay in the Raje's bed while the guards looked in.",
+      "rarity": "rare",
+      "basis": "TRADITION",
+      "refs": [
+        "C-1666-ESCAPE"
+      ],
+      "decoy": true
+    },
+    {
+      "id": "sw_madari_mehtar",
+      "name": "Madari Mehtar",
+      "sub": "The Faithful Attendant",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 1,
+      "op": 1,
+      "atk": 0,
+      "hp": 2,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. TRADITION: he stayed behind so the baskets could leave.",
+      "rarity": "rare",
+      "basis": "TRADITION",
+      "refs": [
+        "C-1666-ESCAPE"
+      ]
+    },
+    {
+      "id": "sw_mithai_petara",
+      "name": "Baskets of Sweets",
+      "sub": "The Charity of a Sick Man",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "text": "The watch falls by 1: the guards search the baskets less closely.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-ESCAPE"
+      ],
+      "lull": 1
+    },
+    {
+      "id": "sw_shivaji_darbar",
+      "name": "Pride at the Darbar",
+      "sub": "12 May 1666",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 0,
+      "text": "Dharma +1: he would not stand among lesser nobles.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA"
+      ],
+      "dharma": 1
+    },
+    {
+      "id": "mg_agra_pahara",
+      "name": "House Guard",
+      "sub": "The Watch on the Door",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 2,
+      "op": 1,
+      "atk": 1,
+      "hp": 3,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. On guard: the watch rises by 1 when it takes its post. It never leaves it.",
+      "rarity": "common",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1666-AGRA"
+      ],
+      "static": true,
+      "watch": 1
+    },
+    {
+      "id": "sw_chhatrapati",
+      "name": "Chhatrapati Shivaji Maharaj",
+      "sub": "Chhatrapati",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 8,
+      "op": 2,
+      "atk": 6,
+      "hp": 8,
+      "range": "melee",
+      "kw": [
+        "veg",
+        "raksha"
+      ],
+      "deploy": "buffAllBoth",
+      "text": "Vega, Raksha. Deploy — your other units get +1/+1.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1674-CORONATION"
+      ]
+    },
+    {
+      "id": "sw_ashta_pradhan",
+      "name": "The Council of Eight",
+      "sub": "Ashta Pradhan",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 3,
+      "draw": 2,
+      "kosha": 1,
+      "text": "Draw 2 cards and gain 1 Kosha.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-X-ASHTAPRADHAN",
+        "C-1674-CORONATION"
+      ]
+    },
+    {
+      "id": "sw_hambirrao",
+      "name": "Hambirrao Mohite",
+      "sub": "Senapati",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 5,
+      "op": 2,
+      "atk": 4,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "deploy": "buffCavalry",
+      "text": "Vega. Deploy — your cavalry get +1 attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1674-NESARI",
+        "C-X-ASHTAPRADHAN"
+      ]
+    },
+    {
+      "id": "gk_madanna",
+      "name": "Madanna and Akkanna",
+      "sub": "Ministers of Golconda",
+      "empire": "golconda",
+      "type": "order",
+      "cost": 2,
+      "kosha": 2,
+      "draw": 1,
+      "text": "Ally from Golconda. Gain 2 Kosha and draw a card.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1677-GOLCONDA"
+      ]
+    },
+    {
+      "id": "gk_topkhana",
+      "name": "Golconda Guns",
+      "sub": "Allied Artillery",
+      "empire": "golconda",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 3,
+      "hp": 4,
+      "range": "ranged",
+      "static": true,
+      "text": "Ally from Golconda. Ranged. Guns: cannot move to the Yudhbhumi.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1677-GOLCONDA"
+      ]
+    },
+    {
+      "id": "as_sher_khan_lodi",
+      "name": "Sher Khan Lodi",
+      "sub": "Bijapur's Man in the South",
+      "empire": "adilshahi",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 4,
+      "hp": 6,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. Bijapur's governor in the south.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1677-TIRUVADI"
+      ]
+    },
+    {
+      "id": "sw_ganimi_kava",
+      "name": "Ganimi Kava",
+      "sub": "The Hill War",
+      "empire": "swarajya",
+      "type": "order",
+      "cost": 2,
+      "target": "enemyUnit",
+      "text": "Deal 2 damage to an enemy unit. Your most wounded unit on the Yudhbhumi falls back.",
+      "rarity": "common",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1661-UMBERKHIND"
+      ],
+      "power": 2,
+      "withdraw": 1
+    },
+    {
+      "id": "sw_mainayak",
+      "name": "Mai Nayak Bhandari",
+      "sub": "Captain of Khanderi",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 3,
+      "op": 1,
+      "atk": 2,
+      "hp": 5,
+      "range": "ranged",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. Ranged. He held the island with a few small guns.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1679-KHANDERI"
+      ]
+    },
+    {
+      "id": "sw_gad_khanderi",
+      "name": "Khanderi",
+      "sub": "Island Fort",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 2,
+      "hp": 9,
+      "gad": "durgWard",
+      "text": "Gad — while it stands, your Durg takes 1 less damage from each attack.",
+      "rarity": "rare",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1679-KHANDERI"
+      ]
+    },
+    {
+      "id": "ei_revenge",
+      "name": "The Revenge",
+      "sub": "Company Frigate",
+      "empire": "neutral",
+      "type": "unit",
+      "cost": 6,
+      "op": 2,
+      "atk": 5,
+      "hp": 7,
+      "range": "ranged",
+      "ship": true,
+      "text": "Ranged. A ship. The Company frigate, 1679.",
+      "rarity": "legendary",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1679-KHANDERI"
+      ]
+    },
+    {
+      "id": "sd_siddi_admiral",
+      "name": "Siddi Admiral",
+      "sub": "Fleet of Janjira",
+      "empire": "neutral",
+      "type": "unit",
+      "cost": 5,
+      "op": 2,
+      "atk": 4,
+      "hp": 5,
+      "range": "ranged",
+      "ship": true,
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. Ranged. A ship.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1654-NAVY",
+        "C-1679-KHANDERI"
+      ]
+    },
+    {
+      "id": "sd_galiot",
+      "name": "Siddi Galliot",
+      "sub": "Raiding Galley",
+      "empire": "neutral",
+      "type": "unit",
+      "cost": 2,
+      "op": 1,
+      "atk": 2,
+      "hp": 2,
+      "range": "ranged",
+      "ship": true,
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega. Ranged. A ship.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": []
+    },
+    {
+      "id": "sw_galbat",
+      "name": "Galbat",
+      "sub": "Galley",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 2,
+      "op": 1,
+      "atk": 2,
+      "hp": 2,
+      "range": "ranged",
+      "kw": [
+        "veg"
+      ],
+      "ship": true,
+      "text": "Vega. Ranged. A ship.",
+      "rarity": "common",
+      "basis": "GENERIC",
+      "refs": [
+        "C-1654-NAVY"
+      ]
+    },
+    {
+      "id": "sw_gurab",
+      "name": "Gurab",
+      "sub": "Warship",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 2,
+      "atk": 3,
+      "hp": 5,
+      "range": "ranged",
+      "ship": true,
+      "text": "Ranged. A ship.",
+      "rarity": "rare",
+      "basis": "GENERIC",
+      "refs": [
+        "C-1664-SINDHUDURG"
+      ]
+    },
+    {
+      "id": "sw_daulat_khan",
+      "name": "Daulat Khan",
+      "sub": "Admiral",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 3,
+      "hp": 4,
+      "range": "ranged",
+      "ship": true,
+      "deploy": "buffShips",
+      "text": "Ranged. A ship. Deploy — your other ships get +1 attack.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-X-OFFICERS",
+        "C-1679-KHANDERI"
+      ]
+    },
+    {
+      "id": "sw_sidhoji",
+      "name": "Sidhoji Nimbalkar",
+      "sub": "The Rearguard",
+      "empire": "swarajya",
+      "type": "unit",
+      "cost": 4,
+      "op": 1,
+      "atk": 3,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "raksha"
+      ],
+      "text": "Raksha. He held the road at Sangamner.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1679-JALNA"
+      ]
+    },
+    {
+      "id": "mg_ranmast_khan",
+      "name": "Ranmast Khan",
+      "sub": "Mughal Commander",
+      "empire": "mughal",
+      "type": "unit",
+      "cost": 5,
+      "op": 2,
+      "atk": 4,
+      "hp": 5,
+      "range": "melee",
+      "kw": [
+        "veg"
+      ],
+      "text": "Vega.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1679-JALNA"
+      ]
+    },
+    {
+      "id": "sw_gad_sindhudurg",
+      "name": "Sindhudurg",
+      "sub": "Sea Fort",
+      "empire": "swarajya",
+      "type": "gad",
+      "cost": 3,
+      "hp": 10,
+      "gad": "shipsAtk",
+      "text": "Gad — while it stands, your ships strike 1 harder.",
+      "rarity": "epic",
+      "basis": "HISTORY",
+      "refs": [
+        "C-1664-SINDHUDURG"
       ]
     }
   ],

@@ -7,7 +7,7 @@
 import { frontCap, isYuddhRules } from './ruleset';
 import { CARDS } from './cards';
 import {
-  allUnits, applyAction, canAttack, canFallback, canMove, canPlay, findUnit, isGadCard, koshaCost, other, strikeDamage, wouldRout
+  allUnits, applyAction, canAttack, canFallback, canMove, canPlay, findUnit, isCavalry, isGadCard, isShip, koshaCost, other, strikeDamage, wouldRout
 } from './rules';
 import { searchTurn } from './search';
 import type { AiLevel, CardDef, GameState, PlayerIndex, Target, Unit } from './types';
@@ -52,6 +52,8 @@ function attackScore(st: GameState, pIdx: PlayerIndex, a: Unit, target: Target, 
     // DESIGN 3.6 `raid`: a blow on the Durg is plunder; the one that fills the saddles wins
     const o = st.objective;
     if (o.type === 'raid' && pIdx === 0 && (st.plunder ?? 0) + a.atk >= o.plunder) return 5000;
+    // DESIGN 3.6 `escape`: leaving by the gate is the whole game (canAttack has already checked the watch and the bed)
+    if (o.type === 'escape') return 5000;
     return a.atk >= hp ? 5000 : a.atk * (o.type === 'raid' && pIdx === 0 ? 2.2 : 1.6) * k;
   }
   const f = findUnit(st, enemy, target.uid);
@@ -131,7 +133,9 @@ function orderValue(st: GameState, pIdx: PlayerIndex, entry: PlayOption): number
     const dmg = (entry.c.powerVsLegendary && CARDS[v.cardId]?.rarity === 'legendary')
       ? entry.c.powerVsLegendary
       : (entry.c.power ?? (id === 's_agni' ? 5 : 2));
-    return (dmg >= v.hp ? unitValue(v) + 2 : dmg * 0.6) + (entry.c.hqDamage ?? 0) * 0.5;
+    // Ganimi Kava: pulling a badly hurt man off the Yudhbhumi is worth a little more
+    const saved = entry.c.withdraw && st.front.owner === pIdx && st.front.units.some(u => u.hp * 2 <= u.maxHp) ? 1.5 : 0;
+    return (dmg >= v.hp ? unitValue(v) + 2 : dmg * 0.6) + (entry.c.hqDamage ?? 0) * 0.5 + saved;
   }
   if (id === 'm_sindhu_nauka') return st.front.owner !== other(pIdx) && p.support.filter(u => u.canAct && !u.moved).length >= 1 ? 6.5 : 0;
   if (id === 'm_gaja_sandhi') return (p.hq.maxHp - p.hq.hp) >= 6 ? 8 : (p.hand.length <= 5 ? 3 : 0);
@@ -161,6 +165,8 @@ function orderValue(st: GameState, pIdx: PlayerIndex, entry: PlayOption): number
     const gain = entry.c.plunder + (entry.c.plunderFront && st.front.owner === 0 ? entry.c.plunderFront : 0);
     return 6 + gain - entry.c.plunder + ((st.plunder ?? 0) + gain >= st.objective.plunder ? 20 : 0);
   }
+  // the baskets (escape): every one brings the gate nearer while the guards still search
+  if (entry.c.lull) return pIdx === 0 && st.objective.type === 'escape' && (st.watch ?? 0) > 0 ? 9 : 0;
   // Rope Ladders (Ratra): worth it when two or more men are waiting on the Rajya line to go up and strike
   if (entry.c.surgeAll) {
     const ready = p.support.filter(u => !isGadCard(u.cardId) && u.canAct && !u.moved && !u.attacked && !CARDS[u.cardId]?.static).length;
@@ -186,6 +192,11 @@ function unitPlayScore(st: GameState, pIdx: PlayerIndex, entry: PlayOption): num
   if (c.deploy === 'gadDamageAll') st.players[other(pIdx)].support.forEach(u => { if (CARDS[u.cardId]?.type === 'gad') s += u.hp <= 2 ? 3 : 1.2; });
   // Suryaji Malusare: rallies every broken unit of his side at once
   if (c.deploy === 'rallyAll') s += 1.5 * allUnits(st, pIdx).filter(x => x.unit.routed).length;
+  // the Chhatrapati: +1/+1 to every unit of his side; Hambirrao: +1 attack to the cavalry
+  if (c.deploy === 'buffAllBoth') s += 1.6 * allUnits(st, pIdx).filter(x => !isGadCard(x.unit.cardId)).length;
+  if (c.deploy === 'buffCavalry') s += 1.1 * allUnits(st, pIdx).filter(x => isCavalry(x.unit)).length;
+  // Daulat Khan: +1 attack to the other ships of his fleet
+  if (c.deploy === 'buffShips') s += 1.1 * allUnits(st, pIdx).filter(x => isShip(x.unit)).length;
   if (st.players[other(pIdx)].support.length >= 3 && (c.hp ?? 0) <= 2) s -= 0.8;
   if (p.hand.length >= 8) s += 1;
   return s;
@@ -235,7 +246,11 @@ function advance(st: GameState, pIdx: PlayerIndex, level: AiLevel): void {
     const p = st.players[pIdx];
     if (st.front.owner !== null && st.front.owner !== pIdx) break;
     if (st.front.units.length >= frontCap(st)) break;
-    const movable = p.support.filter(u => canMove(st, pIdx, u.uid).ok);
+    // escape: the Raje stays in the house until the watch is down and someone lies in his bed
+    const o = st.objective;
+    const holdBack = (u: Unit) => o.type === 'escape' && u.cardId === o.unit
+      && ((st.watch ?? 0) > 0 || !p.support.some(x => CARDS[x.cardId]?.decoy));
+    const movable = p.support.filter(u => canMove(st, pIdx, u.uid).ok && !holdBack(u));
     if (!movable.length) break;
     movable.sort((a, b) => (b.atk + b.hp) - (a.atk + a.hp));
     const candidate = movable[0];

@@ -26,9 +26,12 @@ import { campaignScene } from './game/scenes/campaign';
 import { battleScene, preloadBattle } from './game/scenes/battle';
 import { bhetScene } from './game/scenes/bhet';
 import { treatyScene } from './game/scenes/treaty';
+import { nesariScene } from './game/scenes/nesari';
+import { rajyabhishekScene } from './game/scenes/rajyabhishek';
+import { raigadScene } from './game/scenes/raigad';
 import { SWARAJYA, localizeCampaign, scenarioById } from './campaign/campaign';
 import { MAVAL_TUTORIAL } from './campaign/mavalTutorial';
-import { localizeScenario, type Scenario } from './campaign/scenario';
+import { localizeScenario, type Afterword, type Scenario } from './campaign/scenario';
 import type { BhetOutcome } from './engine/bhet';
 import { FONT_DEVA, FONT_SERIF, FONT_TITLE } from './game/theme';
 
@@ -72,7 +75,10 @@ async function boot(): Promise<void> {
       if (n) void enterBattle(n); else showCampaign();
     };
     // DESIGN 3.7: a chapter with an afterword (the treaty of Purandar) shows it on the way on, won or lost
-    const onward = sc.afterword === 'treaty' ? (): void => stage.show(treatyScene(stage, goNext)) : goNext;
+    // a list of afterwords plays in order (Umrani: Nesari, then the coronation interlude, chapter 18)
+    const scenes = { treaty: treatyScene, nesari: nesariScene, rajyabhishek: rajyabhishekScene, raigad: raigadScene };
+    const words = sc.afterword ? ([] as Afterword[]).concat(sc.afterword) : [];
+    const onward = words.reduceRight<() => void>((then, w) => (): void => stage.show(scenes[w](stage, then)), goNext);
     stage.show(battleScene(stage, showCampaign, sc, sc.nextId || sc.afterword ? onward : undefined, undefined, bhetOutcome));
   }
 

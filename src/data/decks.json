@@ -658,6 +658,22 @@
 "as_hasham*8"
 ]
 },
+"ch02_purandar1648": {
+"player": [
+"sw_mavla*4",
+"sw_hetkari*4",
+"sw_havaldar*3",
+"sw_bargir*3",
+"sw_shiledar*2",
+"sw_jijau_counsel*2",
+"sw_shivaji*1"
+],
+"enemy": [
+"as_fateh_khan*1",
+"as_hasham*9",
+"as_gaja*2"
+]
+},
 "ch01_torna": {
 "player": [
 "sw_bargir*5",
@@ -860,6 +876,113 @@
 "mg_mansabdar_sawar*4",
 "mg_rajput_officer*2",
 "mg_siege_gunner*2"
+]
+},
+"ch15_salher": {
+"player": [
+"sw_do_fauja*2",
+"sw_mavla*5",
+"sw_hetkari*3",
+"sw_havaldar*3",
+"sw_shiledar*3",
+"sw_bargir*2"
+],
+"enemy": [
+"mg_salher_morcha*3",
+"mg_toradar*5",
+"mg_mansabdar_sawar*4",
+"mg_rajput_officer*2",
+"mg_topkhana*1",
+"mg_toradar*1"
+]
+},
+"ch12_agra": {
+"player": [
+"sw_shivaji_darbar*1",
+"sw_mithai_petara*6",
+"sw_hiroji*1",
+"sw_madari_mehtar*1"
+],
+"enemy": [
+"mg_agra_pahara*1"
+]
+},
+"ch16_panhala": {
+"player": [
+"sw_annaji*1",
+"sw_dor_shidi*2",
+"sw_mavla*5",
+"sw_havaldar*3",
+"sw_hetkari*3"
+],
+"enemy": [
+"as_hasham*8",
+"as_fazl_khan*1",
+"y_kavach*1"
+]
+},
+"ch17_umrani_nesari": {
+"player": [
+"sw_pani_band*3",
+"sw_shiledar*4",
+"sw_bargir*4",
+"sw_mavla*3",
+"sw_havaldar*2",
+"sw_hetkari*2"
+],
+"enemy": [
+"as_bahlol_khan*1",
+"as_hasham*8",
+"as_gaja*2",
+"as_fazl_khan*1"
+]
+},
+"ch19_tiruvadi": {
+"player": [
+"sw_shiledar*4",
+"sw_bargir*4",
+"sw_mavla*2",
+"sw_havaldar*2",
+"sw_ganimi_kava*2",
+"gk_madanna*2",
+"gk_topkhana*1",
+"sw_ashta_pradhan*1",
+"sw_chhatrapati*1"
+],
+"enemy": [
+"as_hasham*8",
+"as_gaja*2",
+"y_kavach*1"
+]
+},
+"ch20_khanderi": {
+"player": [
+"sw_galbat*5",
+"sw_gurab*2",
+"sw_hetkari*4",
+"sw_gad_khanderi*1",
+"sw_ganimi_kava*2",
+"sw_ashta_pradhan*1"
+],
+"enemy": [
+"sd_galiot*7",
+"sd_siddi_admiral*3",
+"y_kavach*1"
+]
+},
+"ch20b_sangamner": {
+"player": [
+"sw_mavla*4",
+"sw_hetkari*3",
+"sw_havaldar*2",
+"sw_shiledar*1",
+"sw_ganimi_kava*2"
+],
+"enemy": [
+"mg_mansabdar_sawar*5",
+"mg_toradar*4",
+"mg_rajput_officer*2",
+"mg_topkhana*1"
 ]
 }
 }

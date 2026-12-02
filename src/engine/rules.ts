@@ -3,7 +3,7 @@
    Ported line-for-line from the prototype engine; the golden
    trace test proves the two produce identical games.
    ============================================================ */
-import { frontCap, isKhind, isNight, isSwarajyaRules, isYuddhRules } from './ruleset';
+import { frontCap, isKhind, isNight, isSea, isSwarajyaRules, isYuddhRules } from './ruleset';
 import { CARDS, CARD_LIST, EMPIRES } from './cards';
 import { RULES } from '../data';
 import type {
@@ -96,6 +96,8 @@ function makePlayer(st: GameState, side: 'p0' | 'p1', cfg: SideConfig): Player {
 }
 
 function draw(st: GameState, pIdx: PlayerIndex, n?: number): void {
+  // DESIGN 3.6 `escape`: the house at Agra is closed; the puzzle is played with the cards dealt at the start
+  if (isEscape(st)) return;
   const p = st.players[pIdx];
   for (let i = 0; i < (n || 1); i++) {
     if (p.deck.length === 0) {
@@ -152,9 +154,17 @@ function destroyUnit(st: GameState, owner: PlayerIndex, uid: number): void {
     if (idx >= 0) {
       const [u] = st.front.units.splice(idx, 1);
       p.discard.push(u.cardId);
-      log(st, `${u.name} falls on the Yudhbhumi.`, owner);
+      // DESIGN 3.6 `escape` (D-07): in Agra the guards seize whoever they catch; nobody is shown killed
+      log(st, isEscape(st) ? `${u.name} is seized by the guards.` : `${u.name} falls on the Yudhbhumi.`, owner);
       if (st.front.units.length === 0) st.front.owner = null;
     }
+  }
+  // DESIGN 3.6 `escape`: if the Raje falls, the escape has failed
+  const o = st.objective;
+  if (!st.over && owner === 0 && o?.type === 'escape' && isSwarajyaRules(st.rules)
+    && !allUnits(st, 0).some(x => x.unit.cardId === o.unit)) {
+    st.over = true; st.winner = 1; st.winReason = 'escape';
+    log(st, 'The Raje is taken. The escape has failed.', 1);
   }
 }
 
@@ -255,6 +265,8 @@ const MORALE = RULES.morale;
 /** the health at or below which a blow breaks this unit */
 export const routLine = (u: { maxHp: number }): number => Math.ceil(u.maxHp / MORALE.lineDivisor);
 export function isSteadfast(st: GameState, u: Unit): boolean {
+  // DESIGN 3.6 `escape`: no battle is fought in the house at Agra, so nobody breaks and flees
+  if (isEscape(st)) return true;
   if (u.kw.some(k => MORALE.steadfastKeywords.has(k))) return true;
   if (MORALE.steadfastClasses.has(CARDS[u.cardId]?.sub ?? '')) return true;
   if ((u.rank ?? 0) >= MORALE.steadfastRank) return true;
@@ -357,7 +369,9 @@ export function newGame(opts: NewGameOptions): GameState {
     rules: opts.rules || 'classic',
     season: isYuddhRules(opts.rules) ? opts.season || 'sharad' : undefined,
     ...(isSwarajyaRules(opts.rules) && opts.frontSize ? { frontSize: opts.frontSize } : {}),
-    ...(isSwarajyaRules(opts.rules) && opts.reinforce ? { reinforce: { ...opts.reinforce, cards: opts.reinforce.cards.slice(), done: false } } : {}),
+    ...(isSwarajyaRules(opts.rules) && opts.reinforce ? { reinforce: (Array.isArray(opts.reinforce) ? opts.reinforce : [opts.reinforce]).map(w => ({ ...w, cards: w.cards.slice(), done: false })) } : {}),
+    ...(isSwarajyaRules(opts.rules) && opts.objective?.type === 'escape' ? { watch: opts.objective.watch } : {}),
+    ...(isSwarajyaRules(opts.rules) && opts.sea ? { sea: true } : {}),
     ...(isSwarajyaRules(opts.rules) && opts.night ? { night: true, ...(opts.nightRaider !== undefined ? { nightRaider: opts.nightRaider } : {}) } : {}),
     rng: () => 0
   } as GameState;
@@ -483,6 +497,9 @@ function startTurn(st: GameState, idx: PlayerIndex, first?: boolean): void {
     } else if (o.type === 'capture') {
       st.over = true; st.winner = 1; st.winReason = 'capture';
       log(st, 'The defenders hold; the moment has passed.', 1);
+    } else if (o.type === 'escape') {
+      st.over = true; st.winner = 1; st.winReason = 'escape';
+      log(st, 'The order comes to move the Raje to another house. The chance has passed.', 1);
     } else if (o.type === 'raid') {
       st.over = true; st.winner = 1; st.winReason = 'raid';
       log(st, 'The imperial relief is near. The raiders must go with what they have.', 1);
@@ -492,22 +509,28 @@ function startTurn(st: GameState, idx: PlayerIndex, first?: boolean): void {
 }
 
 /** DESIGN 3.12 (Swarajya rules only): scripted reinforcements join their side's Rajya line at the start
-    of the named turn, as far as there is room (a full line turns the rest away). They may act at once. */
+    of the named turn, as far as there is room (a full line turns the rest away). They may act at once.
+    A scenario may script several waves, for either side (Salher: two relief armies). */
 function arriveReinforcements(st: GameState, idx: PlayerIndex): void {
-  const r = st.reinforce;
-  if (!r || r.done || !isSwarajyaRules(st.rules) || r.side !== idx || st.turn < r.turn) return;
-  r.done = true;
-  const p = st.players[idx];
-  const came: string[] = [];
-  r.cards.forEach(cardId => {
-    if (p.support.length >= 4) return;
-    const u = makeUnit(st, cardId, idx);
-    u.canAct = true;
-    p.support.push(u);
-    came.push(u.name);
-    pushEvent(st, { t: 'deploy', owner: idx, uid: u.uid, cardId });
-  });
-  if (came.length) log(st, `Reinforcements arrive: ${came.join(', ')}.`, idx);
+  if (!st.reinforce || !isSwarajyaRules(st.rules)) return;
+  for (const r of st.reinforce) {
+    if (r.done || r.side !== idx || st.turn < r.turn) continue;
+    const p = st.players[idx];
+    const came: string[] = [];
+    const left: string[] = [];
+    r.cards.forEach(cardId => {
+      if (p.support.length >= 4) { left.push(cardId); return; }
+      const u = makeUnit(st, cardId, idx);
+      u.canAct = true;
+      p.support.push(u);
+      came.push(u.name);
+      pushEvent(st, { t: 'deploy', owner: idx, uid: u.uid, cardId });
+      shiftWatch(st, CARDS[cardId]?.watch ?? 0);
+    });
+    if (came.length) log(st, `Reinforcements arrive: ${came.join(', ')}.`, idx);
+    if (r.wait && left.length) { r.cards = left; log(st, `More reinforcements wait for room on the line.`, idx); }
+    else r.done = true;
+  }
 }
 
 /* ---------- Yantra resolution ---------- */
@@ -545,6 +568,8 @@ export function strikeDamage(st: GameState, a: Unit, target?: { cardId: string; 
   // Ratra (DESIGN 3.4): you cannot see the target (one penalty only, not stacked on Grishma's haze)
   if (isNight(st) && st.season !== 'grishma' && a.range === 'ranged') d = Math.max(Math.min(1, d), d - 1);
   if (target && isElephant(target)) d += CARDS[a.cardId]?.vsElephant ?? 0;
+  // DESIGN 3.1 `shipsAtk` (a sea fort such as Sindhudurg): while it stands, its side's ships strike 1 harder
+  if (isSwarajyaRules(st.rules) && isShip(a)) d += gadsOf(st, a.owner, 'shipsAtk').length;
   // Swarajya: siege guns hit forts harder; a killedar on the walls blunts every blow on them
   if (target && isSwarajyaRules(st.rules) && isGadCard(target.cardId)) {
     d += CARDS[a.cardId]?.vsGad ?? 0;
@@ -558,8 +583,12 @@ export const RANK_NAMES = RULES.ranks;
 
 /** unit classes fast enough to advance and strike in the same turn (Yuddh rules) */
 const CHARGE_CLASSES = RULES.chargeClasses;
+/** a horseman: any unit whose class names cavalry (Shiledar, Bargir, a Sarnaubat's horse...), or one that charges */
+export const isCavalry = (u: { cardId: string }): boolean => /cavalry/i.test(CARDS[u.cardId]?.sub ?? '') || canCharge(u);
 export const canCharge = (u: { cardId: string }): boolean => CHARGE_CLASSES.has(CARDS[u.cardId]?.sub ?? '');
 export const isElephant = (u: { cardId: string }): boolean => /Elephant/.test(CARDS[u.cardId]?.sub ?? '');
+/** a ship (DESIGN 3.13): galleys, warships, frigates */
+export const isShip = (u: { cardId: string }): boolean => !!CARDS[u.cardId]?.ship;
 
 export function canAttack(st: GameState, pIdx: PlayerIndex, attackerUid: number, target: Target): Check {
   if (st.over) return { ok: false, reason: 'Game over' };
@@ -572,7 +601,9 @@ export function canAttack(st: GameState, pIdx: PlayerIndex, attackerUid: number,
   if (CARDS[a.cardId]?.neutralStructure) return { ok: false, reason: 'It belongs to no side and only defends itself' };
   if (!a.canAct || a.attacked) return { ok: false, reason: 'Already acted' };
   const yuddh = isYuddhRules(st.rules);
-  if (yuddh && a.moved && !canCharge(a) && a.surge !== st.turn) return { ok: false, reason: 'It advanced this turn; only cavalry and chariots can charge straight in' };
+  // DESIGN 3.13 At sea: a ship under sail closes and fires in the same turn, as cavalry charge on land
+  const sails = isSea(st) && isShip(a);
+  if (yuddh && a.moved && !canCharge(a) && !sails && a.surge !== st.turn) return { ok: false, reason: 'It advanced this turn; only cavalry and chariots can charge straight in' };
   if (yuddh && a.moved && st.season === 'varsha') return { ok: false, reason: 'Monsoon mud: no unit can advance and charge in the same turn' };
   if (p.kosha < a.op) return { ok: false, reason: 'Not enough Kosha' };
   const fromSupport = found.line === 'support';
@@ -581,6 +612,8 @@ export function canAttack(st: GameState, pIdx: PlayerIndex, attackerUid: number,
     if (target.owner === pIdx) return { ok: false, reason: 'Own capital' };
     if (fromSupport) return { ok: false, reason: 'Only from the Yudhbhumi' };
     if (st.front.owner !== pIdx) return { ok: false, reason: 'You do not hold the Yudhbhumi' };
+    // DESIGN 3.6 `escape`: the gate is no Durg to batter; only the Raje passes it, and the guards on it do not stop a basket
+    if (isEscape(st)) { const why = escapeBlock(st, pIdx, a); return why ? { ok: false, reason: why } : { ok: true }; }
     // classic rules: Raksha guards protect units only. Yuddh rules: a Raksha on the defender's
     // Rajya line stands before the Durg and must fall first.
     if (yuddh && hasGuard(st.players[target.owner].support)) return { ok: false, reason: 'A Raksha unit guards the Durg; strike it first' };
@@ -588,6 +621,8 @@ export function canAttack(st: GameState, pIdx: PlayerIndex, attackerUid: number,
   }
 
   if (target.owner === pIdx) return { ok: false, reason: 'Friendly unit' };
+  // DESIGN 3.6 `escape`: in the emperor's city the Raje's people draw no blade (and no fight is played, D-07)
+  if (isEscape(st) && pIdx === 0) return { ok: false, reason: 'No blade is drawn in the emperor\'s city' };
   const f = findUnit(st, target.owner, target.uid);
   if (!f) return { ok: false, reason: 'No such target' };
   if (f.unit.kw.includes('dhuan') && !f.unit.smokeBroken) return { ok: false, reason: 'Hidden by Dhuan' };
@@ -608,7 +643,8 @@ export function canMove(st: GameState, pIdx: PlayerIndex, uid: number): Check {
   if (!found || found.line !== 'support') return { ok: false, reason: 'Only from the Rajya line' };
   const u = found.unit;
   if (isGadCard(u.cardId)) return { ok: false, reason: 'A Gad cannot leave the Rajya line' };
-  if (isSwarajyaRules(st.rules) && CARDS[u.cardId]?.static) return { ok: false, reason: 'Siege guns cannot leave the Rajya line' };
+  if (isSwarajyaRules(st.rules) && CARDS[u.cardId]?.static) return { ok: false, reason: CARDS[u.cardId]?.watch ? 'A guard keeps to its post' : 'Siege guns cannot leave the Rajya line' };
+  if (isSea(st) && !isShip(u)) return { ok: false, reason: 'At sea: only ships can put out onto the open water' };
   if (!u.canAct || u.moved) return { ok: false, reason: 'Already acted' };
   if (isYuddhRules(st.rules) && u.attacked) return { ok: false, reason: 'It has already attacked this turn' };
   if (p.kosha < u.op) return { ok: false, reason: 'Not enough Kosha' };
@@ -662,7 +698,7 @@ export function canPlay(st: GameState, pIdx: PlayerIndex, handIdx: number, targe
 function ferryable(st: GameState, pIdx: PlayerIndex): Unit[] {
   if (st.front.owner !== null && st.front.owner !== pIdx) return [];
   const room = frontCap(st) - st.front.units.length;
-  return st.players[pIdx].support.filter(u => u.canAct && !u.moved && !u.attacked).sort((a, b) => b.atk - a.atk).slice(0, Math.max(0, room));
+  return st.players[pIdx].support.filter(u => u.canAct && !u.moved && !u.attacked && (!isSea(st) || isShip(u))).sort((a, b) => b.atk - a.atk).slice(0, Math.max(0, room));
 }
 
 /* ---------------- effects ---------------- */
@@ -721,10 +757,57 @@ function applyDeploy(st: GameState, pIdx: PlayerIndex, unit: Unit, line: Line): 
       });
       break;
     }
+    case 'buffAllBoth':
+      // Chhatrapati Shivaji Maharaj (Swarajya, after the coronation): every unit of his side +1/+1
+      allUnits(st, pIdx).forEach(x => { if (x.unit.uid === unit.uid || isGadCard(x.unit.cardId)) return; x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; });
+      break;
+    case 'buffShips':
+      // Daulat Khan (Swarajya): the admiral's fleet, every other ship of his side +1 attack
+      allUnits(st, pIdx).forEach(x => { if (x.unit.uid !== unit.uid && isShip(x.unit)) x.unit.atk += 1; });
+      break;
+    case 'buffCavalry':
+      // Hambirrao Mohite (Swarajya): the senapati's horse
+      allUnits(st, pIdx).forEach(x => { if (x.unit.uid !== unit.uid && isCavalry(x.unit)) x.unit.atk += 1; });
+      break;
     case 'elephantBuff':
       allUnits(st, pIdx).forEach(x => { if (isElephant(x.unit)) { x.unit.atk += 1; x.unit.hp += 1; x.unit.maxHp += 1; } });
       break;
   }
+}
+
+/** DESIGN 3.6 `escape` (Agra), Swarajya rules only */
+export function isEscape(st: GameState): boolean {
+  return st.objective?.type === 'escape' && isSwarajyaRules(st.rules);
+}
+/** the escape puzzle: the guards' watch rises or falls (never below 0) */
+function shiftWatch(st: GameState, delta: number): void {
+  if (!isEscape(st) || !delta) return;
+  st.watch = Math.max(0, (st.watch ?? 0) + delta);
+  log(st, delta < 0
+    ? (st.watch === 0 ? 'The guards no longer search the baskets.' : `The guards search the baskets less closely (watch ${st.watch}).`)
+    : `The watch on the house is tightened (watch ${st.watch}).`, delta < 0 ? 0 : 1);
+}
+/** the escape puzzle: why the escaper cannot leave by the gate now, or null if it can */
+export function escapeBlock(st: GameState, pIdx: PlayerIndex, a: Unit): string | null {
+  const o = st.objective;
+  if (o.type !== 'escape') return null;
+  if (pIdx !== 0 || a.cardId !== o.unit) return 'Only the Raje can leave by the gate';
+  if ((st.watch ?? 0) > 0) return `The guards still search every basket (watch ${st.watch})`;
+  if (!st.players[0].support.some(u => CARDS[u.cardId]?.decoy)) return 'The empty bed would be noticed: someone must lie in it';
+  return null;
+}
+
+/** Ganimi Kava: your most wounded unit on the Yudhbhumi falls back to your Rajya line (room allowing) */
+function withdrawWounded(st: GameState, pIdx: PlayerIndex): void {
+  if (st.front.owner !== pIdx || !st.front.units.length) return;
+  const p = st.players[pIdx];
+  if (p.support.length >= 4) return;
+  const u = [...st.front.units].sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp) || a.hp - b.hp)[0];
+  st.front.units.splice(st.front.units.indexOf(u), 1);
+  p.support.push(u);
+  if (!st.front.units.length) st.front.owner = null;
+  log(st, `${u.name} falls back to the Rajya line.`, pIdx);
+  pushEvent(st, { t: 'fallback', owner: pIdx, uid: u.uid });
 }
 
 function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: Target | null): void {
@@ -786,6 +869,9 @@ function applyOrder(st: GameState, pIdx: PlayerIndex, cardId: string, target?: T
       if (c.heal) p.hq.hp = Math.min(p.hq.maxHp, p.hq.hp + c.heal);
       if (c.draw) draw(st, pIdx, c.draw);
       if (c.dharma) shiftDharma(st, pIdx, c.dharma, 'an honest account');
+      if (c.lull && pIdx === 0) shiftWatch(st, -c.lull);
+      // Ganimi Kava (Swarajya): strike, then pull the most wounded man off the Yudhbhumi
+      if (c.withdraw && isSwarajyaRules(st.rules)) withdrawWounded(st, pIdx);
       if (c.plunder && pIdx === 0) addPlunder(st, c.plunder + (c.plunderFront && st.front.owner === 0 ? c.plunderFront : 0));
     }
   }
@@ -832,6 +918,7 @@ export function applyActionCore(st: GameState, action: Action): Check {
       log(st, `${EMPIRES[p.empire].name} deploys ${u.name}.`, pIdx);
       pushEvent(st, { t: 'deploy', owner: pIdx, uid: u.uid, cardId });
       applyDeploy(st, pIdx, u, 'support');
+      shiftWatch(st, CARDS[cardId]?.watch ?? 0);
       if (KUTA_CARDS.has(cardId)) shiftDharma(st, pIdx, -1, 'a spy in their camp');
       // an enemy Vighna Yantra may unmake the deployment
       const trap = fireYantra(st, other(pIdx), 'onEnemyDeploy');
@@ -901,6 +988,12 @@ export function applyActionCore(st: GameState, action: Action): Check {
     a.attacked = true;
     if (a.kw.includes('dhuan')) a.smokeBroken = true;
 
+    if (action.target.kind === 'hq' && isEscape(st)) {
+      st.over = true; st.winner = 0; st.winReason = 'escape';
+      log(st, `${a.name} is carried out past the guards. The Raje is gone.`, 0);
+      pushEvent(st, { t: 'escape', owner: pIdx, uid: a.uid });
+      return { ok: true };
+    }
     if (action.target.kind === 'hq') {
       let dmg = strikeDamage(st, a) + (isYuddhRules(st.rules) && dharmaOf(p) >= DHARMA_MAX ? 1 : 0);
       const ward = fireYantra(st, action.target.owner, 'onHQAttack');
@@ -940,7 +1033,7 @@ export function applyActionCore(st: GameState, action: Action): Check {
         destroyUnit(st, tgt.owner, d.uid);
       }
     }
-    if (hpAfterHit <= 0 && a.range === 'melee' && !(isYuddhRules(st.rules) && d.routed)) shiftDharma(st, pIdx, 1, 'a fair fight won');
+    if (hpAfterHit <= 0 && a.range === 'melee' && !(isYuddhRules(st.rules) && d.routed) && !isEscape(st)) shiftDharma(st, pIdx, 1, 'a fair fight won');
     // Yuddh rules: a war elephant that crushes a unit tramples on; the blow it did not need falls on the enemy Durg
     if (isYuddhRules(st.rules) && hpAfterHit < 0 && a.range === 'melee' && isElephant(a)) {
       const over = -hpAfterHit;
@@ -950,7 +1043,7 @@ export function applyActionCore(st: GameState, action: Action): Check {
     }
     if (a.hp <= 0) { pushEvent(st, { t: 'death', owner: pIdx, uid: a.uid }); destroyUnit(st, pIdx, a.uid); }
     // Yuddh rules: a unit that destroys an enemy and lives is promoted: Veer +1 health, Mahaveer +1 attack more
-    else if (isYuddhRules(st.rules) && hpAfterHit <= 0 && (a.rank ?? 0) < MAX_RANK) {
+    else if (isYuddhRules(st.rules) && hpAfterHit <= 0 && (a.rank ?? 0) < MAX_RANK && !isEscape(st)) {
       a.rank = (a.rank ?? 0) + 1; a.hp += 1; a.maxHp += 1; if (a.rank === 2) a.atk += 1;
       log(st, `${a.name} is honoured for valour (${RANK_NAMES[a.rank]}).`, pIdx);
       pushEvent(st, { t: 'promote', owner: pIdx, uid: a.uid, rank: a.rank });
@@ -982,8 +1075,10 @@ export function objectiveStatus(st: GameState):
   | { type: 'destroy' }
   | { type: 'survive' | 'deadline'; remaining: number; total: number }
   | { type: 'capture'; forts: string[]; remaining?: number; total?: number }
-  | { type: 'raid'; plunder: number; goal: number; remaining: number; total: number } {
+  | { type: 'raid'; plunder: number; goal: number; remaining: number; total: number }
+  | { type: 'escape'; watch: number; remaining: number; total: number } {
   const o = st.objective || { type: 'destroy' };
+  if (o.type === 'escape') return { type: 'escape', watch: st.watch ?? 0, remaining: Math.max(0, o.turns - st.turn + 1), total: o.turns };
   if (o.type === 'raid') {
     return { type: 'raid', plunder: Math.min(st.plunder ?? 0, o.plunder), goal: o.plunder, remaining: Math.max(0, o.turns - st.turn + 1), total: o.turns };
   }

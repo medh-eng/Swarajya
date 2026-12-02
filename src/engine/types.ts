@@ -4,7 +4,7 @@
    worker for the AI, and in node for tests and balance runs.
    ============================================================ */
 
-export type EmpireId = 'maurya' | 'gupta' | 'chalukya' | 'chola' | 'rajput' | 'swarajya' | 'adilshahi' | 'jaoli' | 'mughal' | 'neutral';
+export type EmpireId = 'maurya' | 'gupta' | 'chalukya' | 'chola' | 'rajput' | 'swarajya' | 'adilshahi' | 'jaoli' | 'mughal' | 'golconda' | 'neutral';
 export type PlayerIndex = 0 | 1;
 /** 'ganim' (DESIGN 3.3, strike and fade / ganimi kava): Swarajya rules only. After this unit attacks,
     its owner may pull it back to the Rajya line at no Kosha cost (if there is room) — see the
@@ -13,13 +13,13 @@ export type Keyword = 'veg' | 'raksha' | 'dhuan' | 'ganim';
 export type CardType = 'unit' | 'order' | 'yantra' | 'gad';
 /** DESIGN 3.1: the standing benefit a Gad gives the side that holds it, while it stands.
     'none' = no standing benefit (a bare fort, e.g. an enemy-held Torna waiting to be taken).
-    durgWard is wired (session 13, Chakan); shipsAtk is recorded for later chapters (Sindhudurg, Khanderi)
+    durgWard is wired (session 13, Chakan); shipsAtk (your ships +1 attack) is wired (session 24) for Sindhudurg
     and is not yet applied by the engine. */
 export type GadEffect = 'kosha1' | 'drawEvery2' | 'rakshaHp' | 'durgWard' | 'shipsAtk' | 'none';
 export type Range = 'melee' | 'ranged';
 export type AiLevel = 'easy' | 'normal' | 'hard' | 'search';
 export type Line = 'support' | 'front';
-export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw' | 'gadDamageAll' | 'rallyAll';
+export type DeployEffect = 'draw1' | 'drawKosha' | 'kosha1' | 'buffLine' | 'buffAll' | 'kosha2' | 'setYantra' | 'hillVolley' | 'elephantBuff' | 'drawHeal' | 'disarmDraw' | 'gadDamageAll' | 'rallyAll' | 'buffAllBoth' | 'buffCavalry' | 'buffShips';
 export type YantraTrigger = 'onEnemyDeploy' | 'onHQAttack' | 'onUnitAttack' | 'onEnemyAdvance';
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary';
 
@@ -74,6 +74,8 @@ export interface CardDef {
   rarity?: Rarity;
   /** Swarajya: siege guns. Cannot leave the Rajya line (no move to the Yudhbhumi) */
   static?: boolean;
+  /** Swarajya (units): a ship. At sea (DESIGN 3.13) only ships may advance to the Yudhbhumi; `buffShips` and a `shipsAtk` Gad strengthen them */
+  ship?: boolean;
   /** Swarajya: an order that adds this much plunder for a `raid` objective (Lut) */
   plunder?: number;
   /** Swarajya: belongs to no side (Surat's factories): never acts, never guards, and strikes
@@ -91,6 +93,14 @@ export interface CardDef {
   surgeAll?: boolean;
   /** Swarajya (orders, `raid`): extra plunder when your side holds the Yudhbhumi (the Chauth Letter) */
   plunderFront?: number;
+  /** Swarajya (orders): after the order, your most wounded unit on the Yudhbhumi falls back to your Rajya line (Ganimi Kava) */
+  withdraw?: number;
+  /** Swarajya (orders, `escape`): lowers the guards' watch by this much (the baskets of sweets, Agra) */
+  lull?: number;
+  /** Swarajya (units, `escape`): raises the guards' watch by this much when it arrives (a new guard on the house) */
+  watch?: number;
+  /** Swarajya (units, `escape`): while it lies on its owner's Rajya line, the escaper's absence is not noticed */
+  decoy?: boolean;
   /** Swarajya rules, type 'gad' only: the standing benefit this fort gives while it stands */
   gad?: GadEffect;
 }
@@ -155,9 +165,14 @@ export type Objective =
   | { type: 'capture'; forts: string[]; turns?: number }
   /** DESIGN 3.6 (D-28): gather `plunder` (a counter fed by orders such as Lut and by every blow
       on the enemy Durg) before `turns` run out. Reaching it wins at once; the Durg need not fall. */
-  | { type: 'raid'; plunder: number; turns: number };
+  | { type: 'raid'; plunder: number; turns: number }
+  /** DESIGN 3.6 `escape` (Agra, Swarajya rules only): a puzzle. The house is closed (nobody draws), no blade is
+      drawn by player 0, and the guards' `watch` starts at `watch`. Orders with `lull` lower it; a unit with `watch`
+      that arrives raises it. Player 0 wins when its `unit` strikes the enemy Durg (leaves by the gate) while the
+      watch is 0 and a `decoy` unit lies on its Rajya line. It loses if that unit falls or the turns run out. */
+  | { type: 'escape'; unit: string; watch: number; turns: number };
 
-export type WinReason = 'destroy' | 'both' | 'survive' | 'deadline' | 'capture' | 'raid' | null;
+export type WinReason = 'destroy' | 'both' | 'survive' | 'deadline' | 'capture' | 'raid' | 'escape' | null;
 
 export interface LogEntry { turn: number; msg: string; side: number }
 
@@ -177,6 +192,7 @@ export type GameEvent =
   | { t: 'rally'; owner: PlayerIndex; uid: number }
   /** DESIGN 3.1: a Gad is beaten down but does not fall — it flips to the attacker's side */
   | { t: 'capture'; owner: PlayerIndex; uid: number; cardId: string; from: PlayerIndex }
+  | { t: 'escape'; owner: PlayerIndex; uid: number }
   /** DESIGN 3.3: a Ganim unit strikes and fades back to the Rajya line after attacking */
   | { t: 'fallback'; owner: PlayerIndex; uid: number }
   | { t: 'dharma'; owner: PlayerIndex; value: number; delta: number; why: string }
@@ -204,13 +220,17 @@ export interface GameState {
   frontSize?: number;
   /** DESIGN 3.4 Ratra (Swarajya rules only): the battle is fought at night */
   night?: boolean;
+  /** DESIGN 3.13 (Swarajya rules only): a sea battle; only ships may advance to the Yudhbhumi */
+  sea?: boolean;
   /** Ratra: the side moving under cover of dark; only its deployed units get Dhuan (unset = both sides, D-27) */
   nightRaider?: PlayerIndex;
   /** DESIGN 3.6 `raid` (Swarajya rules only): plunder gathered so far by player 0 */
   plunder?: number;
-  /** Swarajya rules: scripted reinforcements (DESIGN 3.12) — units that join `side`'s Rajya line at the start
-      of its turn `turn`, as far as there is room; `done` once they have come */
-  reinforce?: Reinforcement;
+  /** DESIGN 3.6 `escape` (Swarajya rules only): how closely the guards still search what leaves the house */
+  watch?: number;
+  /** Swarajya rules: scripted reinforcements (DESIGN 3.12) — waves of units, each joining its `side`'s Rajya
+      line at the start of that side's turn `turn`, as far as there is room; `done` once it has come */
+  reinforce?: Reinforcement[];
   rng: () => number;
 }
 
@@ -273,10 +293,14 @@ export interface NewGameOptions {
   night?: boolean;
   /** Ratra: the raider, whose deployed units alone get Dhuan (unset = both sides, D-27) */
   nightRaider?: PlayerIndex;
-  /** Scripted reinforcements (Swarajya rules only; DESIGN 3.12) */
-  reinforce?: Reinforcement;
+  /** DESIGN 3.13 At sea: only ships may advance to the Yudhbhumi (Swarajya rules only) */
+  sea?: boolean;
+  /** Scripted reinforcements (Swarajya rules only; DESIGN 3.12): one wave or a list of waves */
+  reinforce?: Reinforcement | Reinforcement[];
 }
-export interface Reinforcement { turn: number; side: PlayerIndex; cards: string[]; done?: boolean }
+/** `wait`: units with no room on the Rajya line come at the start of the side's next turn instead of being
+    turned away (Salher's relief armies); without it a full line turns them away (Vani). */
+export interface Reinforcement { turn: number; side: PlayerIndex; cards: string[]; wait?: boolean; done?: boolean }
 export type Ruleset = 'classic' | 'yuddh' | 'swarajya';
 /** Ritu, the season a battle is fought in (Yuddh rules) */
 export type Season = 'sharad' | 'varsha' | 'grishma' | 'hemanta';

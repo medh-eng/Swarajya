@@ -1,0 +1,3 @@
+{
+  "_doc": "A card shown with another card's painting until it has its own (key = card id, value = painted card id). Remove the line once Pon paints the card."
+}

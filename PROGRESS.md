@@ -3,6 +3,10 @@
 *Tick boxes as work is done; never delete a line (strike it through and say why if dropped).
 Status words: planned · in progress · built · balanced · approved (by Pon at a Gate).*
 
+- [x] Generated and registered the nineteen square Durg tiles from Batches 20 and 21 for review.
+- [x] Batch 17 artwork prepared for review (seven cards and three landscapes).
+- [x] Batch 19 artwork delivered for review in PR #11 (eight square Durg tiles).
+
 ## Phase 0 · Foundation
 - [x] Study YUDDH: engine, data, scenario format, History notes, working conventions (23 Nov 2026)
 - [x] Research Shivaji's life; sourced chronology of 53 entries (23 Nov 2026)
@@ -98,8 +102,8 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | Treaty scene (23 forts go dark) | n/a | n/a | [x] | [x] | built (session 17): `src/game/scenes/treaty.ts`, `Scenario.afterword = 'treaty'`; shown after ch11 won or lost. The painted map (DESIGN 3.7) is still to come |
 | Batteries (deploy `gadDamageAll`) | [x] | [x] | [x] | [x] | built (session 17): Jai Singh, 2 damage to every enemy Gad; capture applies |
 | Bhet in a chapter's own words | [x] | n/a | [x] | [x] | built (session 17): `BhetConfig.title/stances/words/sideText`; Purandar's envoy / walls / sortie |
-| Escape puzzle mode | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
-| Scripted reinforcements | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
+| Escape puzzle mode | [x] | [x] | [x] | [x] | built (session 21, D-33): `escape` objective, `lull`/`watch`/`decoy`; ch12 Agra; solutions proved in `tests/agra.test.ts` |
+| Scripted reinforcements | [x] | [x] | [x] | [x] | built (session 18; several waves and `wait`, session 20) |
 | Ashta Pradhan / Rajmandal | [ ] | [ ] | [ ] | [ ] | planned (Phase 3) |
 | Ships and sea forts | [ ] | [ ] | [ ] | [ ] | planned (Phase 4) |
 
@@ -108,7 +112,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 |---|---|---|---|---|---|---|
 | 0 | The Mavlas of the Maval (tutorial) | [x] | [x] | [x] (placeholder ground) | n/a | built, unbalanced |
 | 1 | Torna | [x] | [x] | [x] (painted) | [ ] | built, unbalanced |
-| 2 | Purandar 1648 | — | — | — | — | blocked (VERIFY) |
+| 2 | Purandar 1648 | [x] | [x] | [~] (1665 Purandar ground until batch 23) | [x] 58.0% | built (session 25) |
 | 3 | Jaoli | [x] | [x] | [x] | [x] 50.0% | built |
 | 4 | Pratapgad | [x] | [x] | [x] (painted) | [ ] | built, unbalanced (battle only — Bhet minigame not yet built, step 6) |
 | 5 | Kolhapur | [x] | [x] | [x] | [x] 54.0% | built |
@@ -118,16 +122,17 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 | 9 | The Lal Mahal | [x] | [x] | [x] (batch 8, PR #3 merged) | [x] 55.0% | built (session 15) |
 | 10 | Surat | [x] | [x] | [x] (batch 9, PR #4 merged) | [x] 57.7% | built (session 16) |
 | 11 | Purandar | [x] | [x] | [x] (batch 10, PR #5 merged) | [x] 51.0% | built (session 17) |
-| 12 | Agra | [ ] | [ ] | [x] (batch 11 painted, PR #6 open) | n/a | planned |
+| 12 | Agra | [x] | [x] | [x] (batch 11 merged; batch 18 Agra portrait reviewed session 22) | n/a (puzzle) | built (session 21; out on turn 5 or 6) |
 | 13 | Kondhana | [x] | [x] | [x] (batch 12, reviewed session 18) | [x] 60.7% | built (session 18) |
 | 14 | Surat and Vani | [x] | [x] | [x] (batch 13, reviewed session 18) | [x] 60.7% | built (session 18) |
-| 15 | Salher | [ ] | [ ] | [ ] | [ ] | planned |
-| 16 | Panhala by Night (bonus) | [ ] | [ ] | [ ] | [ ] | planned |
-| 17 | Umrani and Nesari | [ ] | [ ] | [ ] | [ ] | planned |
-| 18 | Rajyabhishek (interlude) | [ ] | n/a | [ ] | n/a | planned |
-| 19 | Dakshin Digvijaya: Tiruvadi | [ ] | [ ] | [ ] | [ ] | planned |
-| 20 | Khanderi | [ ] | [ ] | [ ] | [ ] | planned |
-| 21 | Raigad (epilogue) | [ ] | n/a | [ ] | n/a | planned |
+| 15 | Salher | [x] | [x] | [x] (batch 14, reviewed session 20) | [x] 66.3% | built (session 20) |
+| 16 | Panhala by Night (bonus) | [x] | [x] | [x] (batch 15, reviewed session 20) | [x] 50.0% | built (session 20) |
+| 17 | Umrani and Nesari | [x] | [x] | [x] (batch 15, reviewed session 20) | [x] 57.3% | built (session 20; Nesari = memorial afterword) |
+| 18 | Rajyabhishek (interlude) | [x] | n/a | [x] (batch 16, reviewed session 22) | n/a | built (session 22; scene after Nesari) |
+| 19 | Dakshin Digvijaya: Tiruvadi | [x] | [x] | [x] (batch 16, reviewed session 22) | [x] 64.3% | built (session 22; night pursuit) |
+| 20 | Khanderi | [x] | [x] | [x] (batch 17, reviewed session 24; Durgs borrowed) | [x] 62.3% | built (session 24; sea battle) |
+| 20b | Sangamner | [x] | [x] | [x] (batch 17, reviewed session 24; Durg borrowed) | [x] 51.3% | built (session 24; rearguard) |
+| 21 | Raigad (epilogue) | n/a | n/a | [x] (batch 17) | n/a | built (session 24; scene after Sangamner) |
 
 ## Gates
 - [ ] Gate 1 — vertical slice (tutorial, Torna, Pratapgad)
@@ -135,3 +140,6 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 - [ ] Gate 3 — through the coronation
 - [ ] Gate 4 — Act V, Duel, challenges
 - [ ] Release — Google Play
+- [x] Batch 19 Durg tiles reviewed (session 23); prompt sheets 20 and 21 written (the last nineteen Durgs).
+- [x] Online research pass, Act I VERIFY items (session 23): Purandar 1648 unblocked; 6 dates upgraded; CONTESTED #36–#38 added, #27–#28 updated.
+- [x] Art batches 17, 20, 21 reviewed and merged (session 24); chapters 20, 20b, 21 built: the campaign now runs to Raigad.

@@ -1114,3 +1114,255 @@ Prepared Prataprao Gujar, Daud Khan, Ikhlas Khan, Matchlock Infantry, the Chauth
 ## 30 Nov 2026 · Agra art review
 
 Added the five Batch 11 cards and the monsoon courtyard. The Darbar card follows the established Shivaji Maharaj portrait. The Hiroji and Madari scenes retain their tradition labels in the prompt sheet. The Agra scenario remains planned.
+
+## 1 Dec 2026 · session 19 · Claude · PR #6 conflicts resolved; art batches 14 and 15 prompt sheets
+- **PR #6 (batch 11 Agra art):** merged main into `art/batch-11-agra-review`. LOG.md and `src/assets/card-art.json` keep both
+  sides (71 painted ids); STATE, TASKS and PROGRESS take main's. The Agra paintings were checked against batch 11 and are fine.
+- **`art/PROMPTS-BATCH14.md`** (ch15 Salher): `sw_moropant`, `sw_suryarao_kakade`, `sw_gad_salher`, `mg_salher_morcha`,
+  optional `sw_do_fauja`; battlefield `salher`. Facts only from C-1672-SALHER, C-X-ASHTAPRADHAN.
+- **`art/PROMPTS-BATCH15.md`** (ch16 Panhala by Night, ch17 Umrani and Nesari): `sw_kondaji`, `sw_annaji`, `as_gad_panhala`,
+  `as_bahlol_khan` (Bijapur's, not the Mughal Bahlol Khan of Salher), optional `sw_pani_band`; battlefields `panhala_night`,
+  `umrani`, optional `nesari` (a memorial scene with no figures). Facts only from C-1673-PANHALA, C-1673-UMRANI, C-1674-NESARI.
+- `data/cards.draft.json`: new draft ids `sw_gad_salher`, `mg_salher_morcha`, `sw_do_fauja`, `sw_annaji`, `sw_pani_band`
+  (basis and refs set; stats unbalanced). Rarities and subtitles in the sheets match the draft entries.
+- Campaign count: 13 of 23 chapters built; 10 left (ch2 Purandar 1648 blocked on VERIFY, 12 Agra, 15–21 with 20b).
+- Checks: `npm test` 198 passed / 15 skipped (check-refs included). No engine code changed, so no playtest this session.
+
+## 1 Dec 2026 · Salher, Panhala and Umrani artwork for review
+
+Added ten card paintings and four battlefield paintings to PR #11, including Two Armies Meet, Cut Off the Water and the empty Nesari memorial. Exported the game WebPs and registered the ten card IDs. The two Gad paintings use the square fort format.
+
+## 1 Dec 2026 · session 20 · Claude · batches 14–15 reviewed; chapters 15 Salher, 16 Panhala by Night, 17 Umrani (+ Nesari); reinforcement waves; art batches 16–17
+- **Art review (PR #11, Pon's upload):** batch 14 (`sw_moropant`, `sw_suryarao_kakade`, `sw_gad_salher`, `mg_salher_morcha`,
+  `sw_do_fauja`, battlefield `salher`) and batch 15 (`sw_kondaji`, `sw_annaji`, `as_gad_panhala`, `as_bahlol_khan`,
+  `sw_pani_band`, battlefields `panhala_night`, `umrani`, `nesari`) all fit their sheets: no green or teal on the Swarajya
+  side, Bijapur in green, Mughals in crimson, no deaths, Nesari an empty pass at sunset. Sizes 1500×2100 / 1536² /
+  2560×1440 masters. (Pon called them batches "15 and 16"; the repo numbers them 14 and 15.)
+- **Engine (Swarajya rules only):** `reinforce` takes one wave or a list (state is always a list now); a wave marked
+  `wait` keeps the units that found no room and brings them at the start of the side's next turn. Found by the real
+  playtest: Salher's Prataprao was turned away by a full Rajya line. `battle.ts` preloads every wave's cards. Tests:
+  several waves for both sides; a waiting wave (`tests/kondhanaVani.test.ts`).
+- **Cards ported** from the draft (mapped onto existing effects, no new keyword): `sw_moropant` (drawKosha),
+  `sw_suryarao_kakade`, `sw_gad_salher` (durgWard), `mg_salher_morcha` (`vsGad` 1), `sw_do_fauja` (draw + buffAtk),
+  `sw_prataprao` (`buffLine`, was a planned `buffCavalry`), `sw_kondaji` (Ganim + Vega; the night-only hook dropped),
+  `sw_annaji` (drawKosha), `as_gad_panhala` and `as_bahlol_khan` (now empire `adilshahi`), `sw_pani_band` (`damageFront`).
+- **Chapter 15, Salher** (`src/campaign/salher.ts`): `destroy`; `sw_gad_salher` on the player's line, Ikhlas Khan on the
+  Yudhbhumi, a Siege Lines battery; waves Moropant + Suryarao (turn 3) and Prataprao (turn 5), both `wait`. Tuning
+  (200–300 games): first 83.7%; Ikhlas Khan preset + Prataprao alone 59–61%; after `wait` 71–72%; enemy Durg 26: **66.3%**
+  over 300 (deck tweaks swung it 66–81%, so left at that). Ladder 9 / 69 / 97. The Mughal Bahlol Khan is not a card.
+- **Chapter 16, Panhala by Night** (`src/campaign/panhala.ts`): night `capture` of `as_gad_panhala` from Bijapur,
+  Kondaji preset on the Yudhbhumi. 9 turns 0.3%; 10: 6.5%; 11: 69.5%; 11 turns with enemy Durg 19: **50.0%** over 300.
+  Ladder 30 / 54 / 100.
+- **Chapter 17, Umrani** (`src/campaign/umrani.ts`, id `ch17_umrani_nesari`): `deadline` 13 (12: 45–46%), Prataprao preset,
+  Bahlol Khan in the deck: **57.3%** over 300; ladder 38 / 68 / 100. A `destroy` objective with `turns` has no clock in
+  the engine: use `deadline`. **Nesari** (`src/game/scenes/nesari.ts`, `afterword: 'nesari'`): seven saffron pennants
+  lit one by one over the empty pass, the date, what C-1674-NESARI says, a note that the six names and the reason are
+  tradition; shown after Umrani won or lost.
+- **History:** notes `ch15_salher`, `ch16_panhala`, `ch17_umrani_nesari` from C-1672-SALHER, C-1673-PANHALA,
+  C-1660-PANHALA-FALL, C-1673-UMRANI, C-1674-NESARI only (the party "a few dozen", no years counted since 1660 because
+  that date is CONTESTED #8). chapters.json ch15–17 built. Campaign: Vani → Salher → Panhala → Umrani (→ Nesari).
+- **Art batch 16** (`art/PROMPTS-BATCH16.md`: ch18 Rajyabhishek, ch19 Tiruvadi) and **batch 17** (`art/PROMPTS-BATCH17.md`:
+  ch20 Khanderi, ch20b Sangamner, ch21 Raigad). New draft ids `sw_ashta_pradhan`, `sw_sidhoji`, `mg_ranmast_khan`
+  (PEOPLE.md updated). `ei_revenge` renamed "Company Frigate": the chronology does not name the ship (TASKS research item).
+- Checks: `npm test` (golden included), `npx tsc --noEmit`, `npm run build`. Real playtests (headless Chrome 1600×900,
+  playwright-core + system Chrome, save seeded through Surat and Vani, `/tmp/pt/ch.cjs`): Salher from the map → briefing →
+  "Into the open" → Moropant on turn 3, Suryarao waiting and joining on turn 4, Prataprao on turn 5 → the first-move bot
+  lost on turn 12 → DEFEAT with "Fight again"; Panhala → "Over the wall" → won on turn 10 → "Umrani" offered; Umrani →
+  "Close the ring" → won on turn 6 → epilogue → Nesari memorial. Zero console errors in all runs. The epilogue line of
+  Umrani first jumped to the coronation; now "In February 1674 Bahlol Khan came back."
+
+## 1 Dec 2026 · session 21 · Claude · PR #11 conflict resolved; chapter 12 Agra (escape puzzle); art batch 18
+- **Merge:** main (PR #6, batch 11 Agra art) merged into PR #11's branch; conflicts in LOG.md (main's Agra art review
+  entry placed first) and `src/assets/card-art.json` (both sides kept, sorted). PR #11 reported mergeable (clean).
+- **History first:** CONTESTED #20 settled: Sarkar, *Shivaji and His Times* pp. 166–167 (new source W-SARKAR-AGRA; he
+  edited the Rajasthani letters) gives the feigned illness and the baskets, with Britannica that is two sources.
+  CONTESTED #10 now notes Sarkar's 19 August (the game keeps 17 August; the note says only August). C-1666-ESCAPE
+  rewritten: Sarkar's single-source details (men sent home first, baskets searched for some days then let pass, escape
+  found next afternoon, Hiroji in the bed) kept out of game text or labelled TRADITION. Two web fetches of Sarkar's next
+  pages were not approved (Pon away); the search snippets were enough for what is used.
+- **Engine (Swarajya rules only, `escape` objective, DESIGN 3.6, D-33):** `isEscape`, `st.watch` (from the objective),
+  card fields `lull` (order: watch −n), `watch` (unit: +n on arrival, by deploy or reinforcement), `decoy`; nobody draws
+  (no attrition); player 0 cannot attack units; nobody routs; no promotion or Dharma from blows; a unit lost on the
+  Yudhbhumi "is seized by the guards". The escaper striking the enemy Durg wins at once if the watch is 0 and a decoy lies
+  on the Rajya line (Raksha does not bar it); it loses if the escaper is lost or the turns run out. `objectiveStatus`
+  reports `{ type: 'escape', watch, remaining, total }`. AI: escaper's gate strike 5000, `lull` worth 9 while the watch
+  is up, the escaper is held back until the watch is 0 and the bed is filled. Glossary: THE WATCH, ON GUARD, DECOY and
+  the briefing's ESCAPE line; battle HUD "WATCH n · TURN t / T"; an `escape` event animates the Raje out past the gate.
+  Golden test untouched (classic rules never reach any of this).
+- **Cards ported** (draft removed): `sw_hiroji` (decoy, TRADITION), `sw_madari_mehtar` (Raksha, TRADITION),
+  `sw_mithai_petara` (lull 1), `sw_shivaji_darbar` (Dharma +1; the node face's companion), `mg_agra_pahara` (Raksha,
+  static, watch 1). New `sw_raje_agra` (0/3, legendary). **Art alias:** `src/assets/card-art-alias.json` +
+  `paintOf()` in the manifest let a card borrow another's painting; `sw_raje_agra` → `sw_shivaji` until batch 18.
+- **Chapter 12, Agra** (`src/campaign/agra.ts`): monsoon; hand = Pride at the Darbar, six Baskets, Hiroji, Madari; the
+  Raje on the Rajya line; two House Guards; watch 4; a new guard (wait) on enemy turns 3 and 5; 6 turns. Briefing tells
+  the interlude (C-1666-PANHALA-FAIL) and the darbar. Kosha makes turn 4 impossible; out on turn 5 (five baskets) or 6
+  (six); stepping out early gets the Raje seized. `tests/agra.test.ts` (25 tests: both solutions on 8 seeds each against
+  the Standard guard AI, also passes against Hard; failures; no draws; no blade; the AI plays it). Purandar → Agra →
+  Kondhana; chapters.json ch12 built; history note `ch12_agra` (HISTORY / TRADITION / CONTESTED / INVENTED items).
+- **Art batch 18** (`art/PROMPTS-BATCH18.md`): `sw_raje_agra`, and the navy's unpainted draft cards `sw_daulat_khan`,
+  `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`, `sw_ganimi_kava` (`_art` tags in the draft).
+- Checks: `npm test` (golden included, 228 passed), `npx tsc --noEmit`, `npm run build`. Real playtest (headless Chrome
+  1600×900, save seeded through Purandar, scripted `/tmp/pt/agra.cjs`): map → briefing → "Send the baskets" → the
+  solution played by dragging cards (watch 3, 2, 1, 0; guard arrives; watch 1 → 0; Hiroji; Madari and the Raje step out)
+  → turn 5 the Raje strikes the gate → VICTORY → "Kondhana" offered. Zero console errors. Fixed after it: the Raje's
+  card text overflowed its box (shortened).
+
+## 1 December 2026 · Artwork for batches 16 and 18
+
+- Painted all 12 cards and the Raigad Darbar and Tiruvadi backdrops. Included the optional Golconda Guns card.
+- Generated the WebPs, registered the cards and removed the temporary Agra portrait alias. The two batches are ready for Pon’s art review.
+- Verified the 14 master and WebP dimensions. TypeScript and the production build passed. The test suite reported 228 passed and 18 skipped. A Chromium campaign playtest opened Agra, loaded its new portrait and reached the board without console or page errors.
+
+## 1 Dec 2026 · session 22 · Claude · batches 16 and 18 reviewed; ch18 Rajyabhishek and ch19 Tiruvadi built; art batch 19
+- **Art review** (Pon's commit 234597c on PR #11): batch 16 (`sw_chhatrapati`, `sw_ashta_pradhan`, `sw_hambirrao`,
+  `gk_madanna`, `as_sher_khan_lodi`, optional `gk_topkhana`; battlefields `raigad_darbar`, `tiruvadi`) and batch 18
+  (`sw_raje_agra`, `sw_daulat_khan`, `sw_gurab`, `sw_gad_sindhudurg` square, `sd_galiot`, `sw_ganimi_kava`). All fit their
+  sheets: Shivaji in cream, saffron and gold (no green), no halo; the council small, faces turned; Golconda in indigo,
+  ivory and rose; Sher Khan unhurt, in command; the hall empty with the throne under the parasol; red plain, palmyras and
+  boulders at Tiruvadi; no deaths, no captives. Sizes 720×1008 / 720² webp, 2560×1440 battlefields.
+- **Cards ported** to `src/data/cards.json` (removed from the draft): `sw_chhatrapati` (deploy `buffAllBoth`),
+  `sw_ashta_pradhan` (draw 2, Kosha 1), `sw_hambirrao` (deploy `buffCavalry`), `gk_madanna` and `gk_topkhana` (new empire
+  `golconda`, indigo frame in `theme.ts`), `as_sher_khan_lodi` (empire adilshahi), `sw_ganimi_kava` (`power` 2 + new
+  `withdraw`). The Chhatrapati's and Ganimi Kava's card text shortened after the playtest showed it overflowing the box.
+- **Engine (Swarajya-only content; golden untouched):** `buffAllBoth` (other units +1/+1, Gads excluded), `buffCavalry`
+  (other horsemen +1 attack; new `isCavalry`: a class naming cavalry, or a charging class), order `withdraw`
+  (`withdrawWounded`: the most wounded unit on the Yudhbhumi falls back if the Rajya line has room). AI: `unitPlayScore`
+  for both deploys, `orderValue` bonus for a withdraw that saves a badly hurt unit. Glossary CHHATRAPATI, SENAPATI,
+  GANIMI KAVA, ALLY. `tests/tiruvadi.test.ts` (11).
+- **Chapter 18, Rajyabhishek**: `src/game/scenes/rajyabhishek.ts`, built like the Nesari scene: backdrop `raigad_darbar`,
+  the three paintings, text only from C-1674-CORONATION, C-X-ASHTAPRADHAN, C-1674-NESARI, C-1674-JIJABAI; the rites told,
+  not shown; CONTESTED #12 not on screen. `Scenario.afterword` may be a list (`Afterword` type); `main.ts` chains them.
+  Umrani: `afterword: ['nesari', 'rajyabhishek']`, `nextId: 'ch19_tiruvadi'`.
+- **Chapter 19, Tiruvadi** (`src/campaign/tiruvadi.ts`, chapters.json id renamed `ch19_dakshin` → `ch19_tiruvadi`):
+  research first. Sarkar ch. XII pp. 341–343 (W-SARKAR-TIRUVADI, new in SOURCES.md, from two letters written in Shivaji's
+  camp, Fort St. George records): on the night of 26 June Sher Khan tried to slip away from Tiruvadi fort; the Maratha horse
+  gave chase; a body of his horse held them in a wood; he got away when the moon set; Shivaji came there in mid-July.
+  Added to C-1677-TIRUVADI. So the chapter is a **night pursuit**: `deadline` 12, Ratra (raider Swarajya), Grishma, Sher
+  Khan on the Bijapur Rajya line; player deck shiledars, bargirs, mavlas, havaldars, Ganimi Kava ×2, Madanna ×2, Golconda
+  Guns, the Council of Eight and the Chhatrapati (costly, so he tends to come late, as in July: said in the History note as
+  INVENTED). First try **64.3%** over 300 at Standard (median turn 11): in band, kept. Hambirrao kept out (CONTESTED #35,
+  new: Yelburga in the south vs the Gujarat raid). History note `ch19_tiruvadi` with `otherSide`.
+- **Art batch 19** (`art/PROMPTS-BATCH19.md`): the first eight Durg paintings (square; the game cuts an arch and darkens
+  the top fifth and bottom quarter): `durg_mughal_camp` (5 chapters), `durg_bijapur_camp` (4), `durg_rajgad`,
+  `durg_pratapgad`, `durg_panhala` (no flag: both sides hold it), `durg_purandar`, `durg_maratha_horse`,
+  `durg_tiruvadi_camp`. They load by name through the card art list: no code change needed.
+- Checks: `npm test` 240 passed / 19 skipped (golden included), `npx tsc --noEmit`, `npm run build`. Real playtests
+  (headless Chrome 1600×900, playwright-core + system Chrome, script `/tmp/pt/ch19.cjs`, save seeded through Panhala):
+  (1) Umrani from the map node → "Close the ring" → ended turns to a DEFEAT on turn 10 → "Nesari" → epilogue → the Nesari
+  memorial → Continue → **the coronation scene** (hall, three paintings, text) → Continue → the **Tiruvadi briefing**;
+  zero console errors. The first run showed the Chhatrapati's card over the date line: layout fixed, run again, clean.
+  (2) Tiruvadi with save seeded through Umrani → briefing → "Ride him down" → first-move bot: the Golconda Guns on the
+  Rajya line, the Chhatrapati deployed on turn 8 → **VICTORY on turn 10** (Durg 20 → 0); zero console errors. The
+  briefing screenshot showed the Chhatrapati's text overflowing its box: shortened.
+
+## 1 December 2026 · Batch 19 headquarters artwork
+
+- Added eight Durg paintings for the Mughal and Bijapur camps, Rajgad, Pratapgad, Panhala, Purandar and the two camps at Tiruvadi. Panhala carries no flag across its two campaign roles.
+- Exported 1536 × 1536 sRGB PNG masters and 720 × 720 WebPs. Verified the dimensions and all eight manifest entries.
+- TypeScript and the production build passed. The test suite reported 240 passed and 19 skipped.
+
+## 1 Dec 2026 · session 23 · Claude · batch 19 reviewed; art batches 20 and 21
+- **Art review** (Pon's commit b5f53d9 on PR #11): the eight Durg tiles of batch 19. All fit the sheet: one subject in
+  the middle, sky and ground kept plain under the darkened bands; Mughal camp crimson with the elephant and two guns;
+  Bijapur camp green behind a stake palisade; Rajgad, Pratapgad and Purandar (with Vajragad) each with one plain
+  saffron pennant; **Panhala with no flag** (both sides hold it); the Maratha horse at Tiruvadi in cream and saffron
+  (no green) under the moon; Sher Khan's camp lit by lamps with elephants, no flags. No faces, no fighting. 720×720
+  webp, 1536² masters. Only note: the Rajgad and Purandar pennants reach into the top fifth (harmless; noted on the
+  next sheets).
+- **Art batch 20** (`art/PROMPTS-BATCH20.md`, 11 Durgs, Acts I–II): `durg_pune_jagir`, `durg_border_post` (GENERIC),
+  `durg_bijapur`, `durg_jaoli` (Jaoli palette), `durg_vishalgad`, `durg_chakan` (bhuikot as in C-1660-CHAKAN),
+  `durg_umberkhind`, `durg_pune_lanes`, `durg_lalmahal`, `durg_surat_camp`, `durg_surat_castle`.
+- **Art batch 21** (`art/PROMPTS-BATCH21.md`, 8 Durgs, Acts III–IV): `durg_agra_house`, `durg_agra_gate`,
+  `durg_kondhana_cliff` (rope ladder, no moon; the lizard is TRADITION and not painted), `durg_kondhana`,
+  `durg_vani_column`, `durg_salher`, `durg_panhala_slope`, `durg_umrani_ring`. Every fact from the chronology entries
+  named in each Basis line. After 20 and 21 every built chapter has both Durgs painted.
+- Checks: docs and prompt sheets only, no code change; `node scripts/check-refs.mjs` OK.
+
+## 1 Dec 2026 · session 23 (cont.) · Claude · online research pass, Act I VERIFY items (D-22)
+- **Purandar, 1648 (C-1648-SHAHAJI): VERIFY → HISTORY.** C. V. Vaidya, *Shivaji the Founder of Maratha Swaraj* (1931,
+  ch. IX; W-VAIDYA-1931): Fateh Khan besieged Purandar and was beaten by a sally, a lieutenant of his killed; Kavji
+  scattered a force at Shirwal; confirmed by a Bijapur parwana to the Shirwal deshmukh dated 10 Aug 1649 (he also
+  uses the Shivabharat, warning that its battle detail is epic). Sardesai (W-SARDESAI-NH1): attack from the Shirwal
+  camp, one officer killed, Fateh Khan routed. Sarkar is silent on the fight. `ch02_purandar1648` → **planned**.
+  New CONTESTED #36 (release 16 May vs Dec 1649), #37 (which Bijapur officer fell; Baji Pasalkar's death unconfirmed).
+- **Dates upgraded to HISTORY:** Kalyan/Bhiwandi October 1657 (Purandare + Sardesai), Mahuli January 1658 (Purandare
+  + W-MAHULI + Sarkar's order), Kondhana retaken August 1657 (Purandare + W-SWARAJYA-AFZAL), Saibai's death
+  5 Sep 1659 (Purandare + W-SAIBAI). Exact days that rest on one source stay unprinted.
+- **Contested:** Supa (Purandare 1656 / Sardesai 1649–52 / Sarkar 1647) → #38. Javli succession year 1647 vs 1648
+  (Sardesai) noted. #28: Sambhaji's death at Kanakgiri under Afzal's command now HISTORY, year and intent contested.
+  #27: still split on Baji More; Sardesai's Prataprao More escaping to Bijapur may be the source of the confusion.
+- Sources added: W-VAIDYA-1931, W-SARDESAI-NH1, W-SARKAR-CH2, W-SARKAR-P36, W-SWARAJYA-AFZAL, W-SAIBAI, W-MAHULI,
+  W-SAMBHAJI-ELDER, W-JAVLI-CAMPAIGN.
+- Checks: `npm test` 240 passed / 19 skipped (golden and check-refs included), `npx tsc --noEmit`, `npm run build`.
+  No game code or card text changed (history files, chapters.json status only), so no playtest needed.
+
+## 1 December 2026 · Durg paintings for batches 20 and 21
+
+- Added the eleven Batch 20 and eight Batch 21 paintings at their prompt IDs. The square PNG masters retain their native 1254 × 1254 resolution. The asset converter produced all nineteen 720 × 720 WebPs.
+- Verified all nineteen campaign IDs and manifest entries. The tutorial loaded Pune Jagir and Border Post into their Durg frames in Chromium.
+- TypeScript and the production build passed. The test suite reported 240 passed and 19 skipped.
+## 1 December 2026 · Batch 17 artwork for review
+
+- Painted all seven cards from the Khanderi and Sangamner sheet, including Galbat and Ranmast Khan, and the Khanderi, Sangamner and Raigad landscapes. Raigad is an empty dawn memorial.
+- Exported opaque sRGB PNG masters and game WebPs. Checked all twenty image dimensions and all seven card manifest entries.
+- TypeScript and the production build passed. The suite reported 240 tests passed and 19 skipped. Chromium entered the Maval tutorial and decoded all ten Batch 17 WebPs from the built game without a page error.
+
+## 1 Dec 2026 · session 24 · Claude · art batches 17, 20, 21 reviewed; chapters 20 Khanderi, 20b Sangamner, 21 Raigad built
+- **Art review.** PR #12 (batch 17) and PR #13 (batches 20–21) checked painting by painting against
+  `art/PROMPTS-BATCH17/20/21.md` and merged into `art/prompts-14-15` (PR #11). Batch 17: Mai Nayak, the island walls,
+  the Company frigate, the Siddi admiral, Sidhoji, Ranmast Khan, the galbat; Khanderi, Sangamner and Raigad
+  battlefields (Raigad an empty dawn, no deathbed). Nineteen Durgs: every subject as written, no faces, Swarajya never in
+  green. One soft note: `durg_umrani_ring` reads soft at card size (optional repaint, TASKS).
+- **New mechanic, DESIGN 3.13 At sea** (`isSea`, `CardDef.ship`, `GameState.sea`): at sea only ships may move to the
+  Yudhbhumi and ships may advance and strike in one turn; deploy `buffShips` (other ships +1 attack); the Gad effect
+  `shipsAtk` is now wired into `strikeDamage`. Swarajya-only; golden test untouched. AI value for `buffShips`; glossary
+  ADMIRAL, SHIP, SEA FORT; tests in `tests/khanderi.test.ts`.
+- **Cards ported** from the draft: `sw_mainayak`, `sw_gad_khanderi`, `ei_revenge` (now "The Revenge"), `sd_siddi_admiral`,
+  `sd_galiot`, `sw_galbat`, `sw_gurab`, `sw_daulat_khan`, `sw_sidhoji`, `mg_ranmast_khan`, `sw_gad_sindhudurg`.
+- **Chapters.** `src/campaign/khanderi.ts` (survive 9, `sea`, Daulat Khan's galbats on turn 4, `wait`),
+  `src/campaign/sangamner.ts` (survive 8, frontSize 3; afterword `raigad`), `src/game/scenes/raigad.ts` (3 April 1680,
+  "some give 5 April" as a note; Rajaram installed; Sambhaji at Raigad in June; the shahir's four lines). Tiruvadi now
+  leads to Khanderi. History notes for both battles in `src/data/history.json`.
+- **Balance** (Standard, harness): Khanderi first 100% (the AI spends all its Kosha deploying and moving, and moved
+  ships could not strike); after the sea rule, enemy startKosha 6, preset enemy ships and player hq 11: **62.3%**.
+  Sangamner first 100%; after a thin rearguard deck, preset Mughal force and enemy startKosha 4: **51.3%**.
+- **Research.** The frigate's name: Sarkar, *History of Aurangzib* IV p. 317 (W-SARKAR-KHANDERI, new; following Orme and
+  the Bombay Gazetteer) names the Revenge and Daulat Khan's sortie from north of Chaul, and the ghurab Dover taken; with
+  Apte via The Week this makes two sources → HISTORY. Sarkar pp. 316 and 318 were not fetched (approval needed); the
+  18 October date stays unprinted.
+- **Art stopgap.** `card-art-alias.json`: `durg_khanderi` → `sw_gad_khanderi`, `durg_company_squadron` → `sd_galiot`,
+  `durg_sangamner_road` → `durg_vani_column`. New sheet `art/PROMPTS-BATCH22.md` for the three real Durgs.
+- **Playtest** (playwright-core, system Chrome, `vite preview`, from the campaign map with a seeded save): Khanderi won
+  on turn 10 (survive) in the first run and lost in the second (Durg destroyed, turn 7), so both result screens were seen;
+  Sangamner won (survive) twice, and its History panel's Raigad button opens the Raigad scene (3 April 1680, the song,
+  then the note and Continue fade in). 0 console errors in all four runs. Fixed: Khanderi's enemy Durg subtitle overran
+  its plate (faction label now "Company & Siddi"); the Revenge's card text overran its box (now "Ranged. A ship. The
+  Company frigate, 1679."). The playtest script now clicks the topmost of two same-named buttons.
+- Checks: `npm test` 251 passed / 21 skipped (golden and check-refs included), `npx tsc --noEmit`, `npm run build`.
+
+## 1 Dec 2026 · session 25 · Claude · batch 22 reviewed; chapter 2 Purandar 1648 built; art batch 23 written
+- **Art:** PR #14 (batch 22: `durg_khanderi`, `durg_company_squadron`, `durg_sangamner_road`, all 1536²) checked against
+  `art/PROMPTS-BATCH22.md`: unfinished island walls with scaffolding and a plain saffron pennant; the frigate broadside with
+  two galliots, plain pennants; the rearguard across the road with the army's dust beyond, no fighting. All fit. Merged
+  (fast-forward) into `art/prompts-14-15`; the three aliases removed from `src/assets/card-art-alias.json`.
+- **Chapter 2, Purandar 1648** (`src/campaign/purandar1648.ts`, `PURANDAR_1648`): `survive` 10 turns, Adilshahi foe,
+  no season (the month is unknown). Preset: `sw_gad_purandar` on the player's line, one `as_hasham` on the Yudhbhumi.
+  Deck `ch02_purandar1648` in `src/data/decks.json` (early Swarajya roster + Shivaji; Fateh Khan, Hasham, Gaja).
+  New card `as_fateh_khan` (epic, 5, 3/5, Vega, buffLine; C-1648-SHAHAJI); `sw_gad_purandar` and `sw_shivaji` gain the
+  ref. History note `ch02_purandar1648` (HISTORY: arrest, release in 1649, Fateh Khan beaten at Purandar; CONTESTED:
+  release date #36, the fallen officer #37; TRADITION: the names and places popular retellings add; INVENTED).
+  Torna's `nextId` → ch02 → Jaoli; campaign node face `sw_gad_purandar`. `data/chapters.json` status `built`, turns 10.
+  PEOPLE.md: Fateh Khan row. CHRONOLOGY C-1648-SHAHAJI Game line updated. DESIGN §5 row 2 filled in.
+- **Balance** (300 AI games): two Hasham preset 37.0%; one Hasham 58.0% (kept); player hq 20 would be 67.3%.
+  Ladder easy / standard / careful: 8 / 51 / 100 (the same shape as Kondhana's 1 / 54 / 100).
+- **Tests:** `tests/scenarios.test.ts` (chain, campaign order, a ch02 case: objective, fort on the line, every drawn id
+  loaded); `tests/balance.harness.test.ts` lists the chapter.
+- **New sheet** `art/PROMPTS-BATCH23.md`: `as_fateh_khan` (5:7), battlefield `purandar1648` (16:9, monsoon, Bijapur camp),
+  optional `durg_fateh_khan_camp`. The chapter uses the 1665 `purandar` battlefield and `durg_bijapur_camp` until then.
+- **Note:** with no season set, the screens show the engine default "Sharad · Autumn" (no special rule). The month of the
+  fight is not in the chronology; the label is the default, not a claim. Remove it if a season-less display is added.
+- **Playtest** (playwright-core, system Chrome, `vite preview`, save seeded through Torna): campaign map → Purandar 1648
+  node → briefing (title, place, objective) → "Man the walls" → the fort on the line, a Hasham on the Yudhbhumi → the
+  first-move bot lost on turn 9 (the fort fell) → DEFEAT with Fateh Khan's card (drawn placeholder until batch 23), the
+  lose text, "Fight again" / "Title screen"; zero console errors. Checks: `npm test` 252 passed (golden, check-refs),
+  `tsc`, build.

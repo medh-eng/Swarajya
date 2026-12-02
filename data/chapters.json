@@ -95,7 +95,7 @@
       "act": "act1",
       "order": 2,
       "phase": 2,
-      "status": "blocked",
+      "status": "built",
       "title": "Purandar, 1648",
       "titleMr": "पुरंदर, १६४८",
       "date": "1648",
@@ -103,7 +103,7 @@
       "kind": "defend",
       "objective": {
         "type": "survive",
-        "turns": 12
+        "turns": 10
       },
       "conditions": {},
       "enemy": "adilshahi",
@@ -111,7 +111,7 @@
       "refs": [
         "C-1648-SHAHAJI"
       ],
-      "invented": "Blocked: the Fateh Khan battle is VERIFY in the chronology. Do not build until a primary source is found."
+      "invented": "Unblocked 1 Dec 2026 (session 23): Fateh Khan's defeat near Purandar rests on Vaidya 1931 and Sardesai (C-1648-SHAHAJI). Not printed: which Bijapur officer fell (CONTESTED #37); Baji Pasalkar's death (VERIFY); troop numbers (D-04)."
     },
     {
       "id": "ch03_jaoli",
@@ -366,7 +366,7 @@
       "act": "act3",
       "order": 12,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Agra",
       "titleMr": "आग्रा",
       "date": "12 May – 17 August 1666",
@@ -374,8 +374,8 @@
       "kind": "escape puzzle",
       "objective": {
         "type": "escape",
-        "turns": 8,
-        "_engine": "NEW"
+        "turns": 6,
+        "watch": 4
       },
       "conditions": {
         "puzzle": true,
@@ -387,7 +387,7 @@
         "C-1666-AGRA",
         "C-1666-ESCAPE"
       ],
-      "invented": "The puzzle. Hiroji Farzand and Madari Mehtar appear as TRADITION cards."
+      "invented": "The puzzle (the guards' watch, the new guards, the turns). Hiroji Farzand and Madari Mehtar appear as TRADITION cards."
     },
     {
       "id": "ch13_kondhana",
@@ -458,7 +458,7 @@
       "act": "act4",
       "order": 15,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Salher",
       "titleMr": "साल्हेर",
       "date": "February 1672",
@@ -488,7 +488,7 @@
       "act": "act4",
       "order": 16,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Panhala by Night",
       "titleMr": "पन्हाळा रात्री",
       "date": "night of 6 March 1673",
@@ -518,7 +518,7 @@
       "act": "act4",
       "order": 17,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Umrani and Nesari",
       "titleMr": "उमराणी आणि नेसरी",
       "date": "April 1673 – 24 February 1674",
@@ -544,7 +544,7 @@
       "act": "act4",
       "order": 18,
       "phase": 3,
-      "status": "planned",
+      "status": "built",
       "title": "Rajyabhishek",
       "titleMr": "राज्याभिषेक",
       "date": "6 June 1674",
@@ -554,7 +554,7 @@
       "conditions": {
         "unlocks": [
           "sw_chhatrapati",
-          "ashta_pradhan_set"
+          "sw_ashta_pradhan"
         ]
       },
       "enemy": null,
@@ -565,21 +565,22 @@
         "C-1674-SECOND-CORONATION",
         "C-X-ASHTAPRADHAN"
       ],
-      "invented": "Nothing: a scene built only from documented elements (titles, council, coins, era)."
+      "invented": "Nothing: a scene built only from documented elements (titles, council, coins, era). Shown after the Nesari memorial (Umrani's afterwords), not a map node of its own."
     },
     {
-      "id": "ch19_dakshin",
+      "id": "ch19_tiruvadi",
       "act": "act5",
       "order": 19,
       "phase": 4,
-      "status": "planned",
+      "status": "built",
       "title": "Dakshin Digvijaya: Tiruvadi",
       "titleMr": "दक्षिण दिग्विजय: तिरुवडी",
       "date": "26 June 1677",
       "place": "Tiruvadi (Tamil Nadu)",
-      "kind": "battle with allies",
+      "kind": "night pursuit with allies",
       "objective": {
-        "type": "destroy"
+        "type": "deadline",
+        "turns": 12
       },
       "conditions": {
         "allyCards": [
@@ -596,14 +597,14 @@
         "C-1677-TIRUVADI",
         "C-1677-VELLORE"
       ],
-      "invented": "Card effects; Golconda support as ally cards."
+      "invented": "Card effects; Golconda support as ally cards; the chase and the king's coming in July folded into one battle (the History note says so)."
     },
     {
       "id": "ch20_khanderi",
       "act": "act5",
       "order": 20,
       "phase": 4,
-      "status": "planned",
+      "status": "built",
       "title": "Khanderi",
       "titleMr": "खांदेरी",
       "date": "September – October 1679",
@@ -614,25 +615,25 @@
         "turns": 9
       },
       "conditions": {
-        "naval": true,
-        "playerGad": "sw_gad_khanderi"
+        "sea": true,
+        "playerUnit": "sw_mainayak",
+        "reinforce": "turn 4: sw_daulat_khan + 2 sw_galbat"
       },
       "enemy": "english + siddi",
       "heroCard": "sw_mainayak",
       "enemyHero": "ei_revenge",
       "refs": [
         "C-1679-KHANDERI",
-        "C-1654-NAVY",
-        "C-1664-SINDHUDURG"
+        "C-1654-NAVY"
       ],
-      "invented": "Card effects; the English and Siddi as one enemy deck."
+      "invented": "Card effects; the English and Siddi as one enemy deck; the blockade and the sea fight as one battle (Daulat Khan's fleet arrives on turn 4)."
     },
     {
       "id": "ch20b_sangamner",
       "act": "act5",
       "order": 20.5,
       "phase": 4,
-      "status": "planned",
+      "status": "built",
       "title": "Sangamner",
       "titleMr": "संगमनेर",
       "date": "November 1679",
@@ -646,8 +647,8 @@
         "frontSize": 3
       },
       "enemy": "mughal",
-      "heroCard": "sw_chhatrapati",
-      "enemyHero": null,
+      "heroCard": "sw_sidhoji",
+      "enemyHero": "mg_ranmast_khan",
       "refs": [
         "C-1679-JALNA"
       ],
@@ -658,7 +659,7 @@
       "act": "act5",
       "order": 21,
       "phase": 4,
-      "status": "planned",
+      "status": "built",
       "title": "Raigad",
       "titleMr": "रायगड",
       "date": "April 1680",

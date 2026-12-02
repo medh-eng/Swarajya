@@ -102,8 +102,12 @@ Added to the engine's `Objective` type:
   Durg) before turn T ends (Surat, Vani). Reaching N wins at once; the Durg need not fall (D-28). A
   neutral structure (`neutralStructure`, Surat's factories) sits on a side's Rajya line, belongs to no
   side, never acts or guards the Durg, and strikes back at any attacker, ranged or not.
-- `escape`: a puzzle objective: move the Shivaji token off the far edge (through the enemy Rajya
-  line) before turn T, with a fixed hand (Agra). Puzzle chapters run with a scripted AI.
+- `escape` (built, session 21, D-33): a puzzle objective (Agra). Nobody draws: the hand dealt is the puzzle. The
+  player draws no blade (cannot attack units; no fight is played, D-07) and nobody routs. The guards' `watch`
+  starts at the objective's value; an order with `lull` lowers it, a unit with `watch` raises it when it arrives
+  (scripted reinforcements). The escaper unit leaves by the gate (strikes the enemy Durg, past any Raksha) when the
+  watch is 0 and a `decoy` unit lies on the player's Rajya line: an instant win. It loses if the escaper is seized
+  or the turns run out. Guards are `static` and only ever strike the Yudhbhumi. The enemy is the ordinary AI.
 - `survive` (exists): Chakan (hold the turns that stand for the 56 days), Pavan Khind (hold until
   the signal from Vishalgad, labelled TRADITION), Khanderi.
 
@@ -141,7 +145,18 @@ Adilshahi **hasham** and war elephants, Siddi galleys, English ships.
 A scenario may name a side, a turn and a list of cards (`reinforce`). At the start of that side's turn on
 that turn, the units join its Rajya line as far as there is room (a full line turns the rest away), once
 only, and may act at once; the renderer shows them arriving like a deploy. Swarajya rules only. First use:
-Vani, where Daud Khan comes up with his guns on turn 4. Planned: Salher (relief from two sides).
+Vani, where Daud Khan comes up with his guns on turn 4. **Session 20:** `reinforce` takes one wave or a list
+of waves (for either side), and a wave marked `wait` keeps the units that found no room and brings them at
+the start of the side's next turn (the session 20 playtest showed Salher's relief turned away by a full line).
+Salher: Moropant and Suryarao Kakade on turn 3, Prataprao Gujar on turn 5, both `wait`.
+
+### 3.13 At sea — S (built, session 24)
+A scenario may set `sea`. Then only cards marked `ship` may move onto the Yudhbhumi (the open water); soldiers and
+guns stay on their line, where the island's shore guns and Raksha guards still fight. A ship at sea may advance and
+strike in the same turn (galleys under oar). Swarajya rules only; on land and under YUDDH nothing changes.
+New deploy `buffShips` (Daulat Khan: your other ships +1 attack), and the Gad effect `shipsAtk` is now live (a
+fort such as Sindhudurg: while it stands, your ships strike 1 harder). First use: chapter 20 Khanderi, where Mai Nayak
+holds the island against the Company frigate and the Siddi's galliots until Daulat Khan's galbats come out on turn 4.
 
 ## 4. Factions
 
@@ -153,7 +168,7 @@ Vani, where Daud Khan comes up with his guns on turn 4. Planned: Salher (relief 
 | `jaoli` | The Mores of Jaoli | Dark teak | Forest ambushers, Raksha | none (neutral frame) |
 | `siddi` | Siddis of Janjira | Sea-worn timber | Galleys, island fort | none |
 | `english` | English East India Co. | Ship's oak and brass | Factory guards, a frigate | none |
-| `golconda` | Qutb Shahi (ally) | Turquoise and gold | Ally cards in Act V only | n/a |
+| `golconda` | Qutb Shahi (ally) | Indigo, ivory and gold (as painted in batch 16) | Ally cards in Act V only | n/a |
 
 Enemy factions use YUDDH's neutral empire with their own card prefixes (as YUDDH does for Nandas,
 Seleucids, Ghurids): `as_`, `mg_`, `jm_`, `sd_`, `ei_`, `gk_`. Swarajya is a full empire (`sw_`).
@@ -166,7 +181,7 @@ Machine-readable list: `data/chapters.json` (each with `refs` to the chronology)
 |---|---|---|---|---|
 | 0 | The Mavlas of the Maval (tutorial) | c. 1640s | coached | basics; Jijabai's counsel |
 | 1 | Torna | 1646 | `capture` a Gad | Gad cards |
-| 2 | *(Purandar, 1648 — blocked: VERIFY)* | 1648 | defend | — |
+| 2 | Purandar, 1648 | 1648 | defend (`survive` 10) | holding a Gad under siege; Fateh Khan |
 | 3 | Jaoli | 1656 | forest assault | Raksha walls in woods |
 | 4 | Pratapgad | 10 Nov 1659 | **Bhet** + battle | parley, Wagh Nakh |
 | 5 | Kolhapur | 28 Dec 1659 | open field | flanking cavalry |
@@ -290,3 +305,30 @@ finishes the earlier ones, and a video ad offered around each download.
   built. Deploy `rallyAll` (Suryaji), orders `surgeAll` (Rope Ladders) and `plunderFront` (the Chauth Letter); scripted
   reinforcements (DESIGN 3.12). Prataprao Gujar is not shown at Vani until a second good source names him there; Purandar
   leads to Kondhana until Agra (ch12) is built (D-30). Campaign packs proposed, awaiting Pon (D-31, §9b).
+- 1 Dec 2026: chapters 15 Salher (`destroy`; the garrison holds Salher, Ikhlas Khan on the field; two relief waves that
+  wait for room; 66.3%), 16 Panhala by Night (night `capture` from Bijapur, Kondaji on the wall; 11 turns; 50.0%) and
+  17 Umrani (`deadline` 13; Cut Off the Water = `damageFront`; 57.3%) built, with the **Nesari memorial** as an
+  afterword shown won or lost (`afterword: 'nesari'`; seven pennants over the empty pass; no battle, D-07; the six
+  names and the rebuke stay TRADITION in the History note) (D-32). The Mughal Bahlol Khan of Salher is not a card.
+  Card effects mapped onto existing mechanics so no new keyword was needed: Prataprao `buffLine` (was a planned
+  `buffCavalry`), Kondaji Ganim + Vega (the planned night-only Vega hook dropped), Cut Off the Water `damageFront`
+  (the planned attack debuff dropped), Two Armies Meet `draw` + `buffAtk`, the Siege Lines `vsGad`.
+- 1 Dec 2026 (session 21): chapter 12 Agra built as the `escape` puzzle (DESIGN 3.6), between Purandar and Kondhana
+  (D-33): watch 4, two scripted guards (enemy turns 3 and 5), six baskets, Hiroji (`decoy`) and Madari (Raksha) in the
+  hand; monsoon, so the Raje steps out one turn and leaves the next; out on turn 5 or 6. A card may borrow another's
+  painting (`src/assets/card-art-alias.json`): `sw_raje_agra` shows `sw_shivaji` until batch 18 is painted.
+- 1 Dec 2026 (session 22): chapter 18 Rajyabhishek built as an interlude scene (`rajyabhishek`), shown after the Nesari
+  memorial: Umrani's `afterword` may now be a **list**, played in order (`['nesari', 'rajyabhishek']`), then Umrani's
+  `nextId` leads on to Tiruvadi. Chapter 19 Tiruvadi built as a **night pursuit** (`deadline` 12, Ratra, raider =
+  Swarajya; Sher Khan Lodi on the Bijapur Rajya line), following Sarkar (W-SARKAR-TIRUVADI: the night of 26 June, the
+  chase, his flight when the moon set; Shivaji at Tiruvadi in mid-July). 64.3% at Standard. New empire `golconda`
+  (ally cards only, indigo frame); deploys `buffAllBoth` (the Chhatrapati: other units +1/+1) and `buffCavalry`
+  (Hambirrao: other horsemen +1 attack, `isCavalry`); order `withdraw` (Ganimi Kava: the most wounded unit on the
+  Yudhbhumi falls back). Hambirrao kept out of Tiruvadi (CONTESTED #35) (D-34).
+- 1 Dec 2026 (session 24): chapter 20 **Khanderi** built as a sea battle (DESIGN 3.13: `sea`, `ship`, `buffShips`,
+  `shipsAtk`; survive 9 turns; Daulat Khan's fleet arrives on turn 4), 62.3% at Standard. The frigate is named
+  **The Revenge** (two sources: Sarkar W-SARKAR-KHANDERI, and Apte/W-NAVY). Chapter **20b Sangamner** built as a
+  rearguard (survive 8, Sidhoji Nimbalkar holds the road against Ranmast Khan), 51.3%. Chapter **21 Raigad** built as
+  an epilogue scene (`raigad`) after Sangamner: his death on 3 April 1680 (some references give 5 April, printed as a
+  note), Rajaram installed, Sambhaji at Raigad in June. Until Pon paints their Durgs, Khanderi and Sangamner borrow
+  paintings through `card-art-alias.json` (D-35).

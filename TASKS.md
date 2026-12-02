@@ -38,7 +38,7 @@
       the Bhet and 49% averaged over the nine Bhet outcomes. Try the new **Foe: Easy** button on the briefing
       if it still feels hard, and tell me which chapters still feel too hard.
 - [x] Torna and Rajgad as per the book (D-19, D-20), 24 Nov 2026.
-- [ ] Claude: online research pass on the VERIFY items and unchecked chronology rows (D-22); ask Pon for specific book pages only for CONTESTED #27-#28 if online sources cannot settle them.
+- [x] Claude: online research pass on the **Act I** VERIFY items (D-22), session 23: see "Session 23 research" below. Acts II–IV VERIFY items still to do.
 - [x] Rewrite `ch01_torna` objective as a take-hold-fortify race now that the Gad mechanic and `capture` objective exist (25 Nov 2026, Phase 1 step 5).
 - [x] Name: YUDDH: Swarajya (D-14). Dadoji as teacher (D-15). English edition; Sangamner kept (D-16).
 - [x] Repo `medh-eng/Swarajya` created; Gemini report re-sent and reviewed.
@@ -118,16 +118,82 @@ Engine copied at YUDDH 6f1c852; ruleset `'swarajya'`; check-refs in `npm test`; 
 workflow; new app id `com.medheng.swarajya`. Deviation from PLAN: YUDDH content kept as scaffolding (D-17).
 Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the research list below.
 
+## Session 24 (1 Dec 2026): art batches 17, 20, 21 reviewed; chapters 20, 20b, 21 built
+- [ ] **Pon: merge PR #11** (now also carries batches 17, 20 and 21 and chapters 20, 20b, 21; PRs #12 and #13 are merged into it).
+- [ ] **Pon: play Tiruvadi → Khanderi → Sangamner → Raigad** (Campaign → after Tiruvadi).
+- [x] **Pon painted `art/PROMPTS-BATCH22.md`** (PR #14, reviewed and merged into PR #11, session 25; aliases removed).
+      Until then they borrow paintings through `src/assets/card-art-alias.json`; remove those three aliases when painted.
+- [ ] Optional art touch (not blocking): Umrani's ring (`durg_umrani_ring`) reads soft at card size; a crisper repaint is welcome.
+- [ ] Sangamner's and Khanderi's beginner rates: recheck with the Easy foe at the Gate.
+- [ ] Research: Sarkar pp. 316 and 318 (Khanderi, the 18 October fight) were not fetched (needed approval); the exact
+      date stays unprinted until two sources give it.
+- [x] `ch02_purandar1648` built (session 25).
+
+## Session 25 (1 Dec 2026): batch 22 merged; chapter 2 Purandar 1648 built; art batch 23 written
+- [ ] **Pon: paint `art/PROMPTS-BATCH23.md`**: `as_fateh_khan` (portrait), battlefield `purandar1648`, optional `durg_fateh_khan_camp`.
+- [ ] Claude, when batch 23 is in: set `battlefield: 'purandar1648'` in `src/campaign/purandar1648.ts` (and `durgArt` if the optional tile is painted).
+- [ ] Pon: play Torna → **Purandar, 1648** → Jaoli from the campaign map.
+- [ ] Claude next: the rest of Phase 1 step 9 (YUDDH scaffolding removal); CONTESTED #35; Acts II–IV VERIFY research pass.
+
+## Session 22 (1 Dec 2026): batches 16 and 18 reviewed; chapters 18 and 19 built; art batch 19 written
+- [x] Batches 16 and 18 reviewed: all 12 cards and both battlefields fit their sheets and the dignity rules.
+- [x] Chapter 18 Rajyabhishek (scene after Nesari) and chapter 19 Tiruvadi (night pursuit, 64.3%) built.
+- [x] `art/PROMPTS-BATCH19.md` written: the first eight Durg paintings.
+- [ ] **Pon: merge PR #11.** Then play Umrani → Nesari → the coronation → Tiruvadi (Campaign → after Panhala).
+- [x] Painted all eight headquarters tiles in `art/PROMPTS-BATCH19.md` (Durgs: `durg_mughal_camp`, `durg_bijapur_camp`, `durg_rajgad`,
+      `durg_pratapgad`, `durg_panhala`, `durg_purandar`, `durg_maratha_horse`, `durg_tiruvadi_camp`).
+- [x] Batch 19 tiles reviewed (session 23): all eight fit the sheet.
+
+## Session 23 (1 Dec 2026): batch 19 reviewed; art batches 20 and 21 written
+- [x] **Painted `art/PROMPTS-BATCH20.md`** (11 Durgs, Acts I–II: tutorial, Torna, Jaoli, Vishalgad, Chakan,
+      Umberkhind, Lal Mahal, Surat) **and `art/PROMPTS-BATCH21.md`** (8 Durgs, Acts III–IV: Agra, Kondhana, Vani,
+      Salher, Panhala, Umrani).
+- [x] Durg paintings from batches 20 and 21 reviewed and merged (session 24).
+- [x] Batch 17 painted (Khanderi, Sangamner, Raigad).
+      Salher, Panhala, Umrani). After both, every built chapter has its two Durgs painted.
+- [x] Batch 17 reviewed and merged (session 24).
+- [x] Durgs for Khanderi and Sangamner: prompt sheet `art/PROMPTS-BATCH22.md` (session 24).
+- [x] Claude: **chapter 20 Khanderi** (built session 24) once batch 17 is in (the navy cards of batch 18 are painted: `sw_daulat_khan`,
+      `sw_gurab`, `sw_gad_sindhudurg`, `sd_galiot`; ships need the planned `ship` rules and `buffShips`/`shipsAtk`).
+- [ ] Claude: CONTESTED #35 (Hambirrao in June 1677: Mehendale or Sarkar on the Gujarat raid); Sher Khan's surrender
+      on 5 July (W-SOUTH only, VERIFY).
+
+## Session 20 (1 Dec 2026): chapters 15, 16, 17 built; art batches 16 and 17 written
+- [ ] **Pon: merge PR #11** (now carries the batch 14/15 art and chapters 15–17).
+- [ ] **Pon: please play Salher, Panhala by Night and Umrani** (Campaign → after Surat and Vani). After Umrani, win or
+      lose, the Nesari memorial follows.
+- [x] Painted `art/PROMPTS-BATCH16.md` (coronation + Tiruvadi: `sw_chhatrapati`, `sw_ashta_pradhan`,
+      `sw_hambirrao`, `gk_madanna`, `as_sher_khan_lodi`, optional `gk_topkhana`; battlefields `raigad_darbar`, `tiruvadi`).
+- [x] **Paint `art/PROMPTS-BATCH17.md`** (Khanderi, Sangamner, Raigad: `sw_mainayak`, `sw_gad_khanderi`,
+      `ei_revenge`, `sd_siddi_admiral`, `sw_sidhoji`, optional `sw_galbat`, `mg_ranmast_khan`; battlefields `khanderi`,
+      `sangamner`, `raigad`).
+- [x] Research (session 24: "The Revenge", Sarkar + Apte/W-NAVY): the English frigate's name at Khanderi (the draft called it "The Revenge"; not in the chronology).
+      Until two sources agree, `ei_revenge` is named "Company Frigate".
+- [x] Chapter 12 Agra built (session 21).
+- [ ] Claude next: ch18 Rajyabhishek interlude once batch 16 is in.
+- [ ] Salher's beginner rate is 9%, Umrani 38%, Panhala 30%; recheck with the Easy foe at the Gate.
+
+## Session 21 (1 Dec 2026): Agra and art batch 18
+- [x] PR #11 merge conflict with main resolved (LOG.md, `card-art.json`).
+- [x] Chapter 12 Agra (escape puzzle) built and wired between Purandar and Kondhana; won in the real browser.
+- [x] `art/PROMPTS-BATCH18.md` written (`sw_raje_agra`; navy: `sw_daulat_khan`, `sw_gurab`, `sw_gad_sindhudurg`,
+      `sd_galiot`, `sw_ganimi_kava`).
+- [ ] **Pon: play Agra** (Campaign → after Purandar's treaty). It is a puzzle: if it is too easy or too hard, say so.
+- [x] Painted all six Batch 18 cards and removed the Agra Raje art alias.
+- [x] Batch 16 and 18 paintings reviewed (session 22).
+- [ ] Durg tokens `durg_agra_house` and `durg_agra_gate` draw the plain frame (no Durg is painted yet in any chapter).
+
 ## Session 18 (30 Nov 2026): chapters 13 and 14 built
+- [x] Batch 14 (Salher) and 15 (Panhala, Umrani, Nesari) art reviewed by Claude, session 20: all fourteen fit.
 - [x] Art batches 12 (Kondhana) and 13 (Surat and Vani) reviewed and merged into branch `ch13-14-kondhana-vani`.
 - [x] Chapter 13 Kondhana (60.7%) and chapter 14 Surat and Vani (60.7%) built; `rallyAll`, `surgeAll`, `plunderFront`,
       scripted reinforcements (DESIGN 3.12). **Pon: please play both** (Campaign → after Purandar's treaty).
-- [ ] Pon: merge PR #6 (batch 11 Agra art; found 30 Nov, earlier reported missing) and this session's PR.
+- [x] PR #6 (batch 11 Agra art) merged; PR #11's conflict with it resolved (session 21).
 - [ ] Pon: decide Q-09, campaign packs and rewarded video during downloads (DESIGN §9b, D-31). Claude builds it in Phase 5.
-- [ ] Claude: chapter 12 Agra, slotted between Purandar and Kondhana.
-- [ ] Claude: `reinforce` takes one wave; Salher (ch15) needs two (from two sides). Make it a list.
+- [x] Claude: chapter 12 Agra, slotted between Purandar and Kondhana (session 21).
+- [x] `reinforce` takes a list of waves, with `wait` (session 20).
 - [ ] Kondhana's beginner rate is 1% (Easy foe is the remedy, as for Surat); recheck at the Gate.
-- [ ] `sw_prataprao` is painted but not in any deck: Salher (ch15) is his first chapter.
+- [x] `sw_prataprao` arrives at Salher (wave 2) and leads at Umrani (session 20).
 
 ## For Claude: research (before the chapters that need it)
 - [ ] **Prataprao Gujar's command at Vani (1670)**: only weak sources so far (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI,
@@ -150,7 +216,9 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
       is cleared to paint; added to `art/PROMPTS-BATCH3.md`.
 - [x] Vellore's fall: August 1678 (Sarkar; Indian Culture portal gives 21 Aug).
 - [ ] The Venkoji battle (Nov 1677?).
-- [ ] Agra baskets: check Mehendale / the Rajasthani letters against the ChatGPT report's doubt (CONTESTED #20).
+- [x] Agra baskets: Sarkar pp. 166–167 (W-SARKAR-AGRA) gives them; CONTESTED #20 settled (session 21).
+- [ ] Hiroji Farzand in the bed: Sarkar tells it; a second independent source would make it HISTORY (now TRADITION).
+- [ ] Agra, single-source details kept out of game text (C-1666-ESCAPE): the men sent home first, the searched-then-passed baskets, the escape found next afternoon.
 
 ## Phase 1 — vertical slice "The Rebel" (next; do in this order) → Gate 1
 Read `docs/DESIGN.md` §3.1 (Gad), §3 (Bhet), §5 (chapters 0, 1, 4) and `data/cards.draft.json` first.
@@ -245,3 +313,18 @@ Every step: engine code behind `isSwarajyaRules`, an AI value, a rules test, a g
       `decks.json`, checked with the harness.
     - Known: Pratapgad's Strike-versus-Guard Bhet outcome is 26% by design (you struck into a guarded man).
     - Still to do: phone playtest of the new Pratapgad deck (desktop only so far), then Gate 1 with Pon.
+
+## Session 23 research (1 Dec 2026): Act I VERIFY pass
+- [x] **Purandar 1648 (Fateh Khan) settled as HISTORY** (Vaidya 1931 + Sardesai; Shirwal parwana of 10 Aug 1649).
+      `ch02_purandar1648` is now **planned** (was blocked). Officer who fell: CONTESTED #37; Baji Pasalkar's death: VERIFY.
+- [x] Shahaji's release: 16 May 1649 (Jedhe, Sardesai, Vaidya) vs Sarkar's Dec 1649: CONTESTED #36; print "1649".
+- [x] Kalyan and Bhiwandi **October 1657** and Mahuli **January 1658**: HISTORY (month only; days single-source).
+- [x] Kondhana retaken **August 1657**: HISTORY. Saibai died **5 Sep 1659**: HISTORY.
+- [x] Supa: three different dates (1647 / 1649–52 / 1656): CONTESTED #38, not printed.
+- [x] Javli 1647 succession: Sardesai says 1648; year stays unprinted. Pratapgad: print "1656" only.
+- [x] CONTESTED #28: Sambhaji fell at Kanakgiri with Afzal in command (HISTORY); year 1655/1656 and intent contested.
+- [x] CONTESTED #27: still split on Baji More; note added that the "More who escaped to Bijapur" may be Prataprao More.
+- [ ] Claude (later): build `ch02_purandar1648` (survive at Purandar; foe Fateh Khan); it needs an art prompt for
+      Fateh Khan and a Purandar 1648 battlefield (the Purandar Durg `durg_purandar` already exists).
+- [ ] Claude: same research pass for Acts II–IV VERIFY items (Chakan Rajput officers, Suryaji at the Kalyan gate,
+      Prataprao at Vani, Hiroji's decoy, Hambirrao in 1677).
