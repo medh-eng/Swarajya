@@ -1372,3 +1372,17 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   `art/PROMPTS-BATCH23.md`: all fit (green Adilshahi palette on Bijapur only; plain saffron pennant on the fort; no deaths).
   Fast-forwarded into `art/prompts-14-15`. `purandar1648.ts` now uses battlefield `purandar1648` and `durg_fateh_khan_camp`.
   Checks: `npm test` 252 passed, `tsc`, build; browser check of the dealt screen shows the new ground and tile.
+
+## 2 Dec 2026 · session 26 · Claude · cleanup slice, Gate 1 checklist, research pass
+- **Cleanup (step 9, safe slice):** the coach in `battle.ts` is data-driven (name and portrait from `sc.heroCard`; "Jijau" in the
+  Maval tutorial) and uses Hetkari/Bargir instead of YUDDH's Padati/Ashvarohi; `src/game/scenes/standing.ts` and `gallery.ts`
+  deleted (nothing imported them). **Not done, deliberately:** the 19 YUDDH chapter files, `CAMPAIGNS`, the YUDDH card pool and duel
+  factions remain: `seleucid`, `search`, `standing`, `duelBalance` tests depend on them and DESIGN plans to reuse the duel
+  code in Phase 4 (see TASKS step 9). 252 tests, tsc, build pass.
+- **Gate 1:** `docs/GATE1.md` (checklist; also saved to the Project).
+- **Research (all in CHRONOLOGY/SOURCES/CONTESTED, check-refs OK):** C-1672-JAWHAR: Jawhar about 5 June, Ramnagar's Raja fled about
+  19 June 1672, Sarkar only (year printed only). C-1670-RECAPTURE: Purandar early March, Kalyan-Bhiwandi before 30 March 1670
+  (Sarkar from Maasir-i-Alamgiri and a Surat factory letter); Sabhasad's "27 forts in four months" an exaggeration; other forts
+  VERIFY. C-1677-VENKOJI: Venkoji attacked about 25 Nov and was beaten (Sarkar + Sabhasad); commander and place disputed (new
+  CONTESTED #39: Shantaji vs Hambirrao); year and date VERIFY. C-1670-VANI: Prataprao Gujar still only in Wikipedia copies and a
+  popular essay: stays VERIFY. **Blocked:** two WebFetch calls (Sarkar djvu/227 and /226) hit an unanswered permission request.

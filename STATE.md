@@ -29,7 +29,7 @@ Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (
 ## Start here (next session)
 1. Read this file, `TASKS.md` ("Phase 2" and "Phase 3"), the last three `LOG.md` entries, then `CLAUDE.md`.
 2. `npm ci`, then `npm test`, `npx tsc --noEmit`, `npm run build`: all must pass before you change anything.
-3. Next Claude work: the rest of Phase 1 step 9 (YUDDH scaffolding removal), CONTESTED #35, the Acts II–IV VERIFY research pass.
+3. Next Claude work: the load-bearing rest of Phase 1 step 9 (19 YUDDH chapter files, `CAMPAIGNS`, the YUDDH card pool, duel factions: needs the four tests rewritten first, see TASKS step 9); CONTESTED #35 and #39; more VERIFY research (Prataprao at Vani, Mahuli June 1670, Sher Khan Lodi and the French, Oxenden).
 4. Before adding a scenario: `heroCard`, `defeatCard` and a campaign node's `face` must be ids in
    `src/data/cards.json` (not only the draft), or `cardFace()` throws when the screen opens. A card ported from the
    draft must be removed from `data/cards.draft.json` (check-refs fails on a duplicate id).
@@ -37,7 +37,7 @@ Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (
    then `window.__yuddhCampaignReveal(id)` and `window.__yuddhCampaign()` for the node's screen position (LOG.md
    sessions 16–18; script pattern in `/tmp/pt/ch.cjs` (LOG session 18) style, playwright-core + system Chrome). A full chapter
    takes 15–25 minutes under swiftshader; run it in the background.
-6. Loose ends: the tutorial coach shows Chanakya's portrait (YUDDH scaffolding); the rest of Phase 1 step 9
+6. Loose ends: the rest of Phase 1 step 9
    (YUDDH scaffolding removal; read TASKS.md first); the briefing's place line overlaps the History/Foe buttons at
    phone width. YUDDH reference clone: `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/medh-eng/yuddh`.
 

@@ -393,8 +393,8 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1670-RECAPTURE · Twenty-three forts come back
 - **Date:** February–July 1670
 - **Event:** Many of the forts given up at Purandar were retaken in a few months.
-- **Basis:** HISTORY (which forts and when: VERIFY per fort before naming them on the map)
-- **Refs:** W-ESAM-PRATAP
+- **Basis:** HISTORY (Purandar: early March 1670, its commander captured; Kalyan and Bhiwandi: taken back before 30 March 1670; Kondhana: see C-1670-SINHAGAD. **Researched 2 Dec 2026, session 26:** Sarkar gives those two dates from the Mughal court history and a Surat factory letter, so each rests on two primary records read through one scholar.) VERIFY per fort for every other name: Sarkar calls Sabhasad's "27 forts in four months" an exaggeration; the Chitnis bakhar lists nine forts won in 1670 and Sarkar's footnote says the last three were lost again in 1671; Mahuli's June 1670 date comes from one encyclopedia article. The map names only Kondhana, Purandar, Kalyan and Bhiwandi.
+- **Refs:** W-ESAM-PRATAP, W-SARKAR-RECOVER
 - **Game:** campaign map: forts relit after `ch13_kondhana`
 
 ### C-1670-SURAT2 · Surat again
@@ -407,7 +407,7 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1670-VANI · Vani–Dindori
 - **Date:** October 1670: 17 October in some references; the night of 16 October in another; Sarkar says only "late in the month"
 - **Event:** Prince Muazzam sent Daud Khan to intercept the Maratha army returning with the Surat plunder. They met between Vani and Dindori (Nashik district). Ikhlas Khan charged ahead without waiting for Daud Khan and was wounded; Daud Khan came up, drove the Marathas back with his artillery and rescued him (Sarkar p. 207). The Marathas got away with the plunder, and Daud Khan's force fell back to Nashik for a month. The eyewitness account is the *Dilkasha* of Bhimsen.
-- **Basis:** HISTORY. VERIFY (not to print yet): Prataprao Gujar's command at Vani (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI and the mdwiki infobox name him; not yet seen in Sarkar or Takakhav); that Ikhlas Khan's men charged before putting on their armour (one weak source).
+- **Basis:** HISTORY. VERIFY (not to print yet): Prataprao Gujar's command at Vani (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI and the mdwiki infobox name him; not named in Sarkar's p. 207, which was read in session 17. **Session 26 search (2 Dec 2026):** still only Wikipedia copies and one popular essay (eSamskriti), none citing a period source; stays VERIFY, `sw_prataprao` stays out of this chapter; not yet seen in Takakhav); that Ikhlas Khan's men charged before putting on their armour (one weak source).
 - **Refs:** W-SARKAR-VANI, W-SARKAR-VANI-207, W-ESAM-PRATAP, W-VANI, W-VANI-BHARATPEDIA, W-SAHASA-SURAT2
 - **Game:** `ch14_vani` (built session 18: raid, Daud Khan arrives on turn 4); cards `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar` (generic), `sw_chauth`; `sw_prataprao` (painted, art batch 13) is kept out of this chapter while his Vani command is VERIFY
 
@@ -419,10 +419,10 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Game:** `ch15_salher` (the big pitched battle); cards `sw_moropant`, `sw_prataprao`, `sw_suryarao_kakade`
 
 ### C-1672-JAWHAR · Jawhar and Ramnagar
-- **Date:** 1672
-- **Event:** After Salher the Marathas annexed the hill states of Jawhar and Ramnagar, on the approaches to Gujarat and the northern Konkan.
-- **Basis:** HISTORY (exact months: VERIFY)
-- **Refs:** W-AURANGZIB-IV
+- **Date:** 1672 (Sarkar: about 5 June, Jawhar taken by a Maratha force under Moropant Pingle; the Raja of Ramnagar fled about 19 June)
+- **Event:** After Salher the Marathas annexed the hill states of Jawhar and Ramnagar, on the approaches to Gujarat and the northern Konkan. From there a force crossed the ghats into the Nashik country in mid-July.
+- **Basis:** HISTORY (year). **Researched 2 Dec 2026, session 26:** the June dates rest on Sarkar alone, who cites the Surat factory letters, so **print "1672" only** until a second scholar is seen. Do not show the treasure figure (D-04 spirit).
+- **Refs:** W-AURANGZIB-IV, W-SARKAR-JAWHAR
 - **Game:** campaign map only
 
 ### C-1673-PANHALA · Panhala retaken
@@ -515,11 +515,11 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Game:** interlude text
 
 ### C-1677-VENKOJI · The brothers' quarrel
-- **Date:** 1677 (a battle in November 1677 is reported)
-- **Event:** Shivaji met his half-brother Venkoji (Ekoji), ruler of Thanjavur, and demanded a share of their father's lands; Venkoji refused, and Maratha forces later defeated Venkoji's army.
-- **Basis:** HISTORY (dispute) · VERIFY (battle date, place, commanders)
-- **Refs:** W-ESAM-PART3, W-VEDANTU-SOUTH (weak)
-- **Game:** History note only until VERIFY is cleared
+- **Date:** 1677; the attack came about 25 November (Sarkar; the year is not printed beside it, but his notes cite Madras records of October 1677 and a Bombay letter of 16 January 1678)
+- **Event:** Shivaji met his half-brother Venkoji (Ekoji), ruler of Thanjavur, and demanded a share of their father's lands; Venkoji refused. Venkoji later crossed the Kollidam and attacked the Maratha viceroy's army; he was beaten and made peace through the mediation of Raghunath Narayan Hanumante.
+- **Basis:** HISTORY (that Venkoji attacked and was beaten, then made peace: Sarkar's main text, and Sabhasad as quoted in Sarkar's note: two independent accounts) · CONTESTED (who commanded the Maratha side, and the place: CONTESTED #39) · VERIFY (the exact battle date and the year of the attack)
+- **Refs:** W-ESAM-PART3, W-VEDANTU-SOUTH (weak), W-SARKAR-VYANKOJI
+- **Game:** History note only; no card or text names the commander or the date (session 26 research: the commander is disputed, so it stays out)
 
 ### C-1678-SAMBHAJI · Sambhaji goes over to Diler Khan
 - **Date:** 13 December 1678 (escape); Bhupalgad fell 2 April 1679; back about a year later

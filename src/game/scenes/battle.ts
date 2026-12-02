@@ -1568,7 +1568,7 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
   }
 
   /* ============================================================
-     The coach (tutorial scenarios only): Chanakya explains one thing
+     The coach (tutorial scenarios only): the scenario's hero card (Jijau) explains one thing
      at a time. "Tap" steps wait for a tap anywhere; the others wait
      until the player has done what they ask. A pulsing gold frame
      shows where to look.
@@ -1593,20 +1593,20 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
     { tap: true, focus: () => [koshaBox()],
       text: () => 'Every card costs Kosha: the gold coin in its corner. Your treasury is on the right. It refills each turn and grows by one.' },
     { focus: () => [handBox(), laneBox(L.line.mine)], done: () => mineOnField() > 0,
-      text: () => 'Drag a Padati (foot soldier) from your hand onto YOUR RAJYA, the bottom line.' },
+      text: () => 'Drag a Hetkari (a foot soldier) from your hand onto YOUR RAJYA, the bottom line.' },
     { focus: () => [handBox()], done: () => coachFlags.selected,
       text: () => L.phone ? 'Tap a card in your hand: its rules appear on the left, the card on the right. Tap it again to put it back.' : 'Point at (or tap) a card in your hand: its rules appear on the left.' },
     { focus: () => [endBox()], done: () => coachFlags.ended >= 1,
       text: () => 'New soldiers must rest one turn. Press END TURN.' },
     { focus: () => [laneBox(L.line.front)], done: () => coachFlags.acted > 0 || coachFlags.ended >= 3,
       text: () => st.front.owner === 1
-        ? 'The enemy holds the Yudhbhumi, the middle line. Drag your Padati onto one of them to attack.'
-        : 'Drag your Padati up to the YUDHBHUMI, the middle line. Whoever holds it can strike the enemy Durg.' },
+        ? 'The enemy holds the Yudhbhumi, the middle line. Drag your Hetkari onto one of them to attack.'
+        : 'Drag your Hetkari up to the YUDHBHUMI, the middle line. Whoever holds it can strike the enemy Durg.' },
     { focus: () => [endBox()], done: () => coachFlags.ended >= 2,
       text: () => 'Foot soldiers either advance or attack in a turn, never both. Press END TURN.' },
     { focus: () => [handBox(), laneBox(L.line.front)], done: () => coachFlags.attacks > 0 || coachFlags.ended >= 5,
-      text: () => hand.some(h => h.cardId === 'n_ashvarohi')
-        ? 'Horsemen can CHARGE: deploy the Ashvarohi, then drag it straight onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.'
+      text: () => hand.some(h => h.cardId === 'sw_bargir')
+        ? 'Horsemen can CHARGE: deploy the Bargir, then drag it straight onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.'
         : 'Attack! Drag a ready unit onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.' },
     { tap: true, focus: () => [laneBox(L.line.enemy)],
       text: () => 'A unit that destroys an enemy and survives is promoted: Veer, then Mahaveer. A badly wounded unit may break and flee, losing its next turn. A Raksha (shield) on the enemy line guards their Durg: break it first.' },
@@ -1656,10 +1656,10 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
     }
     const bw = ph ? Math.min(980, L.W - 420) : 1000;
     const box = new Container(); box.eventMode = 'none';
-    const name = new Text({ text: 'CHANAKYA', style: { fontFamily: FONT_TITLE, fontSize: ph ? 26 : 22, fontWeight: '700', letterSpacing: 6, fill: INK.gold } });
+    const name = new Text({ text: (CARDS[sc.heroCard]?.name ?? 'Guide').replace(/'s Counsel$/, '').toUpperCase(), style: { fontFamily: FONT_TITLE, fontSize: ph ? 26 : 22, fontWeight: '700', letterSpacing: 6, fill: INK.gold } });
     const t = new Text({ text: step.text(), style: { fontFamily: FONT_BODY, fontSize: ph ? 34 : 30, fontWeight: '700', fill: 0xf8eedc, wordWrap: true, wordWrapWidth: bw - 150, lineHeight: ph ? 40 : 36 } });
     const more = new Text({ text: step.tap ? 'Tap anywhere to continue ›' : '', style: { fontFamily: FONT_BODY, fontSize: ph ? 24 : 20, fontStyle: 'italic', fill: INK.gold } });
-    const portrait = new Sprite(cardFace('m_chanakya')); portrait.scale.set(ph ? 0.2 : 0.18);
+    const portrait = new Sprite(cardFace(sc.heroCard)); portrait.scale.set(ph ? 0.2 : 0.18);
     name.position.set(130, 14); t.position.set(130, name.y + name.height + 4); more.position.set(130, t.y + t.height + 6);
     const bh = Math.max(portrait.height + 24, more.y + (step.tap ? more.height : 0) + 16);
     portrait.position.set(16, (bh - portrait.height) / 2);

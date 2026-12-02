@@ -129,6 +129,13 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
       date stays unprinted until two sources give it.
 - [x] `ch02_purandar1648` built (session 25).
 
+## Session 26 (2 Dec 2026): cleanup slice, Gate 1 checklist, research pass
+- [x] Tutorial coach now speaks as the scenario's hero card (Jijau) with Hetkari/Bargir wording; `scenes/standing.ts` and `scenes/gallery.ts` deleted (unreferenced).
+- [x] `docs/GATE1.md` written: Pon's checklist for the vertical slice.
+- [x] Research: Jawhar/Ramnagar (June 1672, Sarkar only: print the year), 1670 forts (Purandar, Kalyan-Bhiwandi dated), Venkoji's attack (CONTESTED #39), Vani/Prataprao (still VERIFY).
+- [ ] Pon: work through `docs/GATE1.md` on phone and desktop; say go or fix.
+- [ ] Claude: rest of step 9 (see below: rewrite `seleucid`, `search`, `standing`, `duelBalance` tests first, then delete the YUDDH chapters, `CAMPAIGNS`, card pool); two WebFetch pages (Sarkar djvu/227, /371) were blocked while Pon was away: re-fetch for Vani and the Venkoji year.
+
 ## Session 25 (1 Dec 2026): batch 22 merged; chapter 2 Purandar 1648 built; art batch 23 written
 - [x] **Pon painted `art/PROMPTS-BATCH23.md`** (PR #15, session 26): Fateh Khan, battlefield `purandar1648`, camp tile; all registered.
 - [x] Chapter switched to `purandar1648` and `durg_fateh_khan_camp` (session 26).
