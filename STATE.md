@@ -29,8 +29,7 @@ Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (
 ## Start here (next session)
 1. Read this file, `TASKS.md` ("Phase 2" and "Phase 3"), the last three `LOG.md` entries, then `CLAUDE.md`.
 2. `npm ci`, then `npm test`, `npx tsc --noEmit`, `npm run build`: all must pass before you change anything.
-3. Next Claude work: when batch 23 is painted, set `battlefield: 'purandar1648'` in `src/campaign/purandar1648.ts`.
-   Then the rest of Phase 1 step 9 (YUDDH scaffolding removal), CONTESTED #35, the Acts II–IV VERIFY research pass.
+3. Next Claude work: the rest of Phase 1 step 9 (YUDDH scaffolding removal), CONTESTED #35, the Acts II–IV VERIFY research pass.
 4. Before adding a scenario: `heroCard`, `defeatCard` and a campaign node's `face` must be ids in
    `src/data/cards.json` (not only the draft), or `cardFace()` throws when the screen opens. A card ported from the
    draft must be removed from `data/cards.draft.json` (check-refs fails on a duplicate id).
@@ -64,7 +63,7 @@ Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (
 | Main / wiring | `src/main.ts` | title → campaign (Swarajya-only pool) → [Bhet scene when `sc.bhet` is set] → battle → next chapter, fully wired (session 8; was a placeholder) |
 | Tests | `tests/` | golden, rules, morale, search, duel, net, standing, rewards, seleucid, duelBalance, `swarajya.test.ts`, `gad.test.ts`, `scenarios.test.ts`, `bhet.test.ts`, `ganim.test.ts`, `khind.test.ts`, `survive-attrition.test.ts`, `balance.harness.test.ts` (BALANCE=1); `tests/e2e/swarajyaPlaytest.cjs` for the mandatory real playtest |
 | Deploy | `.github/workflows/deploy.yml` | test + build + publish to `gh-pages` on every push to main; live at https://medh-eng.github.io/Swarajya/ (was 7 commits stale — pushed and confirmed live, session 8) |
-| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH23.md` (23 Purandar 1648: session 25; 22 the Khanderi/Sangamner Durgs: session 24) | **Batches 1–22 all painted and reviewed** (14–22 in PR #11). **Batch 23 awaits painting** |
+| Art prompts | `art/PROMPTS-BATCH1.md` through `BATCH23.md` (23 Purandar 1648: session 25; 22 the Khanderi/Sangamner Durgs: session 24) | **Batches 1–23 all painted and reviewed** (14–23 in PR #11). No art is outstanding |
 | Art (painted) | `art/source/cards/`, `art/source/battlefields/` | Batch 1 complete: 20 of 20 cards, 3 of 3 battlefields (`torna`, `pratapgad`, `maval` — Pon painted `maval` 25 Nov 2026, same session) |
 | Sound | — | none yet (icons and favicon drawn in code) |
 
@@ -215,6 +214,5 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 ## Next three things
 1. Pon: merge PR #11 (art batches 14–21, chapters 12 and 15–21, prompt sheets 16–22); play Tiruvadi → Khanderi →
    Sangamner → Raigad from the campaign map; answer Q-09 (campaign packs and ads).
-2. Pon: paint batch 23 (Fateh Khan, the 1648 Purandar battlefield, optional camp tile); play Purandar 1648;
-   optionally repaint `durg_umrani_ring` crisper.
+2. Pon: play Purandar 1648; optionally repaint `durg_umrani_ring` crisper.
 3. Claude: Phase 1 step 9 (YUDDH scaffolding removal); the Gate 1 checklist; Acts II–IV VERIFY research.

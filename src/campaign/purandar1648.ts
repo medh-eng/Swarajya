@@ -7,7 +7,7 @@
    Pasalkar's death, Kavji at Shirwal, Fateh Khan's camp at Belsar, the release date (#36).
    No numbers (D-04). The month of the fight is not known, so no season is set.
    The first defence in the campaign: hold the twin-hill fort, then (in history) the sally.
-   Battlefield: the 1665 Purandar painting until art batch 23's `purandar1648` is painted.
+   Battlefield: `purandar1648` (art batch 23, painted).
    ============================================================ */
 import { newGame } from '../engine/rules';
 import { decksOf } from '../data';
@@ -21,13 +21,13 @@ export const PURANDAR_1648: Scenario = {
   title: 'Purandar, 1648',
   place: 'Purandar fort, south-east of Pune',
   year: '1648',
-  battlefield: 'purandar',
+  battlefield: 'purandar1648',
   briefing: 'Bijapur has struck back. Far away in the Karnatak, the Raje\'s father Shahaji has been arrested on the sultan\'s orders, and now a Bijapur army under Fateh Khan has marched against the young Raje himself. It has come up to Purandar and laid siege to the fort. The forts the Raje has gathered are few and new. Hold Purandar, and wait for the moment to strike back.',
   objective: `Hold Purandar for ${PURANDAR1648_HOLD} turns. Keep your Durg standing; the fort's walls help while they are yours.`,
   heroCard: 'sw_shivaji',
   defeatCard: 'as_fateh_khan',
   enemyName: 'Fateh Khan',
-  durgArt: ['durg_purandar', 'durg_bijapur_camp'],
+  durgArt: ['durg_purandar', 'durg_fateh_khan_camp'],
   winText: () => 'Purandar holds. In history the defenders sallied out from the fort and beat Fateh Khan\'s army, and he fell back routed. Shahaji was set free in 1649, on terms. Read the History note.',
   loseText: 'The fort falls before its time. History went the other way: the defenders held and struck back. Play it again.',
   goLabel: 'Man the walls',

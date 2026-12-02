@@ -130,8 +130,8 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [x] `ch02_purandar1648` built (session 25).
 
 ## Session 25 (1 Dec 2026): batch 22 merged; chapter 2 Purandar 1648 built; art batch 23 written
-- [ ] **Pon: paint `art/PROMPTS-BATCH23.md`**: `as_fateh_khan` (portrait), battlefield `purandar1648`, optional `durg_fateh_khan_camp`.
-- [ ] Claude, when batch 23 is in: set `battlefield: 'purandar1648'` in `src/campaign/purandar1648.ts` (and `durgArt` if the optional tile is painted).
+- [x] **Pon painted `art/PROMPTS-BATCH23.md`** (PR #15, session 26): Fateh Khan, battlefield `purandar1648`, camp tile; all registered.
+- [x] Chapter switched to `purandar1648` and `durg_fateh_khan_camp` (session 26).
 - [ ] Pon: play Torna → **Purandar, 1648** → Jaoli from the campaign map.
 - [ ] Claude next: the rest of Phase 1 step 9 (YUDDH scaffolding removal); CONTESTED #35; Acts II–IV VERIFY research pass.
 
