@@ -1366,3 +1366,9 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   first-move bot lost on turn 9 (the fort fell) → DEFEAT with Fateh Khan's card (drawn placeholder until batch 23), the
   lose text, "Fight again" / "Title screen"; zero console errors. Checks: `npm test` 252 passed (golden, check-refs),
   `tsc`, build.
+
+## 2 Dec 2026 · session 26 · Claude · batch 23 reviewed and wired
+- PR #15 (batch 23: `as_fateh_khan` 1500x2100, `purandar1648` 2560x1440, `durg_fateh_khan_camp` 1536²) checked against
+  `art/PROMPTS-BATCH23.md`: all fit (green Adilshahi palette on Bijapur only; plain saffron pennant on the fort; no deaths).
+  Fast-forwarded into `art/prompts-14-15`. `purandar1648.ts` now uses battlefield `purandar1648` and `durg_fateh_khan_camp`.
+  Checks: `npm test` 252 passed, `tsc`, build; browser check of the dealt screen shows the new ground and tile.
