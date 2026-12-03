@@ -20,10 +20,9 @@ import {
 } from '../../engine';
 import { mirrorAction, syncHash, isYuddhRules, frontCap, isKhind, isNight } from '../../engine';
 import type { NetMsg } from '../net/link';
-import { FIRST_THRONE_SCENARIO } from '../../campaign/firstThrone';
+import { TORNA } from '../../campaign/torna';
 import type { Scenario } from '../../campaign/scenario';
 import type { BhetOutcome } from '../../engine/bhet';
-import { markTutorialDone } from '../../campaign/tutorial';
 import { battlesWon, empireOfBattle, markBattleWon } from '../../campaign/campaign';
 import { EMPIRES as RENOWN_EMPIRES, standing, type Gain } from '../../meta/standing';
 import { foeLevel, foeMode, nextFoeMode, setFoeMode, veteranFoe } from '../../campaign/difficulty';
@@ -128,7 +127,7 @@ function snapshot(st: GameState): Snap {
 /** where the pause menu and the end screen can lead: the campaign map (if the battle came from there) and the title */
 export interface BattleNav { map?: () => void; title: () => void; /** duel: back to choosing factions */ setup?: () => void }
 
-export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST_THRONE_SCENARIO, next?: () => void, nav?: BattleNav, bhetOutcome?: BhetOutcome): Scene {
+export function battleScene(stage: Stage, exit: () => void, sc: Scenario = TORNA, next?: () => void, nav?: BattleNav, bhetOutcome?: BhetOutcome): Scene {
   const s: Scene = new Container();
   let L = battleLayout(view);
   let st: GameState;
@@ -1894,7 +1893,6 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
       style: { fontFamily: FONT_STORY, fontWeight: '500', fontSize: Math.round(30 * (ph ? 1.1 : L.ui)), fontStyle: 'italic', fill: INK.creamBright, align: 'center', wordWrap: true, wordWrapWidth: W - (ph ? 260 : 200) }
     });
     sub.anchor.set(0.5); sub.position.set(W / 2, ph ? 442 : 775);
-    if (won && sc.coached) markTutorialDone();
     if (!yashDone) {
       yashDone = true;
       const emp = empireOfBattle(sc.id);
@@ -2059,7 +2057,7 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
     scenario places on the board before the first turn (a preset fort or killedar that is in
     neither deck, e.g. Sangramdurg at Chakan — found in the session 13 playtest), and scripted
     reinforcements (Vani's Topkhana drew its placeholder — session 18 playtest) */
-export function battleArt(sc: Scenario = FIRST_THRONE_SCENARIO): string[] {
+export function battleArt(sc: Scenario = TORNA): string[] {
   let placed: string[] = [];
   try {
     const st = sc.game(1);
@@ -2069,7 +2067,7 @@ export function battleArt(sc: Scenario = FIRST_THRONE_SCENARIO): string[] {
 }
 
 /** preload the battlefield and paintings so the board never appears without them */
-export async function preloadBattle(sc: Scenario = FIRST_THRONE_SCENARIO): Promise<void> {
+export async function preloadBattle(sc: Scenario = TORNA): Promise<void> {
   await orTimeout(Promise.all([loadBattlefield(sc.battlefield), loadArt(battleArt(sc))]), 20000);
 }
 

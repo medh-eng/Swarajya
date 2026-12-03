@@ -1386,3 +1386,12 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   VERIFY. C-1677-VENKOJI: Venkoji attacked about 25 Nov and was beaten (Sarkar + Sabhasad); commander and place disputed (new
   CONTESTED #39: Shantaji vs Hambirrao); year and date VERIFY. C-1670-VANI: Prataprao Gujar still only in Wikipedia copies and a
   popular essay: stays VERIFY. **Blocked:** two WebFetch calls (Sarkar djvu/227 and /226) hit an unanswered permission request.
+
+## 3 Dec 2026 · session 27 · Claude · step 9 finished, research recorded
+- **Research recorded:** Sarkar pp. 370-371 and p. 207 re-read (Waligonda-puram; Shantaji beaten first then rallied; no Maratha commander at Vani);
+  CONTESTED #39 addendum. Oxenden at the 1674 coronation upgraded to HISTORY on two sources (W-SARKAR-CORONATION, W-ENGREC-INTRO; PEOPLE row
+  updated). Sher Khan's French support stays VERIFY (one blog). Mahuli 1670 date still conflicting: stays VERIFY. check-refs OK.
+- **Step 9:** deleted the 19 YUDDH chapter scenario files, `tutorial.ts`, `firstThrone.ts` and `scenes/title.ts`; `campaign.ts` keeps only the
+  Swarajya campaign (`CAMPAIGNS = [SWARAJYA]`, `empireOfBattle` returns undefined as before); `battle.ts` defaults to `TORNA`. Tests rewritten:
+  `search` (search AI on Torna and Purandar 1648, still beats the normal AI above 65%), `seleucid` (campaign test is now a Swarajya chain
+  check), `standing`. Card pool, decks.json and duel code kept (duel uses them). Checks: 252 tests, tsc, build. Playtest: campaign map, Purandar 1648 briefing and dealt board (Hasham on the Yudhbhumi, new ground) all render; the full-chapter run was cut off by the 290 s limit, so no end-screen check this session.

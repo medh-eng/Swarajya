@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Standing, LADDER, rankOf, yashFor } from '../src/meta/standing';
 import { Meta, type Store } from '../src/meta/progress';
-import { CAMPAIGNS, empireOfBattle } from '../src/campaign/campaign';
-import { EMPIRES } from '../src/meta/standing';
+import { empireOfBattle } from '../src/campaign/campaign';
 
 const mem = (): Store => { const m = new Map<string, string>(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); } }; };
 
@@ -42,10 +41,8 @@ describe('rank and renown', () => {
     new Standing(store, new Meta(store)).record('chola', true, true, true);
     expect(new Standing(store, new Meta(store)).of('chola').vetWins).toBe(1);
   });
-  it('every campaign has an empire entry and the coached tutorial belongs to none', () => {
-    CAMPAIGNS.forEach(c => expect(EMPIRES[c.id], c.id).toBeDefined());
-    expect(empireOfBattle('tutorial')).toBeUndefined();
-    expect(empireOfBattle('kadaram')).toBe('chola');
-    expect(empireOfBattle('first_throne')).toBe('maurya');
+  it('Swarajya battles count for no empire ladder (the ladder is YUDDH scaffolding, D-17)', () => {
+    expect(empireOfBattle('ch01_torna')).toBeUndefined();
+    expect(empireOfBattle('ch02_purandar1648')).toBeUndefined();
   });
 });

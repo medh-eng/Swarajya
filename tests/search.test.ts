@@ -3,8 +3,12 @@
 import { describe, expect, it } from 'vitest';
 import { actionObservers, aiTurn, type GameState } from '../src/engine';
 import { planTurn } from '../src/engine/search';
-import { firstThroneGame } from '../src/campaign/firstThrone';
-import { indusLineGame } from '../src/campaign/indusLine';
+import { TORNA } from '../src/campaign/torna';
+import { PURANDAR_1648 } from '../src/campaign/purandar1648';
+
+/** the search AI is tested on two real Swarajya chapters (one 'capture', one 'survive') */
+const tornaGame = (seed: number): GameState => TORNA.game(seed);
+const purandarGame = (seed: number): GameState => PURANDAR_1648.game(seed);
 
 const snapshot = (st: GameState): string => { const { rng: _r, ...rest } = st; return JSON.stringify(rest); };
 
@@ -19,7 +23,7 @@ function play(mk: (s: number) => GameState, seed: number, p0: 'normal' | 'search
 describe('search AI', () => {
   it('beats the heuristic AI on both sides of the board', () => {
     let score = 0, games = 0;
-    for (const mk of [firstThroneGame, indusLineGame]) {
+    for (const mk of [tornaGame, purandarGame]) {
       for (let s = 0; s < 24; s++) {
         const seed = 9100 + s * 61;
         if (play(mk, seed, 'search', 'normal').winner === 0) score++;
@@ -32,7 +36,7 @@ describe('search AI', () => {
   }, 120_000);
 
   it('planning leaves the real game untouched and silent', () => {
-    const st = firstThroneGame(4242);
+    const st = tornaGame(4242);
     for (let i = 0; i < 5; i++) aiTurn(st, st.active, 'normal');     // reach a mid-game position
     let calls = 0;
     const obs = () => { calls++; };
@@ -46,13 +50,13 @@ describe('search AI', () => {
   });
 
   it('is repeatable: the same position gives the same plan', () => {
-    const st = indusLineGame(777);
+    const st = purandarGame(777);
     for (let i = 0; i < 6; i++) aiTurn(st, st.active, 'normal');
     expect(JSON.stringify(planTurn(st, st.active))).toBe(JSON.stringify(planTurn(st, st.active)));
   });
 
   it('does not use what it cannot see: swapping the enemy hand with its deck changes nothing', () => {
-    const st = firstThroneGame(1313);
+    const st = tornaGame(1313);
     for (let i = 0; i < 7; i++) aiTurn(st, st.active, 'normal');
     const me = st.active, op = st.players[1 - me];
     const plan = JSON.stringify(planTurn(st, me));
@@ -64,6 +68,6 @@ describe('search AI', () => {
   });
 
   it('plays whole games to a finish, mirror match', () => {
-    for (let s = 0; s < 4; s++) expect(play(firstThroneGame, 31 + s, 'search', 'search').over).toBe(true);
+    for (let s = 0; s < 4; s++) expect(play(tornaGame, 31 + s, 'search', 'search').over).toBe(true);
   });
 });

@@ -134,13 +134,13 @@ Still open from Phase 0: research item 6 (Act I VERIFY gaps) — moved to the re
 - [x] `docs/GATE1.md` written: Pon's checklist for the vertical slice.
 - [x] Research: Jawhar/Ramnagar (June 1672, Sarkar only: print the year), 1670 forts (Purandar, Kalyan-Bhiwandi dated), Venkoji's attack (CONTESTED #39), Vani/Prataprao (still VERIFY).
 - [ ] Pon: work through `docs/GATE1.md` on phone and desktop; say go or fix.
-- [ ] Claude: rest of step 9 (see below: rewrite `seleucid`, `search`, `standing`, `duelBalance` tests first, then delete the YUDDH chapters, `CAMPAIGNS`, card pool); two WebFetch pages (Sarkar djvu/227, /371) were blocked while Pon was away: re-fetch for Vani and the Venkoji year.
+- [x] Claude: step 9 chapter removal done 3 Dec (session 27): see LOG. Only the YUDDH card pool, decks and duel code remain (the duel needs them). Two WebFetch pages (Sarkar djvu/227, /371) were blocked while Pon was away: re-fetch for Vani and the Venkoji year.
 
 ## Session 25 (1 Dec 2026): batch 22 merged; chapter 2 Purandar 1648 built; art batch 23 written
 - [x] **Pon painted `art/PROMPTS-BATCH23.md`** (PR #15, session 26): Fateh Khan, battlefield `purandar1648`, camp tile; all registered.
 - [x] Chapter switched to `purandar1648` and `durg_fateh_khan_camp` (session 26).
 - [ ] Pon: play Torna → **Purandar, 1648** → Jaoli from the campaign map.
-- [ ] Claude next: the rest of Phase 1 step 9 (YUDDH scaffolding removal); CONTESTED #35; Acts II–IV VERIFY research pass.
+- [ ] Claude next: CONTESTED #35; Acts II–IV VERIFY research pass (Mahuli 1670 date, Prataprao at Vani still open).
 
 ## Session 22 (1 Dec 2026): batches 16 and 18 reviewed; chapters 18 and 19 built; art batch 19 written
 - [x] Batches 16 and 18 reviewed: all 12 cards and both battlefields fit their sheets and the dignity rules.
@@ -275,8 +275,11 @@ Every step: engine code behind `isSwarajyaRules`, an AI value, a rules test, a g
        Devanagari glyphs. Every Marathi string is flagged `unreviewed — see src/i18n.ts` pending Q-05.
        Real playtest: title, campaign map, and tutorial briefing verified correct in Marathi (no missing
        glyphs, correct word-wrap); the Bhet scene uses the identical pattern but wasn't reached live.
-9. [~] Remove the YUDDH scaffolding that Swarajya no longer needs (D-17) — **partly done, 25 Nov 2026
-       session 8; scope found larger than first scoped, see below.**
+9. [x] Remove the YUDDH scaffolding that Swarajya no longer needs (D-17) — **done 3 Dec 2026, session 27:** the 19 YUDDH chapter
+       files, `tutorial.ts`, `firstThrone.ts`, the old `scenes/title.ts` and the five YUDDH campaigns are deleted; `CAMPAIGNS` is now
+       `[SWARAJYA]`; `empireOfBattle` returns undefined; `seleucid`, `search`, `standing` tests rewritten on Swarajya chapters.
+       **Kept on purpose:** the YUDDH card pool, `decks.json` entries and `duel.json`/`duel.ts` (the pass-and-play Duel and
+       `duelBalance.test.ts` use them; Phase 4 decides). Earlier notes follow.
        **Done:** `tests/swarajya.test.ts`'s ruleset-equivalence test no longer depends on
        `src/campaign/duel.ts`'s `FACTIONS`/`duelGame` — it now builds its own decks straight from the
        "classic" 50 cards (`src/data/cards.json`'s `_about`: "the golden test replays them; do not

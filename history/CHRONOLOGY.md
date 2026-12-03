@@ -407,7 +407,7 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 ### C-1670-VANI · Vani–Dindori
 - **Date:** October 1670: 17 October in some references; the night of 16 October in another; Sarkar says only "late in the month"
 - **Event:** Prince Muazzam sent Daud Khan to intercept the Maratha army returning with the Surat plunder. They met between Vani and Dindori (Nashik district). Ikhlas Khan charged ahead without waiting for Daud Khan and was wounded; Daud Khan came up, drove the Marathas back with his artillery and rescued him (Sarkar p. 207). The Marathas got away with the plunder, and Daud Khan's force fell back to Nashik for a month. The eyewitness account is the *Dilkasha* of Bhimsen.
-- **Basis:** HISTORY. VERIFY (not to print yet): Prataprao Gujar's command at Vani (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI and the mdwiki infobox name him; not named in Sarkar's p. 207, which was read in session 17. **Session 26 search (2 Dec 2026):** still only Wikipedia copies and one popular essay (eSamskriti), none citing a period source; stays VERIFY, `sw_prataprao` stays out of this chapter; not yet seen in Takakhav); that Ikhlas Khan's men charged before putting on their armour (one weak source).
+- **Basis:** HISTORY. VERIFY (not to print yet): Prataprao Gujar's command at Vani (W-VANI-BHARATPEDIA, W-ESAM-PRATAP-VANI and the mdwiki infobox name him; not named in Sarkar's p. 207, which was read in session 17 and **re-read 3 Dec 2026 (session 27): it names no Maratha commander at all, only "the Marathas"; the Mughal officers named are Daud Khan, Ikhlas Khan and Mir Abdul Mabud, the artillery darogha**. **Session 26 search (2 Dec 2026):** still only Wikipedia copies and one popular essay (eSamskriti), none citing a period source; stays VERIFY, `sw_prataprao` stays out of this chapter; not yet seen in Takakhav); that Ikhlas Khan's men charged before putting on their armour (one weak source).
 - **Refs:** W-SARKAR-VANI, W-SARKAR-VANI-207, W-ESAM-PRATAP, W-VANI, W-VANI-BHARATPEDIA, W-SAHASA-SURAT2
 - **Game:** `ch14_vani` (built session 18: raid, Daud Khan arrives on turn 4); cards `mg_daud_khan`, `mg_ikhlas_khan`, `mg_toradar` (generic), `sw_chauth`; `sw_prataprao` (painted, art batch 13) is kept out of this chapter while his Vani command is VERIFY
 
@@ -448,9 +448,9 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 
 ### C-1674-CORONATION · Rajyabhishek at Raigad
 - **Date:** 6 June 1674 (Jyeshtha Shuddha Trayodashi, Shaka 1596; one older account gives 5 June)
-- **Event:** Shivaji was crowned at Raigad by Gaga Bhatt of Varanasi with Vedic rites, taking the titles Chhatrapati and Shakakarta. The council of eight ministers (Ashta Pradhan) was formalised, new coins (the copper shivrai and the gold hon) were struck, and a new era, the Rajyabhishek era, was proclaimed. A dictionary of Sanskrit terms for Persian administrative words (Rajyavyavahar Kosh) was compiled. An English embassy under Henry Oxenden attended.
+- **Event:** Shivaji was crowned at Raigad by Gaga Bhatt of Varanasi with Vedic rites, taking the titles Chhatrapati and Shakakarta. The council of eight ministers (Ashta Pradhan) was formalised, new coins (the copper shivrai and the gold hon) were struck, and a new era, the Rajyabhishek era, was proclaimed. A dictionary of Sanskrit terms for Persian administrative words (Rajyavyavahar Kosh) was compiled. An English embassy under Henry Oxenden attended (Sarkar, from the Surat and Bombay factory records).
 - **Basis:** HISTORY. (Gaga Bhatt's genealogy linking the Bhonsles to the Sisodias, and why the coronation was delayed, are matters of historiographical debate: CONTESTED.md #12.)
-- **Refs:** W-HISTFILES-CORONATION, W-ASHTA, W-SHIVAJI, W-SABRANG, W-MEDIUM-1674, W-ORGANISER (Oxenden: VERIFY in Factory Records)
+- **Refs:** W-HISTFILES-CORONATION, W-ASHTA, W-SHIVAJI, W-SABRANG, W-MEDIUM-1674, W-ORGANISER, W-SARKAR-CORONATION, W-ENGREC-INTRO (Oxenden at Raigad: two independent readings of the Factory Records; Sarkar spells him Oxinden)
 - **Game:** interlude `ch18_rajyabhishek` (no battle); unlocks `sw_chhatrapati` and the Ashta Pradhan set
 
 ### C-1674-JIJABAI · Death of Jijabai
@@ -502,7 +502,7 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 
 ### C-1677-TIRUVADI · Tiruvadi
 - **Date:** 26 June 1677
-- **Event:** The Bijapur commander Sher Khan Lodi was defeated near Tiruvadi and put to flight. (A blog says he had the support of the French at Pondicherry: VERIFY.) Sarkar, from the Madras factory letters, gives the shape of it: Shivaji had laid siege to Vellore in mid-May; on the night of 26 June Sher Khan tried to slip away from the fort of Tiruvadi (west of Cuddalore) towards the coast; the Maratha horse found out, gave chase and drove him into a wood on the road, where a body of his horsemen held up the pursuers for a time; when the moon set he got away south with part of his cavalry and his elephants, still pursued. Tiruvadi fort held out under his father-in-law, and about the middle of July Shivaji came there in person to finish it. (That Sher Khan surrendered on 5 July: W-SOUTH only, VERIFY.)
+- **Event:** The Bijapur commander Sher Khan Lodi was defeated near Tiruvadi and put to flight. (One blog says he had the support of the French at Pondicherry; no second source found 3 Dec 2026, so it stays VERIFY and is not used.) Sarkar, from the Madras factory letters, gives the shape of it: Shivaji had laid siege to Vellore in mid-May; on the night of 26 June Sher Khan tried to slip away from the fort of Tiruvadi (west of Cuddalore) towards the coast; the Maratha horse found out, gave chase and drove him into a wood on the road, where a body of his horsemen held up the pursuers for a time; when the moon set he got away south with part of his cavalry and his elephants, still pursued. Tiruvadi fort held out under his father-in-law, and about the middle of July Shivaji came there in person to finish it. (That Sher Khan surrendered on 5 July: W-SOUTH only, VERIFY.)
 - **Basis:** HISTORY (date and outcome: W-SOUTH, W-SAHASA-SOUTH, W-SARKAR-TIRUVADI; the night chase and Shivaji's coming in July: W-SARKAR-TIRUVADI, which cites two letters from Shivaji's camp in the Fort St. George records). No numbers (D-04).
 - **Refs:** W-SOUTH, W-SAHASA-SOUTH, W-SARKAR-TIRUVADI
 - **Game:** `ch19_tiruvadi` (a night pursuit, `deadline`); card `as_sher_khan_lodi`
@@ -515,11 +515,11 @@ Dates: the Government of Maharashtra and most references give Julian-calendar da
 - **Game:** interlude text
 
 ### C-1677-VENKOJI · The brothers' quarrel
-- **Date:** 1677; the attack came about 25 November (Sarkar; the year is not printed beside it, but his notes cite Madras records of October 1677 and a Bombay letter of 16 January 1678)
-- **Event:** Shivaji met his half-brother Venkoji (Ekoji), ruler of Thanjavur, and demanded a share of their father's lands; Venkoji refused. Venkoji later crossed the Kollidam and attacked the Maratha viceroy's army; he was beaten and made peace through the mediation of Raghunath Narayan Hanumante.
-- **Basis:** HISTORY (that Venkoji attacked and was beaten, then made peace: Sarkar's main text, and Sabhasad as quoted in Sarkar's note: two independent accounts) · CONTESTED (who commanded the Maratha side, and the place: CONTESTED #39) · VERIFY (the exact battle date and the year of the attack)
+- **Date:** about 25 November 1677 (Sarkar, citing a Madras factory letter of late November 1677; the page's running header says 1678 because the chapter page straddles the year)
+- **Event:** Shivaji met his half-brother Venkoji (Ekoji), ruler of Thanjavur, and demanded a share of their father's lands; Venkoji refused. Venkoji later crossed the Kollidam and attacked the Maratha viceroy's army; the Marathas were first beaten, then rallied that night, caught the Thanjavur troops resting and took many horses, and Venkoji made peace through the mediation of Raghunath Narayan Hanumante.
+- **Basis:** HISTORY (that Venkoji attacked and was beaten, then made peace: Sarkar's main text, and Sabhasad as quoted in Sarkar's note: two independent accounts) · HISTORY (place: Waligonda-puram, named by the Shivadigvijay and the Chitnis bakhar, as Sarkar notes; year 1677 from the Madras letter) · CONTESTED (who commanded the Maratha side: CONTESTED #39) · VERIFY (the exact day)
 - **Refs:** W-ESAM-PART3, W-VEDANTU-SOUTH (weak), W-SARKAR-VYANKOJI
-- **Game:** History note only; no card or text names the commander or the date (session 26 research: the commander is disputed, so it stays out)
+- **Game:** History note only; no card or text names the commander or the date (sessions 26-27 research: the commander is disputed, so it stays out; the place and "late 1677" may be printed)
 
 ### C-1678-SAMBHAJI · Sambhaji goes over to Diler Khan
 - **Date:** 13 December 1678 (escape); Bhupalgad fell 2 April 1679; back about a year later

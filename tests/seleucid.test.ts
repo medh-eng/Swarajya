@@ -2,8 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { CARDS, applyAction, canMove, dharmaOf, findUnit, newGame, type Unit } from '../src/engine';
 import { PENDING_CARDS, decksOf, expandDeck } from '../src/data';
-import { INDUS_LINE_SCENARIO } from '../src/campaign/indusLine';
-import { CAMPAIGNS, MAURYA_CAMPAIGN, scenarioById } from '../src/campaign/campaign';
+import { SWARAJYA_CAMPAIGN, CAMPAIGNS, scenarioById } from '../src/campaign/campaign';
 
 const mkYuddh = () => newGame({
   player: { empire: 'maurya', deck: ['n_padati'], faction: 'Maurya' },
@@ -140,14 +139,13 @@ describe('data files', () => {
   it('cards waiting for art are not loaded by the engine', () => {
     for (const c of PENDING_CARDS) expect(CARDS[c.id], c.id).toBeUndefined();
   });
-  it('the campaign runs Training Ground → First Throne → Indus Line', () => {
-    expect(MAURYA_CAMPAIGN.map(n => n.scenario.id)).toEqual(['training_ground', 'first_throne', 'indus_line', 'kalinga']);
-    expect(MAURYA_CAMPAIGN[0].scenario.nextId).toBe('first_throne');
-    expect(MAURYA_CAMPAIGN[1].scenario.nextId).toBe('indus_line');
-    expect(INDUS_LINE_SCENARIO.nextId).toBe('kalinga');
-    expect(scenarioById('kalinga')!.nextId).toBe('digvijaya');
-    expect(CAMPAIGNS.map(c => c.id)).toEqual(['maurya', 'gupta', 'chalukya', 'chola', 'rajput']);
-    expect(scenarioById('digvijaya')).toBeDefined();
-    expect(scenarioById('golden_age')).toBeDefined();
+  it('the Swarajya campaign is a chain: each chapter leads to the next one that exists', () => {
+    const ids = SWARAJYA_CAMPAIGN.map(n => n.scenario.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    SWARAJYA_CAMPAIGN.forEach(n => {
+      if (n.scenario.nextId) expect(scenarioById(n.scenario.nextId), `${n.scenario.id} -> ${n.scenario.nextId}`).toBeDefined();
+      expect(scenarioById(n.scenario.id)).toBe(n.scenario);
+    });
+    expect(CAMPAIGNS.map(c => c.id)).toEqual(['swarajya']);
   });
 });

@@ -46,7 +46,7 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 - [x] Step 8 (campaign map v1 confirmed on the existing shared `campaignScene`; Marathi strings for the
       slice via new `src/i18n.ts` + `localizeScenario`/`localizeCampaign`; `hasDevanagari`/`fontFor` font
       fix; 25 Nov 2026 session 8) — generic battle chrome stays English pending the later reviewed pass
-- [~] Step 9 (remove YUDDH scaffolding Swarajya no longer needs) — partly done, 25 Nov 2026 session 8:
+- [x] Step 9 (remove YUDDH scaffolding Swarajya no longer needs) — chapters, campaigns and tests done 3 Dec 2026 session 27 (card pool and duel kept for Phase 4); earlier note, session 8:
       `tests/swarajya.test.ts` no longer needs `src/campaign/duel.ts`'s YUDDH factions (rebuilt on the
       permanent "classic" 50 cards instead). The larger removal (19 chapter files, `CAMPAIGNS`, the
       `"yuddh"` card pool, `duel.json`'s YUDDH factions) is load-bearing for four other test files

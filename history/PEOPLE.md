@@ -99,7 +99,7 @@ as **two different people** until a source joins them (TASKS: verify).
 | George Oxenden | President of the English factory, Surat 1664 | C-1664-SURAT | none (`ei_factory_guard` generic) | HISTORY |
 | Henry Revington | English factor at Rajapur; letter of Dec 1659; prisoner 1660–63 | C-1659-AFZAL-MARCH, C-1660-RAJAPUR | none | HISTORY |
 | Narayan Shenvi | English interpreter; letter of Apr 1674 | C-1674-NESARI | none | HISTORY |
-| Henry Oxenden | English envoy at the coronation | C-1674-CORONATION | none | VERIFY |
+| Henry Oxenden | English envoy at the coronation | C-1674-CORONATION | none | HISTORY |
 | Abul Hasan Qutb Shah | Sultan of Golconda; ally 1677 | C-1677-GOLCONDA | none | HISTORY |
 | Madanna, Akkanna | Golconda ministers | C-1677-GOLCONDA | `gk_madanna` | HISTORY |
 | Venkoji (Ekoji) Bhonsle | Half-brother; ruler of Thanjavur | C-1677-VENKOJI | none | HISTORY |

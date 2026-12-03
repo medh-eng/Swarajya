@@ -29,7 +29,7 @@ Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (
 ## Start here (next session)
 1. Read this file, `TASKS.md` ("Phase 2" and "Phase 3"), the last three `LOG.md` entries, then `CLAUDE.md`.
 2. `npm ci`, then `npm test`, `npx tsc --noEmit`, `npm run build`: all must pass before you change anything.
-3. Next Claude work: the load-bearing rest of Phase 1 step 9 (19 YUDDH chapter files, `CAMPAIGNS`, the YUDDH card pool, duel factions: needs the four tests rewritten first, see TASKS step 9); CONTESTED #35 and #39; more VERIFY research (Prataprao at Vani, Mahuli June 1670, Sher Khan Lodi and the French, Oxenden).
+3. Next Claude work: the last of Phase 1 step 9 (the YUDDH card pool and duel factions stay until the Phase 4 duel decision; see TASKS step 9); CONTESTED #35 and #39; more VERIFY research (Prataprao at Vani, Mahuli June 1670, Sher Khan Lodi and the French, Oxenden).
 4. Before adding a scenario: `heroCard`, `defeatCard` and a campaign node's `face` must be ids in
    `src/data/cards.json` (not only the draft), or `cardFace()` throws when the screen opens. A card ported from the
    draft must be removed from `data/cards.draft.json` (check-refs fails on a duplicate id).
@@ -37,8 +37,7 @@ Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (
    then `window.__yuddhCampaignReveal(id)` and `window.__yuddhCampaign()` for the node's screen position (LOG.md
    sessions 16–18; script pattern in `/tmp/pt/ch.cjs` (LOG session 18) style, playwright-core + system Chrome). A full chapter
    takes 15–25 minutes under swiftshader; run it in the background.
-6. Loose ends: the rest of Phase 1 step 9
-   (YUDDH scaffolding removal; read TASKS.md first); the briefing's place line overlaps the History/Foe buttons at
+6. Loose ends: the YUDDH card pool and duel code (kept on purpose, D-17); the briefing's place line overlaps the History/Foe buttons at
    phone width. YUDDH reference clone: `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/medh-eng/yuddh`.
 
 ## What exists
@@ -186,7 +185,7 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 | D-30 | **Kondhana and Vani (session 18):** Tanaji starts on the Yudhbhumi (with him in the deck, Udaybhan's Raksha wall made it 1–15%); Vani's Prataprao stays out until a second good source; Ikhlas Khan opens on the field and Daud Khan arrives on turn 4 by script; Purandar leads to Kondhana until Agra exists. | 30 Nov 2026 |
 | D-33 | **Agra as a puzzle of the watch (session 21):** the escape is won by wearing down the guards' searching with the baskets (the sources' feigned illness and baskets), not by moving a token across the board; no fight is played and nobody is shown killed (guards "seize"). Hiroji (`decoy`) and Madari (Raksha) are TRADITION cards and the History note says so. Two solutions, proved in a test; not balance-simulated. | 1 Dec 2026 |
 | D-26 | **Umberkhind without the Bhet:** the draft's Rai Bagan Bhet is not built. Her advice to ask for terms comes at the end, so it is the win text and the History note. The column starts in a Khind of 2 and the player's Khind Ambush strikes each unit that advances. | 28 Nov 2026 |
-| D-17 | Phase 0 keeps YUDDH's content code (`src/campaign/*`, YUDDH cards and duel factions in `src/data/*.json`) as **scaffolding** so the battle screen, duel and tests keep compiling. It is not reachable from the game (the title is a placeholder). Phase 1 replaces it piece by piece with Swarajya content and deletes what is left. YUDDH's art is not copied (`src/assets/card-art.json` is empty, so cards draw their placeholder frame). | 24 Nov 2026 |
+| D-17 | (3 Dec 2026: the YUDDH chapter scenarios and campaigns are now deleted; the card pool, decks and duel remain.) Phase 0 keeps YUDDH's content code (`src/campaign/*`, YUDDH cards and duel factions in `src/data/*.json`) as **scaffolding** so the battle screen, duel and tests keep compiling. It is not reachable from the game (the title is a placeholder). Phase 1 replaces it piece by piece with Swarajya content and deletes what is left. YUDDH's art is not copied (`src/assets/card-art.json` is empty, so cards draw their placeholder frame). | 24 Nov 2026 |
 
 
 ## Open decisions (Pon)
