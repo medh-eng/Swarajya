@@ -16,7 +16,7 @@ import { makeButton } from '../ui/button';
 import { makePan, panHints, type Pan } from '../ui/pan';
 import { audio } from '../audio';
 import { loadArt, loadBattlefield, orTimeout } from '../../assets/manifest';
-import { battlesWon, CAMPAIGNS, currentCampaign, type Campaign } from '../../campaign/campaign';
+import { actKicker, battlesWon, CAMPAIGNS, currentCampaign, type Campaign } from '../../campaign/campaign';
 import type { Scenario } from '../../campaign/scenario';
 import { destroyTree, type Scene, type Stage } from '../stage';
 
@@ -194,8 +194,17 @@ export function campaignScene(stage: Stage, go: (sc: Scenario) => void, back: ()
     body.addChild(panHints(pan, { k, cy: box.y + cy }));
     // start at the next unwon battle, or where the player left the strip
     pan.scrollTo(keepOff >= 0 ? keepOff : (firstOpen >= 0 ? nx(firstOpen) - box.w / 2 : 0), false);
-    pan.onScroll(() => { keepOff = pan.offset(); });
+    // the kicker names the act of the battle in the middle of the view (Campaign.acts)
+    const syncKicker = (): void => {
+      if (!cur.acts?.length || kicker.destroyed) return;
+      const mid = pan.offset() + box.w / 2;
+      const i = Math.max(0, Math.min(n - 1, Math.round((mid - offX - padX - cw / 2) / (cw + gap))));
+      const txt = actKicker(cur, i);
+      if (kicker.text !== txt) { kicker.text = txt; kicker.style.fontFamily = fontFor(txt, FONT_TITLE); }
+    };
+    pan.onScroll(() => { keepOff = pan.offset(); syncKicker(); });
     keepOff = pan.offset();
+    syncKicker();
 
     // the empire: one shown, the rest behind "More empires"
     const mkPill = (text: string, on: boolean, chev: boolean, onTap?: () => void): Container => {
