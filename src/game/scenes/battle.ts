@@ -28,6 +28,7 @@ import { battlesWon, empireOfBattle, markBattleWon } from '../../campaign/campai
 import { EMPIRES as RENOWN_EMPIRES, standing, type Gain } from '../../meta/standing';
 import { foeLevel, foeMode, nextFoeMode, setFoeMode, veteranFoe } from '../../campaign/difficulty';
 import { FONT_SERIF, FONT_STORY, INK, FONT_TITLE, FONT_BODY, fontFor } from '../theme';
+import { pick as pickLang } from '../../i18n';
 import { makePan, panBar } from '../ui/pan';
 import { view, type View } from '../view';
 import { audio, type Sfx, type Track } from '../audio';
@@ -518,7 +519,17 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
     const khindLine = (isKhind(st) ? `\nKHIND · THE PASS\n${khindText(frontCap(st))}` : '') + (isNight(st) ? `\nRATRA · NIGHT\n${ratraText(st.nightRaider)}` : '') + (st.objective.type === 'raid' ? `\nRAID · PLUNDER\n${raidText()}` : '') + (st.objective.type === 'escape' ? `\nESCAPE · THE WATCH\n${escapeText()}` : '');
     const t5 = new Text({ text: `${ss.name.toUpperCase()} · ${ss.english.toUpperCase()}\n${ss.rule}${khindLine}`, style: { fontFamily: FONT_BODY, fontSize: Math.round(24 * k), fontWeight: '700', fill: SEASON_TINT[st.season ?? 'sharad'], wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(32 * k) } });
     t2.style.fontSize = L.phone ? 76 : 86;
-    while (t2.width > (L.phone ? W - tx - 24 : W - tx - 40) && +t2.style.fontSize > 48) t2.style.fontSize = +t2.style.fontSize - 2; // long titles step down to fit
+    // Gate 1: on a phone the History and Foe buttons sit top right, level with the place line and the title,
+    // so both stop short of the buttons' left edge (Foe: centre W - 138, 270 wide at ui 0.85) and step down to fit
+    const btnLeft = W - 138 - (270 * 0.85) / 2 - 16;
+    const titleRoom = L.phone ? btnLeft - tx : W - tx - 40;
+    while (t2.width > titleRoom && +t2.style.fontSize > 40) t2.style.fontSize = +t2.style.fontSize - 2; // long titles step down to fit
+    if (L.phone) {
+      while (t1.width > titleRoom && +t1.style.fontSize > 14) {
+        t1.style.fontSize = +t1.style.fontSize - 1;
+        if (+t1.style.letterSpacing > 2) t1.style.letterSpacing = +t1.style.letterSpacing - 1;
+      }
+    }
     t1.position.set(tx, L.phone ? 34 : 260); t2.position.set(tx - 4, L.phone ? 64 : 296);
     // the story text keeps a readable size; if it still does not fit above the button it scrolls
     const goY = H - (L.phone ? 56 : 90);
@@ -1568,7 +1579,7 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
   }
 
   /* ============================================================
-     The coach (tutorial scenarios only): Chanakya explains one thing
+     The coach (tutorial scenarios only): Chanakya (YUDDH) or Jijabai (Swarajya, sc.coach) explains one thing
      at a time. "Tap" steps wait for a tap anywhere; the others wait
      until the player has done what they ask. A pulsing gold frame
      shows where to look.
@@ -1587,33 +1598,50 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
   const koshaBox = (): Box => ({ x: L.rightX - 130, y: L.koshaLabelY - 24, w: 260, h: L.myDiyas.y - L.koshaLabelY + 50 });
   interface CoachStep { text: () => string; tap?: boolean; done?: () => boolean; focus: () => Box[] }
   const mineOnField = () => allUnits(st, 0).length;
+  const sw = sc.coach?.lines === 'swarajya';
   const STEPS: CoachStep[] = [
     { tap: true, focus: () => [durgBox(0), durgBox(1)],
-      text: () => 'Welcome, commander. Your camp is the Durg at the lower left; the enemy border post is at the upper left. Bring its walls down to win.' },
+      text: () => sw
+        ? 'Welcome, Raje. Your camp is the Durg at the lower left; the border post is at the upper left. Bring its walls down to win.'
+        : 'Welcome, commander. Your camp is the Durg at the lower left; the enemy border post is at the upper left. Bring its walls down to win.' },
     { tap: true, focus: () => [koshaBox()],
       text: () => 'Every card costs Kosha: the gold coin in its corner. Your treasury is on the right. It refills each turn and grows by one.' },
     { focus: () => [handBox(), laneBox(L.line.mine)], done: () => mineOnField() > 0,
-      text: () => 'Drag a Padati (foot soldier) from your hand onto YOUR RAJYA, the bottom line.' },
+      text: () => sw
+        ? 'Drag a Hetkari (matchlock man) from your hand onto YOUR RAJYA, the bottom line.'
+        : 'Drag a Padati (foot soldier) from your hand onto YOUR RAJYA, the bottom line.' },
     { focus: () => [handBox()], done: () => coachFlags.selected,
       text: () => L.phone ? 'Tap a card in your hand: its rules appear on the left, the card on the right. Tap it again to put it back.' : 'Point at (or tap) a card in your hand: its rules appear on the left.' },
     { focus: () => [endBox()], done: () => coachFlags.ended >= 1,
-      text: () => 'New soldiers must rest one turn. Press END TURN.' },
+      text: () => sw ? 'New soldiers must rest one turn (only Vega soldiers need no rest). Press END TURN.' : 'New soldiers must rest one turn. Press END TURN.' },
     { focus: () => [laneBox(L.line.front)], done: () => coachFlags.acted > 0 || coachFlags.ended >= 3,
       text: () => st.front.owner === 1
-        ? 'The enemy holds the Yudhbhumi, the middle line. Drag your Padati onto one of them to attack.'
-        : 'Drag your Padati up to the YUDHBHUMI, the middle line. Whoever holds it can strike the enemy Durg.' },
+        ? (sw
+          ? 'The enemy holds the Yudhbhumi, the middle line. Your Hetkari is RANGED: drag it onto an enemy there. It shoots from where it stands and takes no blow back.'
+          : 'The enemy holds the Yudhbhumi, the middle line. Drag your Padati onto one of them to attack.')
+        : (sw
+          ? 'Drag your soldier up to the YUDHBHUMI, the middle line. Whoever holds it can strike the enemy Durg.'
+          : 'Drag your Padati up to the YUDHBHUMI, the middle line. Whoever holds it can strike the enemy Durg.') },
     { focus: () => [endBox()], done: () => coachFlags.ended >= 2,
-      text: () => 'Foot soldiers either advance or attack in a turn, never both. Press END TURN.' },
+      text: () => sw ? 'A soldier either advances or attacks in a turn, never both. Press END TURN.' : 'Foot soldiers either advance or attack in a turn, never both. Press END TURN.' },
     { focus: () => [handBox(), laneBox(L.line.front)], done: () => coachFlags.attacks > 0 || coachFlags.ended >= 5,
-      text: () => hand.some(h => h.cardId === 'n_ashvarohi')
-        ? 'Horsemen can CHARGE: deploy the Ashvarohi, then drag it straight onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.'
-        : 'Attack! Drag a ready unit onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.' },
+      text: () => sw
+        ? (hand.some(h => h.cardId === 'sw_bargir')
+          ? 'The Bargir are horsemen with VEGA: deploy one and it can advance or attack on the same turn. Charge an enemy, or the enemy Durg if you hold the Yudhbhumi.'
+          : 'Attack! Drag a ready soldier onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.')
+        : hand.some(h => h.cardId === 'n_ashvarohi')
+          ? 'Horsemen can CHARGE: deploy the Ashvarohi, then drag it straight onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.'
+          : 'Attack! Drag a ready unit onto an enemy, or onto the enemy Durg if you hold the Yudhbhumi.' },
     { tap: true, focus: () => [laneBox(L.line.enemy)],
       text: () => 'A unit that destroys an enemy and survives is promoted: Veer, then Mahaveer. A badly wounded unit may break and flee, losing its next turn. A Raksha (shield) on the enemy line guards their Durg: break it first.' },
     { tap: true, focus: () => [meterBox(0)],
-      text: () => 'Under your Durg is the Dharma–Kuta meter. Win fair fights to climb toward Dharma; traps, poison and spies pull you toward Kuta. Both ends bring a reward.' },
+      text: () => sw
+        ? 'Under your Durg is the Dharma–Kuta meter. Fair fights and good counsel, like Jijau\'s Counsel in your hand, move you toward Dharma; traps, poison and spies pull you toward Kuta. Both ends bring a reward.'
+        : 'Under your Durg is the Dharma–Kuta meter. Win fair fights to climb toward Dharma; traps, poison and spies pull you toward Kuta. Both ends bring a reward.' },
     { tap: true, focus: () => [],
-      text: () => 'Hold any card, or tap an enemy, to read it in full. The rest is yours, commander. Take the border post!' }
+      text: () => sw
+        ? 'Hold any card, or tap an enemy, to read it in full. The rest is yours, Raje. Take the border post!'
+        : 'Hold any card, or tap an enemy, to read it in full. The rest is yours, commander. Take the border post!' }
   ];
 
   function updateCoach(): void {
@@ -1656,10 +1684,11 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
     }
     const bw = ph ? Math.min(980, L.W - 420) : 1000;
     const box = new Container(); box.eventMode = 'none';
-    const name = new Text({ text: 'CHANAKYA', style: { fontFamily: FONT_TITLE, fontSize: ph ? 26 : 22, fontWeight: '700', letterSpacing: 6, fill: INK.gold } });
+    const coachName = sc.coach ? pickLang(sc.coach.name, sc.coach.nameMr) : 'CHANAKYA';
+    const name = new Text({ text: coachName, style: { fontFamily: fontFor(coachName, FONT_TITLE), fontSize: ph ? 26 : 22, fontWeight: '700', letterSpacing: 6, fill: INK.gold } });
     const t = new Text({ text: step.text(), style: { fontFamily: FONT_BODY, fontSize: ph ? 34 : 30, fontWeight: '700', fill: 0xf8eedc, wordWrap: true, wordWrapWidth: bw - 150, lineHeight: ph ? 40 : 36 } });
     const more = new Text({ text: step.tap ? 'Tap anywhere to continue ›' : '', style: { fontFamily: FONT_BODY, fontSize: ph ? 24 : 20, fontStyle: 'italic', fill: INK.gold } });
-    const portrait = new Sprite(cardFace('m_chanakya')); portrait.scale.set(ph ? 0.2 : 0.18);
+    const portrait = new Sprite(cardFace(sc.coach?.portrait ?? 'm_chanakya')); portrait.scale.set(ph ? 0.2 : 0.18);
     name.position.set(130, 14); t.position.set(130, name.y + name.height + 4); more.position.set(130, t.y + t.height + 6);
     const bh = Math.max(portrait.height + 24, more.y + (step.tap ? more.height : 0) + 16);
     portrait.position.set(16, (bh - portrait.height) / 2);
@@ -2065,7 +2094,7 @@ export function battleArt(sc: Scenario = FIRST_THRONE_SCENARIO): string[] {
     const st = sc.game(1);
     placed = [...st.players.flatMap(p => p.support.map(u => u.cardId)), ...st.front.units.map(u => u.cardId), ...(st.reinforce ?? []).flatMap(w => w.cards)];
   } catch { /* a scenario that cannot be built ahead of time simply preloads its decks */ }
-  return [...new Set([...sc.playerDeck, ...sc.enemyDeck, ...sc.durgArt, sc.heroCard, sc.defeatCard, ...placed, ...(sc.duel ? sc.duel.sides.map(x => x.hero) : [])])];
+  return [...new Set([...sc.playerDeck, ...sc.enemyDeck, ...sc.durgArt, sc.heroCard, sc.defeatCard, ...placed, ...(sc.coach ? [sc.coach.portrait] : []), ...(sc.duel ? sc.duel.sides.map(x => x.hero) : [])])];
 }
 
 /** preload the battlefield and paintings so the board never appears without them */

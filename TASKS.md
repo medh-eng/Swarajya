@@ -43,6 +43,14 @@
 - [x] Name: YUDDH: Swarajya (D-14). Dadoji as teacher (D-15). English edition; Sangamner kept (D-16).
 - [x] Repo `medh-eng/Swarajya` created; Gemini report re-sent and reviewed.
 
+## Session 27 (4 Dec 2026): Gate 1 polish
+- [x] Tutorial coach is Jijabai (name, portrait, Hetkari/Bargir lines); was Chanakya with YUDDH's Padati text.
+- [x] Phone briefing: place line and title no longer run under History/Foe.
+- [x] Campaign map heading follows the act of the battle in view (data/chapters.json acts).
+- [ ] **Pon: merge the session 27 PR, then do the Gate 1 checklist** (`GATE1.md` in the project) on your phone.
+- [ ] Claude next: the rest of Phase 1 step 9 (YUDDH scaffolding removal); CONTESTED #35; Acts II–IV VERIFY research;
+      a season-less briefing for Purandar 1648 (it shows the default "Sharad · Autumn"); Dhuan smoke veil (cosmetic).
+
 ## For Claude: Phase 2 · Act I and II (next; the vertical slice is not yet Gate-1-approved — see Phase 1
 ## step 10 below, which still needs Pon's own playtest. Phase 2 content work can proceed alongside it.)
 Read `docs/PLAN.md`'s Phase 2 section, `docs/DESIGN.md` §3 (new mechanics: Khind, Ganim, Ratra) and §5
@@ -84,8 +92,8 @@ Read `docs/PLAN.md`'s Phase 2 section, `docs/DESIGN.md` §3 (new mechanics: Khin
        - `as_siddi_jauhar` and `as_angrezi_gola` are painted but not in the game: they need a Panhala-siege
          part of ch06 or the grenade effect. Kept in `data/cards.draft.json`.
        - Pavan Khind's balance is a cliff (player deck of 7 gives 0%, 8 gives 57%, 9 gives 97%): recheck at Gate.
-       - The map's Act header still says "ACT I" for the Act II chapters (5, 6).
-       - Phone width: the briefing's place/year line runs under the History button (all chapters).
+       - (done session 27) The map's Act header now follows the act in view.
+       - (done session 27) Phone width: the briefing's place/year line no longer runs under the History button.
        **Chapter 7 (Fifty-six Days at Chakan, 56.7%) built 28 Nov 2026, session 13.** Skill ladder: beginner 6%,
        standard 57%, careful 83%. VERIFY: the Rajput officers' names; Firangoji at Bhupalgad.
        **Chapter 8 (Umberkhind, 56.7%) built 28 Nov 2026, session 14** (Khind Ambush `onEnemyAdvance`; no Bhet, D-26).

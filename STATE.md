@@ -3,11 +3,15 @@
 *Read this first in every session. It is a snapshot, rewritten (not appended) at the end of each
 session. History of changes lives in `LOG.md`.*
 
-**Last updated:** 1 Dec 2026 (session 25) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done** → **Phase 3 done (chapters 12–18 built)** → **Phase 4 content done (chapters 19, 20, 20b, 21 built)** · **every chapter of the campaign is now built** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
+**Last updated:** 4 Dec 2026 (session 27) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done** → **Phase 3 done (chapters 12–18 built)** → **Phase 4 content done (chapters 19, 20, 20b, 21 built)** · **every chapter of the campaign is now built** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
 
 ## In one paragraph
 Swarajya is a KARDS-style card game of Chhatrapati Shivaji Maharaj's life and wars, built on the YUDDH engine
-(ruleset `'swarajya'`). **Session 25 (1 Dec 2026):** Pon's batch 22 (PR #14: `durg_khanderi`, `durg_company_squadron`,
+(ruleset `'swarajya'`). **Session 27 (4 Dec 2026), Gate 1 polish:** all PRs through #16 are merged; the tutorial is
+now coached by Jijabai (`Scenario.coach`; was Chanakya with YUDDH's Padati text); the phone briefing no longer runs
+under History/Foe; the campaign map's heading names the act in view (`Campaign.acts`, from `data/chapters.json`).
+The game is ready for Pon's Gate 1 playtest (`GATE1.md`). Session 26 wired batch 23 (Fateh Khan, `purandar1648`).
+**Session 25 (1 Dec 2026):** Pon's batch 22 (PR #14: `durg_khanderi`, `durg_company_squadron`,
 `durg_sangamner_road`) reviewed against `art/PROMPTS-BATCH22.md`, all three fit, merged into the PR #11 branch; the
 three Durg aliases are removed (`card-art-alias.json` is now empty). **Chapter 2, Purandar 1648, built**
 (`src/campaign/purandar1648.ts`), between Torna and Jaoli: Shahaji is Bijapur's prisoner; Fateh Khan besieges Purandar;
@@ -37,9 +41,8 @@ Tiruvadi 64.3, Khanderi 62.3, Sangamner 51.3). Agra is a puzzle, not simulated (
    then `window.__yuddhCampaignReveal(id)` and `window.__yuddhCampaign()` for the node's screen position (LOG.md
    sessions 16–18; script pattern in `/tmp/pt/ch.cjs` (LOG session 18) style, playwright-core + system Chrome). A full chapter
    takes 15–25 minutes under swiftshader; run it in the background.
-6. Loose ends: the tutorial coach shows Chanakya's portrait (YUDDH scaffolding); the rest of Phase 1 step 9
-   (YUDDH scaffolding removal; read TASKS.md first); the briefing's place line overlaps the History/Foe buttons at
-   phone width. YUDDH reference clone: `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/medh-eng/yuddh`.
+6. Loose ends: the rest of Phase 1 step 9 (YUDDH scaffolding removal; read TASKS.md first); Purandar 1648 shows the
+   default season label; Dhuan units have no visual veil. YUDDH reference clone: `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/medh-eng/yuddh`.
 
 ## What exists
 | Thing | Where | State |
@@ -212,7 +215,6 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 - "Bahlol Khan" at Salher (Mughal) vs the Bijapuri Bahlol Khan: assumed two people.
 
 ## Next three things
-1. Pon: merge PR #11 (art batches 14–21, chapters 12 and 15–21, prompt sheets 16–22); play Tiruvadi → Khanderi →
-   Sangamner → Raigad from the campaign map; answer Q-09 (campaign packs and ads).
-2. Pon: play Purandar 1648; optionally repaint `durg_umrani_ring` crisper.
-3. Claude: Phase 1 step 9 (YUDDH scaffolding removal); the Gate 1 checklist; Acts II–IV VERIFY research.
+1. Pon: merge the session 27 PR; play the Gate 1 checklist (`GATE1.md`) on phone and desktop; say go or fix.
+2. Pon: answer Q-09 (campaign packs and ads) and Q-05 (a Marathi reader).
+3. Claude: Phase 1 step 9 (YUDDH scaffolding removal); CONTESTED #35; Acts II–IV VERIFY research.

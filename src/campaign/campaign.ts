@@ -68,6 +68,20 @@ export interface Campaign {
   nodes: CampaignNode[];
   /** Marathi for `kicker`/`title` (Phase 1 step 8; unreviewed — see src/i18n.ts) */
   mr?: { kicker?: string; title?: string };
+  /** the campaign's acts, each from its first battle on (data/chapters.json's "acts"). When set, the map's
+      kicker names the act of the battle in the middle of the view instead of the fixed `kicker`. */
+  acts?: { from: string; kicker: string; mr?: string }[];
+}
+
+/** the kicker for the battle at `index` in `c.nodes`: its act, or the campaign's own kicker */
+export function actKicker(c: Campaign, index: number): string {
+  if (!c.acts?.length) return c.kicker;
+  let label = c.kicker;
+  for (let i = 0; i <= index && i < c.nodes.length; i++) {
+    const a = c.acts.find(x => x.from === c.nodes[i].scenario.id);
+    if (a) label = a.kicker;
+  }
+  return label;
 }
 
 /** a shallow copy of `c` with its own Marathi text swapped in, and the same done to each node's
@@ -77,6 +91,7 @@ export function localizeCampaign(c: Campaign): Campaign {
     ...c,
     kicker: pick(c.kicker, c.mr?.kicker),
     title: pick(c.title, c.mr?.title),
+    acts: c.acts?.map(a => ({ ...a, kicker: pick(a.kicker, a.mr) })),
     nodes: c.nodes.map(n => ({ ...n, scenario: localizeScenario(n.scenario) }))
   };
 }
@@ -143,7 +158,15 @@ export const SWARAJYA_CAMPAIGN: CampaignNode[] = [
 export const SWARAJYA: Campaign = {
   id: 'swarajya', kicker: 'ACT I · THE REBEL', title: 'Hindavi Swarajya', ground: 'torna', nodes: SWARAJYA_CAMPAIGN,
   // Phase 1 step 8 (TASKS.md), unreviewed — see src/i18n.ts
-  mr: { kicker: 'अंक १ · बंडखोर', title: 'हिंदवी स्वराज्य' }
+  mr: { kicker: 'अंक १ · बंडखोर', title: 'हिंदवी स्वराज्य' },
+  // the five acts of data/chapters.json (tests/scenarios.test.ts keeps them in step); Marathi unreviewed (Q-05)
+  acts: [
+    { from: 'ch00_maval', kicker: 'ACT I · THE REBEL OF THE SAHYADRI · 1646–1659', mr: 'अंक १ · सह्याद्रीचा बंडखोर · १६४६–१६५९' },
+    { from: 'ch06_pavankhind', kicker: 'ACT II · TWO EMPIRES AGAINST ONE · 1660–1665', mr: 'अंक २ · एकाविरुद्ध दोन साम्राज्ये · १६६०–१६६५' },
+    { from: 'ch12_agra', kicker: 'ACT III · THE LION IN THE CAGE · 1666', mr: 'अंक ३ · पिंजऱ्यातला सिंह · १६६६' },
+    { from: 'ch13_kondhana', kicker: 'ACT IV · THE RETURN OF THE LION · 1670–1674', mr: 'अंक ४ · सिंहाचे पुनरागमन · १६७०–१६७४' },
+    { from: 'ch19_tiruvadi', kicker: 'ACT V · CHHATRAPATI · 1675–1680', mr: 'अंक ५ · छत्रपती · १६७५–१६८०' }
+  ]
 };
 
 export const CAMPAIGNS: Campaign[] = [

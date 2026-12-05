@@ -69,6 +69,9 @@ export interface Scenario {
   music?: { briefing?: string; calm?: string; intense?: string };
   /** a guided battle: the coach explains each step */
   coached?: boolean;
+  /** who coaches a guided battle and in which army's words. Absent: YUDDH's Chanakya (the old
+      scaffolding tutorial). 'swarajya' lines teach the Swarajya tutorial hand (Hetkari, Bargir). */
+  coach?: { name: string; nameMr?: string; portrait: string; lines: 'swarajya' };
   /** pass-and-play: two humans, no AI; sides[0] moves first. The battle turns the board between turns. */
   duel?: { sides: [DuelSide, DuelSide] };
   /** two phones: the link to the other player, and which end this is (the host moves first and keeps the real frame) */

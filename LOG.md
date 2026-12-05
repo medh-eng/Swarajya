@@ -1372,3 +1372,22 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   `art/PROMPTS-BATCH23.md`: all fit (green Adilshahi palette on Bijapur only; plain saffron pennant on the fort; no deaths).
   Fast-forwarded into `art/prompts-14-15`. `purandar1648.ts` now uses battlefield `purandar1648` and `durg_fateh_khan_camp`.
   Checks: `npm test` 252 passed, `tsc`, build; browser check of the dealt screen shows the new ground and tile.
+
+## 4 Dec 2026 · session 27 · Claude · Gate 1 polish: Jijabai coaches the tutorial; phone briefing; acts on the map
+- **Status check:** every PR up to #16 is merged into main (#15's art came in through #16); `npm test` 252 passed at the start.
+- **Tutorial coach (Gate 1 §1).** The coach was still YUDDH's Chanakya and told the player to drag a "Padati", a card the
+  Swarajya tutorial never deals (its hand is Bargir, Hetkari, Jijau's Counsel). New `Scenario.coach` (`name`, `nameMr`,
+  `portrait`, `lines: 'swarajya'`); `ch00_maval` sets Jijabai (PEOPLE.md) with the `sw_jijau_counsel` painting. Swarajya
+  lines teach the Hetkari as RANGED (shoots from either line, no blow back) and the Bargir's VEGA (acts on the turn it is
+  deployed, from the glossary), and name Jijau's Counsel at the Dharma–Kuta step. YUDDH's scaffold tutorial keeps
+  Chanakya. Coach text stays English (generic chrome, Q-05); the name switches to जिजाबाई in Marathi.
+- **Phone briefing (Gate 1 §6 known issue).** The place line and the title now stop before the History/Foe buttons'
+  left edge and step their font (and the place line's letter spacing) down to fit. Checked at 844×390: Maval, Tiruvadi.
+- **Acts on the campaign map.** `Campaign.acts` + `actKicker()`: the map's heading names the act of the battle in the
+  middle of the view, from `data/chapters.json`'s five acts (titles and years); Marathi unreviewed. Follows the design
+  data: Kolhapur is Act I, Act II begins at Pavan Khind. `tests/campaignActs.test.ts` (5) keeps the map in step with
+  `data/chapters.json` and checks the coach names only dealt cards.
+- **Playtest** (playwright-core, system Chrome, `vite preview`, 844×390 at 2×): tutorial briefing, coach steps 1 and 3
+  (Jijabai's name and portrait, Hetkari line); campaign map scrolled to Pratapgad / Umberkhind / Agra / Vani (Act I, II,
+  III, IV headings); Tiruvadi briefing at phone width. 0 console errors.
+- Checks: `npm test` 257 passed / 22 skipped (golden, check-refs), `npx tsc --noEmit`, `npm run build`.

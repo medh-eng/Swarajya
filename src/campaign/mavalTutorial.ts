@@ -32,6 +32,8 @@ export const MAVAL_TUTORIAL: Scenario = {
   nextLabel: 'Torna',
   playerDeck, enemyDeck,
   coached: true,
+  // Gate 1: Jijabai coaches (PEOPLE.md; her portrait is the Jijau's Counsel painting), in Swarajya words
+  coach: { name: 'JIJABAI', nameMr: 'जिजाबाई', portrait: 'sw_jijau_counsel', lines: 'swarajya' },
   // Phase 1 step 8 (TASKS.md), unreviewed — see src/i18n.ts
   mr: {
     title: 'मावळातले मावळे',
