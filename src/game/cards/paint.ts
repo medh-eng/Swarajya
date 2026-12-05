@@ -443,12 +443,17 @@ export function durgFace(artId: string, owner: 0 | 1): Texture {
   return t;
 }
 
-/** the big fort card, shown when a Durg is tapped (Pon, 5 Dec 2026: "if we click on a fort it should be bigger
-    and visible"). The whole square painting, uncropped and barely shaded, in the empire's frame; the name, the
-    faction and the walls sit below the painting instead of over it. Painted on demand, not cached (walls change). */
-export const FORT_W = 800, FORT_H = 1010;
-export function durgPortrait(artId: string, owner: 0 | 1, empire: EmpireId, name: string, faction: string, hp: number, maxHp: number): Texture {
-  const W = FORT_W, H = FORT_H;
+/** the big fort card, shown when a fort (Durg) is tapped (Pon, 5 Dec 2026: "if we click on a fort it should be
+    bigger and visible"). The whole painting, uncropped, at its own shape (square or portrait) and barely shaded,
+    in the empire's frame; the name, the faction and the walls sit below the painting instead of over it.
+    Painted on demand, not cached (the walls change). */
+export const FORT_W = 800;
+export function durgPortrait(artId: string, owner: 0 | 1, empire: EmpireId, name: string, faction: string, hp: number, maxHp: number, kind = 'DURG'): Texture {
+  const img = artImage(artId);
+  const aw = FORT_W - 80;
+  // the window follows the painting: square for a fort painting, up to 5:7 for a portrait
+  const ah = Math.round(aw * Math.max(1, Math.min(1.4, img ? img.height / img.width : 1)));
+  const W = FORT_W, H = ah + 290;
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const g = cv.getContext('2d')!;
@@ -461,12 +466,12 @@ export function durgPortrait(artId: string, owner: 0 | 1, empire: EmpireId, name
   roundRect(g, 11, 11, W - 22, H - 22, 22);
   g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,240,200,0.45)'; g.stroke();
 
-  // the painting: the full square, a light lamp-light edge only
-  const ax = 40, ay = 40, aw = W - 80, ah = aw;
+  // the painting: all of it, a light lamp-light edge only
+  const ax = 40, ay = 40;
   g.save();
   roundRect(g, ax, ay, aw, ah, 16); g.clip();
   drawArt(g, artId, ax, ay, aw, ah, 0.5);
-  const vg = g.createRadialGradient(W / 2, ay + ah / 2, ah * 0.42, W / 2, ay + ah / 2, ah * 0.78);
+  const vg = g.createRadialGradient(W / 2, ay + ah / 2, Math.min(aw, ah) * 0.42, W / 2, ay + ah / 2, Math.max(aw, ah) * 0.78);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,5,0,0.3)');
   g.fillStyle = vg; g.fillRect(ax, ay, aw, ah);
   g.restore();
@@ -492,7 +497,7 @@ export function durgPortrait(artId: string, owner: 0 | 1, empire: EmpireId, name
   roundRect(g, 30, ry + 90, W - 60, H - ry - 90 - 30, 14);
   g.fillStyle = 'rgba(14,8,4,0.78)'; g.fill();
   g.lineWidth = 2; g.strokeStyle = 'rgba(231,196,110,0.5)'; g.stroke();
-  const sub = `${faction.toUpperCase()} · DURG`;
+  const sub = `${faction.toUpperCase()} · ${kind}`;
   let ss = 24; g.font = `700 ${ss}px ${TITLE}`; g.letterSpacing = '5px';
   while (g.measureText(sub).width > W - 120 && ss > 14) { ss -= 1; g.font = `700 ${ss}px ${TITLE}`; }
   g.fillStyle = owner === 0 ? '#e7c46e' : '#ff8a6a'; g.fillText(sub, W / 2, ry + 116);
@@ -506,6 +511,6 @@ export function durgPortrait(artId: string, owner: 0 | 1, empire: EmpireId, name
   g.textAlign = 'left'; g.fillText(`${Math.max(0, hp)} / ${maxHp}`, bx + bw + 18, by + 9);
 
   const t = Texture.from(cv);
-  if (notReady(artId)) healLater(artId, cv, t, () => durgPortrait(artId, owner, empire, name, faction, hp, maxHp));
+  if (notReady(artId)) healLater(artId, cv, t, () => durgPortrait(artId, owner, empire, name, faction, hp, maxHp, kind));
   return t;
 }
