@@ -144,3 +144,4 @@ Status words: planned · in progress · built · balanced · approved (by Pon at
 - [x] Online research pass, Act I VERIFY items (session 23): Purandar 1648 unblocked; 6 dates upgraded; CONTESTED #36–#38 added, #27–#28 updated.
 - [x] Art batches 17, 20, 21 reviewed and merged (session 24); chapters 20, 20b, 21 built: the campaign now runs to Raigad.
 - [x] Gate 1 polish (session 27): Jijabai coaches the tutorial in Swarajya words; phone briefing no longer runs under History/Foe; the map's heading follows the act in view.
+- [x] Tap a fort to see it large (session 28): Durg tiles open a big uncropped fort card; own Gads open their card on tap.

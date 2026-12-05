@@ -18,7 +18,7 @@ import {
   CARDS, EMPIRES, RANK_NAMES, SEASONS, dharmaOf, strikeDamage, actionObservers, findUnit, aiTurn, allUnits, applyAction, canAttack, canCharge, canMove, canPlay, koshaCost,
   drainEvents, swapSides, fixTurnAfterEnd, type Action, type AiLevel, type GameEvent, type Season, type GameState, type PlayerIndex, type Target, type Unit
 } from '../../engine';
-import { mirrorAction, syncHash, isYuddhRules, frontCap, isKhind, isNight } from '../../engine';
+import { mirrorAction, syncHash, isYuddhRules, frontCap, isKhind, isNight, isGadCard } from '../../engine';
 import type { NetMsg } from '../net/link';
 import { FIRST_THRONE_SCENARIO } from '../../campaign/firstThrone';
 import type { Scenario } from '../../campaign/scenario';
@@ -29,6 +29,7 @@ import { EMPIRES as RENOWN_EMPIRES, standing, type Gain } from '../../meta/stand
 import { foeLevel, foeMode, nextFoeMode, setFoeMode, veteranFoe } from '../../campaign/difficulty';
 import { FONT_SERIF, FONT_STORY, INK, FONT_TITLE, FONT_BODY, fontFor } from '../theme';
 import { pick as pickLang } from '../../i18n';
+import { fortOverlay } from '../ui/fortView';
 import { makePan, panBar } from '../ui/pan';
 import { view, type View } from '../view';
 import { audio, type Sfx, type Track } from '../audio';
@@ -187,6 +188,27 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
 
   const durg: [DurgView, DurgView] = [new DurgView(0, sc.durgArt[0]), new DurgView(1, sc.durgArt[1])];
   s.addChild(durg[0], durg[1]);
+  // tap a Durg to see its painting large (Pon, 5 Dec 2026) — unless the tap is choosing a target
+  for (const i of [0, 1] as const) {
+    durg[i].cursor = 'pointer';
+    durg[i].on('pointertap', () => {
+      if (pick || drag || overlay || performance.now() - targetTapAt < 700) return;
+      if (longPressFired && performance.now() - longPressFired < 700) return;
+      showFort(i);
+    });
+  }
+  function showFort(i: 0 | 1): void {
+    const p = shown.players[i];
+    hoverIdx = -1; layoutHand(); clearCombatPreview();
+    audio.play('click');
+    const v = fortOverlay({
+      artId: duel ? sideAt(i).durg : sc.durgArt[i], owner: i, empire: p.empire,
+      name: p.hq.name, faction: i === 0 && !duel ? EMPIRES[p.empire].name : p.faction, hp: p.hq.hp, maxHp: p.hq.maxHp
+    }, closeInspect);
+    s.addChild(v);
+    overlay = { kind: 'inspect', view: v };
+    syncPreview();
+  }
   /** duel: name the lanes and paint the Durgs for whoever is at the bottom now */
   function duelFrame(): void {
     if (!duel) return;
@@ -1056,6 +1078,8 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
     arrow.clear(); clearCombatPreview();
     const p = toDesign(e);
     if (!d.moved) {
+      // a tap on your own Gad (a fort: it never moves or attacks) opens its card large instead of selecting it
+      if (d.kind === 'unit' && !pick && isGadCard(d.view.cardId)) { inspect(d.view.cardId, unitExtra(d.view)); return; }
       // a tap: select, so the next tap picks the target
       const p2: Pick = d.kind === 'card' ? { kind: 'card', index: d.index } : { kind: 'unit', uid: d.uid };
       const same = pick && pick.kind === p2.kind && (p2.kind === 'card' ? (pick as { index: number }).index === p2.index : (pick as { uid: number }).uid === p2.uid);

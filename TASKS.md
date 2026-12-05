@@ -43,6 +43,10 @@
 - [x] Name: YUDDH: Swarajya (D-14). Dadoji as teacher (D-15). English edition; Sangamner kept (D-16).
 - [x] Repo `medh-eng/Swarajya` created; Gemini report re-sent and reviewed.
 
+## Session 28 (5 Dec 2026): fort view
+- [x] Tap a Durg: large, uncropped painting with name and walls below (also in YUDDH and Battle Master).
+- [x] Tap your own Gad: its card opens large.
+
 ## Session 27 (4 Dec 2026): Gate 1 polish
 - [x] Tutorial coach is Jijabai (name, portrait, Hetkari/Bargir lines); was Chanakya with YUDDH's Padati text.
 - [x] Phone briefing: place line and title no longer run under History/Foe.

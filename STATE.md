@@ -3,11 +3,12 @@
 *Read this first in every session. It is a snapshot, rewritten (not appended) at the end of each
 session. History of changes lives in `LOG.md`.*
 
-**Last updated:** 4 Dec 2026 (session 27) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done** → **Phase 3 done (chapters 12–18 built)** → **Phase 4 content done (chapters 19, 20, 20b, 21 built)** · **every chapter of the campaign is now built** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
+**Last updated:** 5 Dec 2026 (session 28) · **Phase:** 0 done → **Phase 1 nearly done (steps 9 and 10 partly done, of 10)** → **Phase 2 content done** → **Phase 3 done (chapters 12–18 built)** → **Phase 4 content done (chapters 19, 20, 20b, 21 built)** · **every chapter of the campaign is now built** · **Next gate:** Gate 1 (vertical slice), then Gate 2 (Act II)
 
 ## In one paragraph
 Swarajya is a KARDS-style card game of Chhatrapati Shivaji Maharaj's life and wars, built on the YUDDH engine
-(ruleset `'swarajya'`). **Session 27 (4 Dec 2026), Gate 1 polish:** all PRs through #16 are merged; the tutorial is
+(ruleset `'swarajya'`). **Session 28 (5 Dec 2026):** tapping a Durg opens a large fort card (`src/game/ui/fortView.ts`,
+`durgPortrait()` in paint.ts); tapping your own Gad opens its card. **Session 27 (4 Dec 2026), Gate 1 polish:** all PRs through #16 are merged; the tutorial is
 now coached by Jijabai (`Scenario.coach`; was Chanakya with YUDDH's Padati text); the phone briefing no longer runs
 under History/Foe; the campaign map's heading names the act in view (`Campaign.acts`, from `data/chapters.json`).
 The game is ready for Pon's Gate 1 playtest (`GATE1.md`). Session 26 wired batch 23 (Fateh Khan, `purandar1648`).
@@ -215,6 +216,6 @@ YUDDH `medh-eng/Yuddh` commit `6f1c852ee493ef03d104efd5535c1ed81bc737ae` (file `
 - "Bahlol Khan" at Salher (Mughal) vs the Bijapuri Bahlol Khan: assumed two people.
 
 ## Next three things
-1. Pon: merge the session 27 PR; play the Gate 1 checklist (`GATE1.md`) on phone and desktop; say go or fix.
+1. Pon: merge the session 28 PR (it includes session 27); play the Gate 1 checklist (`GATE1.md`) on phone and desktop; say go or fix.
 2. Pon: answer Q-09 (campaign packs and ads) and Q-05 (a Marathi reader).
 3. Claude: Phase 1 step 9 (YUDDH scaffolding removal); CONTESTED #35; Acts II–IV VERIFY research.
