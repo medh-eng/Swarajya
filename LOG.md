@@ -1391,3 +1391,16 @@ Added ten card paintings and four battlefield paintings to PR #11, including Two
   (Jijabai's name and portrait, Hetkari line); campaign map scrolled to Pratapgad / Umberkhind / Agra / Vani (Act I, II,
   III, IV headings); Tiruvadi briefing at phone width. 0 console errors.
 - Checks: `npm test` 257 passed / 22 skipped (golden, check-refs), `npx tsc --noEmit`, `npm run build`.
+
+## 5 Dec 2026 · session 28 · Claude · Tap a fort to see it large
+- Pon asked: tapping a fort should show it big, so the painting can be appreciated (Swarajya, YUDDH and Battle Master).
+- **Durg (camp) tiles:** tap either Durg and `fortOverlay` (`src/game/ui/fortView.ts`) opens a large "fort card" painted
+  by `durgPortrait()` (`paint.ts`): the whole square painting uncropped and barely shaded, in the empire's frame, with the
+  name ribbon, faction · DURG and the walls bar below the art instead of over it. Tap anywhere to close (it is an
+  `inspect` overlay, so the old close paths work). Skipped while a card or unit is selected, after a target tap, during a
+  drag or a long press, so tap-to-attack the enemy Durg is unchanged. Duel (pass-and-play) shows the right side's art.
+- **Gad cards:** tapping your own Gad (no attack, never moves, so selecting it did nothing) now opens its card large,
+  as tapping an enemy Gad already did.
+- Playtest (vite preview, playwright-core, system Chrome): Torna at 1600×900 and 844×390: enemy Bijapur and own Maval
+  fort views; 0 console errors. Contrast fix: faction and walls sit on a dark band (gold on gold was faint).
+- Checks: `npm test` 257 passed (golden, check-refs), `tsc`, build. Built on the session 27 branch (PR #17).
